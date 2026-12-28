@@ -299,11 +299,40 @@ body:has(#menu:not([hidden])) #tools{flex-direction:column;display:flex}body:has
 #load .cards,#load .cards.rk{grid-template-columns:repeat(4,minmax(0,1fr))}#load .cards{gap:10px}#load .cards img,#load .rk img{height:84px}#load .foot .go,#load .foot .alt{height:46px;font-size:20px}#load .foot{padding:8px 0 12px}
 #dawal,#dtims{grid-template-columns:1fr 1fr}#dawal section{padding:12px 14px}.ks{grid-template-columns:48px 1fr auto;min-height:52px}.ks img,.ks i{width:48px;height:48px}.dgab .go{padding:0 14px}.dat{grid-template-columns:1fr 1fr}}
 .hp #serve:not([hidden])~#jump{visibility:hidden}
-#babs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}#babs label{position:relative;display:grid;gap:4px;align-content:start;padding:14px 16px;border:3px solid var(--ink);border-radius:16px;background:#fff;box-shadow:0 4px 0 var(--ink);cursor:pointer;line-height:1.3}#babs input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}#babs strong{font:400 22px/1.1 "Lilita One",sans-serif}#babs b{color:#0b7a3b}#babs label:has(:checked){background:var(--gold)}#babs label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+#babs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}#babs label{position:relative;display:grid;gap:4px;align-content:start;padding:14px 16px;border:3px solid var(--ink);border-radius:16px;background:#fff;box-shadow:0 4px 0 var(--ink);cursor:pointer;line-height:1.3}#babs input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}#babs strong{font:400 22px/1.1 "Lilita One",sans-serif}#babs b{color:#0b7a3b}#babs em{font-style:normal;font-weight:800}#babs label:has(:checked){background:var(--gold)}#babs label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
 #tutor{position:fixed;left:16px;top:66px;width:min(390px,calc(100vw - 32px));padding:12px 18px 14px;border:3px solid var(--ink);border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--ink);pointer-events:none}#tutor[hidden]{display:none}#tutor.ok{background:#8be8a8}#tutor small{display:block;font-weight:800;font-size:14px}#tutor strong{display:block;font:400 30px/1.15 "Lilita One",sans-serif}#tutor p{margin:4px 0 0;font-weight:700;font-size:17px;line-height:1.5}#tutor kbd{display:inline-block;margin:0 1px;padding:0 9px;border:3px solid var(--ink);border-radius:9px;font:400 16px/1.35 "Lilita One",sans-serif;background:#fff}#tutor .m{background:#e8432f;color:#fff}#tutor .k{background:#ffe02e}#tutor .b{background:#8fd9ff}#tutor div{display:flex;gap:8px;margin-top:8px}#tutor i{font-style:normal;font-weight:800;padding:2px 12px;border:3px solid var(--ink);border-radius:20px}#tutor i.on{background:#8be8a8}
 .tutor #keys,.tutor #score,.tutor #rak,.tutor #msg,.tutor #dash:not(.touch),.tutor:not(.tsk) #skill{display:none}.tutor #stam{top:16px}.tutor #skill:not(.touch){top:64px}.tutor.tsk:not(.hp) #tutor{top:122px}
 .hp #tutor{left:var(--kr);bottom:auto;top:10px;transform:none;width:min(430px,calc(100vw - 264px));padding:7px 14px 9px;text-align:left}.hp #tutor small{font-size:12px}.hp #tutor strong{font-size:21px}.hp #tutor p{font-size:13.5px;line-height:1.4;margin:0}.hp #tutor kbd{font-size:13px;padding:0 6px;border-width:2px}.hp #tutor div{justify-content:flex-start;margin-top:4px}.hp #tutor i{font-size:12px;border-width:2px}.hp.tutor #stam{display:none}
 @media(max-height:480px){#babs{gap:9px}#babs label{padding:8px 12px;font-size:13px}#babs strong{font-size:18px}}
+
+#menu h1{text-align:center}#mods{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#mods button{display:grid;gap:5px;align-content:center;justify-items:start;text-align:left;min-height:76px;padding:10px 16px;border:3px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 4px 0 var(--ink);cursor:pointer;font:700 14px/1.2 Nunito,sans-serif;transition:transform .12s}
+#mods button:hover{transform:translateY(-3px)}#mods b{font:400 25px/1 "Lilita One",sans-serif}#mods button:first-child{background:#e8432f;color:#fff;grid-column:1/-1}
+.mbw{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#cara ul{margin:0;padding-left:22px;display:grid;gap:10px;line-height:1.5;max-width:80ch}#cara .foot{grid-template-columns:1fr}
+.panel.wide>header{display:flex;align-items:center;justify-content:space-between;gap:16px}#pln,#loadn{font-weight:800;white-space:nowrap}
+#pilih{overflow:hidden;gap:14px}#pilih .pl{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:20px;height:min(540px,calc(100vh - 230px));min-height:0}
+#plg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:10px;min-height:0;padding:3px 3px 6px}
+#plg button{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:0;border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff;color:var(--ink);box-shadow:0 4px 0 var(--ink);cursor:pointer;min-height:0}
+#plg img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:50% 30%;background:#f6b48f;border-bottom:3px solid var(--ink)}#plg.r img{object-view-box:inset(20%);object-fit:contain;background:#f0b48f}
+#plg strong{font:400 17px/1 "Lilita One",sans-serif;padding:7px 4px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#plg [aria-pressed=true]{background:var(--gold);outline:5px solid var(--gold);outline-offset:-1px;z-index:1}#plg button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
+#plg .kunci img{filter:grayscale(1) brightness(.62)}#plg em{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) rotate(-3deg);padding:5px 9px;border:2.5px solid var(--ink);border-radius:9px;background:var(--gold);font:400 14px/1 "Lilita One",sans-serif;white-space:nowrap}
+.pk{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px;min-height:0}.pv{position:relative;min-height:0;display:grid;justify-items:center}
+#plc{display:block;max-width:100%;max-height:100%;min-height:0;aspect-ratio:16/9;width:100%;height:100%;object-fit:cover;border:4px solid var(--ink);border-radius:18px;background:#f6b48f}
+#plb{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:7px 16px;border:3px solid var(--ink);border-radius:12px;background:var(--gold);font:400 22px/1 "Lilita One",sans-serif;white-space:nowrap;opacity:0}#plb.on{animation:plb 1.7s both}
+@keyframes plb{0%{opacity:0;transform:translateX(-50%) scale(.6)}10%,80%{opacity:1;transform:translateX(-50%)}100%{opacity:0;transform:translateX(-50%)}}
+#pld{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start;line-height:1.35}#pld h3{font:400 28px/1 "Lilita One",sans-serif;margin:0 0 6px}#pld small{font:800 14px/1 Nunito,sans-serif}#pld p{margin:0 0 5px;font-size:15px}
+.wrn{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:8px;font-weight:800}.wrn button{width:30px;height:30px;padding:0;border:3px solid var(--ink);border-radius:50%;cursor:pointer;font:800 15px/1 Nunito,sans-serif;color:var(--ink)}.wrn [aria-pressed=true]{outline:3px solid #e8432f;outline-offset:1px}
+#plok:disabled{opacity:.5;cursor:default}
+.pil{display:flex;align-items:center;gap:12px;height:64px!important;padding:5px 14px 5px 6px;text-align:left}.pil img{height:100%;aspect-ratio:1.1;object-fit:cover;border-radius:8px;background:#f6b48f}.pil span{display:grid;gap:3px}.pil small{font:800 13px/1 Nunito,sans-serif}.pil b{font:400 20px/1 "Lilita One",sans-serif}
+@media(max-height:680px){#mods button{min-height:64px}#menu{gap:12px;padding-bottom:20px}}
+@media(max-height:480px){#menu{padding-bottom:14px}#menu .mbw .alt{height:42px}#mods{grid-template-columns:repeat(4,1fr);gap:9px}#mods button:first-child{grid-column:span 2}#menu h1{padding-top:12px}#menu #hari{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}#load{gap:8px;padding:10px 18px 0}#load h2{font-size:24px}#load #maps{grid-template-columns:repeat(8,minmax(0,1fr))}#load #latihs{grid-template-columns:repeat(4,1fr)}#load #latihs+p{display:none}#mods button{min-height:62px;padding:8px 12px;font-size:12.5px}#mods b{font-size:19px}
+#pilih{gap:8px;padding:10px 16px 0}#pilih h2{font-size:24px}#pilih .pl{height:calc(100vh - 150px);height:calc(100dvh - 150px);gap:12px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}#pilih .foot{padding:6px 0 10px}#pilih .foot button{height:42px;font-size:19px}
+#story{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:8px 14px;padding:10px 16px 0!important;align-content:start}#story header,#story .foot{grid-column:1/-1}#story h2{font-size:24px!important}#story #pnara{height:36px}#story #psvg{width:100%;min-width:0;max-width:none;height:auto;margin:0;align-self:start}#story .pbawah{min-width:0;display:grid;grid-template-columns:1fr;gap:8px;align-content:start}#story #pinfo .lw{display:none}#story #pinfo p{font-size:13px;margin:2px 0;line-height:1.25}#story #pinfo h3{font-size:20px;margin:2px 0}#story .ppilih{display:grid;grid-template-columns:1fr 1fr;gap:8px}#story .foot{padding:4px 0 10px}#story .foot button{height:42px}#story .pil{gap:7px;padding-right:6px}#story .pil b{font-size:14px}
+#kelas{gap:7px;padding:10px 16px 0!important}#kelas h2{font-size:24px!important}#kelasp{display:none}#babs{gap:8px!important}#babs label{padding:7px 10px!important;gap:2px!important;font-size:12px!important;line-height:1.2!important}#babs strong{font-size:17px!important}#kelas .foot{padding:6px 0 10px}#kelas .foot button{height:42px}
+#plg{gap:6px}#plg button{border-width:2.5px;border-radius:10px;box-shadow:0 3px 0 var(--ink)}#plg img{border-bottom-width:2px}#plg strong{font-size:12.5px;padding:4px 2px 5px}#plg em{font-size:11px;padding:3px 6px}
+.pk{gap:7px}#pld p{max-width:44ch}#plb{font-size:15px;bottom:8px;padding:5px 10px}#pld{gap:10px}#pld h3{font-size:18px;margin-bottom:3px}#pld p{font-size:12px;line-height:1.25;margin-bottom:2px}#pld .st{font-size:11px;gap:0 5px}#pld .st u{height:6px}.wrn{margin-top:3px;gap:4px;font-size:11px}.wrn button{width:22px;height:22px;border-width:2px}.pil{height:50px!important}.pil b{font-size:16px}}
 </style>
 </head>
 <body>
@@ -333,27 +362,16 @@ body:has(#menu:not([hidden])) #tools{flex-direction:column;display:flex}body:has
 <div id="touch" hidden><div id="stick"><div id="nub"></div></div><div id="pads"><button data-s="drive">Smash</button><button data-s="lob">Lob</button><button data-s="drop">Slice</button></div></div>
 
 <form id="menu" class="panel">
-  <div><h1>Sunset Padel</h1><p>Two against two, best of 5: the first team to win 3 games takes the match.</p></div>
-  <fieldset><legend>Mode</legend><div class="seg dua">
-    <label><input type="radio" name="mode" id="mode2" value="2"><span>Story</span></label>
-    <label><input type="radio" name="mode" id="mode0" value="0" checked><span>Quick match</span></label>
-    <label><input type="radio" name="mode" id="mode1" value="1"><span>Tournament</span></label>
-    <label><input type="radio" name="mode" id="mode3" value="3"><span>Online</span></label>
-    <label class="lebar"><input type="radio" name="mode" id="mode4" value="4"><span>Practice</span></label></div>
-    <p id="cupinfo" hidden></p></fieldset>
-  <fieldset id="flatih" hidden><legend>Shot to practice</legend><div class="seg dua" id="latihs"></div><p style="margin-top:8px">Balls keep coming. The more you get right, the fainter the rings get, until you hit by feel.</p></fieldset>
-  <fieldset id="fmap"><legend>Map</legend><div id="maps"></div></fieldset>
-  <fieldset id="flvl"><legend>Opponents</legend><div class="seg">
-    <label><input type="radio" name="lvl" id="lvl0" value="0" checked><span>Casual</span></label>
-    <label><input type="radio" name="lvl" id="lvl1" value="1"><span>Club</span></label>
-    <label><input type="radio" name="lvl" id="lvl2" value="2"><span>Pro</span></label>
-    <label><input type="radio" name="lvl" id="lvl3" value="3"><span>Extreme</span></label></div></fieldset>
-  <label class="check"><input type="checkbox" id="assist" checked><span>Running assist: your player moves toward the ball when you aren't steering</span></label>
-  <button type="button" class="alt" id="tutm">Tutorial</button>
-  <button type="button" class="alt" id="indm">Perfect indicator settings</button>
-  <button class="go" id="play">Choose players</button>
+  <div><h1>Sunset Padel</h1></div>
+  <div hidden><input type="radio" name="mode" id="mode0" value="0" checked><input type="radio" name="mode" id="mode1" value="1"><input type="radio" name="mode" id="mode2" value="2"><input type="radio" name="mode" id="mode3" value="3"><input type="radio" name="mode" id="mode4" value="4"><input type="radio" name="mode" id="mode5" value="5"><button id="play">Play</button></div>
+  <div id="mods"><button type="button" data-mode="2"><b>Story</b><span id="ms2"></span></button><button type="button" data-mode="0"><b>Quick match</b><span id="ms0"></span></button><button type="button" data-mode="5"><b>1v1</b><span id="ms5"></span></button><button type="button" data-mode="1"><b>Tournament</b><span id="ms1"></span></button><button type="button" data-mode="3"><b>Online</b><span id="ms3"></span></button><button type="button" data-mode="4"><b>Practice</b><span id="ms4"></span></button><button type="button" id="tutm"><b>Tutorial</b><span>Learn every shot</span></button></div>
   <p id="hari"></p>
-  <details><summary>How to play</summary><ul>
+  <div class="mbw"><button type="button" class="alt" id="atm">Settings</button><button type="button" class="alt" id="crm">How to play</button></div>
+</form>
+<div id="atur" class="panel" hidden><h2>Settings</h2>
+  <label class="check"><input type="checkbox" id="assist" checked><span>Running assist: your player moves toward the ball when you aren't steering</span></label>
+  <button type="button" class="alt" id="indm">Perfect indicator</button><button type="button" class="go" id="aturok">Done</button></div>
+<div id="cara" class="panel wide" hidden><h2>How to play</h2><ul>
     <li>Hold a shot button to charge, release to hit. A fuller charge hits harder, spins more, and fills your skill faster. You can hold as long as you like without losing power. While you hold, your player slows to a stop and WASD only aims, so get into position first. If you are out of position, press Shift.</li>
     <li>You can hit the ball from anywhere within reach. The perfect ring follows your position along the ball's path: hold the button, then release when the outer ring meets the inner one. Green means perfect, orange means your timing is right but your position is off. Releasing early still hits, just not as hard as a perfect.</li>
     <li>Distance to the ball still matters: keep it beside your body, not too close and not too far. The floor marker only appears when you still need to move. Forehand and backhand both work.</li>
@@ -380,14 +398,26 @@ body:has(#menu:not([hidden])) #tools{flex-direction:column;display:flex}body:has
     <li>There is a new daily challenge every day. Each one you finish gives you an outfit or a racket color.</li>
     <li>Mouse: left click for drive, right click for lob. Keyboard: J smash or volley, K lob or bandeja, L drop or slice, Space jump, E skill, Shift dash, M music, N change indicator, V voices, P pause.</li>
     <li>Emotes: 1 praise, 2 sorry, 3 cheer, 4 tease. Your partner and rivals may answer back. When a jump smash ring appears, someone on your team will shout.</li>
-    <li>Online: choose Online, create a room, and send the code or the link to up to 3 friends. Everyone picks a seat, and bots fill the rest. If a ball comes between you and your partner, whoever holds a shot button first takes it. Pausing pauses everyone, and if someone leaves, a bot takes over.</li></ul></details>
+    <li>Online: create a room, and send the code or the link to up to 3 friends. Everyone picks a seat, and bots fill the rest. If a ball comes between you and your partner, whoever holds a shot button first takes it. Pausing pauses everyone, and if someone leaves, a bot takes over.</li></ul><div class="foot"><button type="button" class="go" id="caraok">Back to menu</button></div></div>
+<form id="pilih" class="panel wide" hidden>
+  <header><h2 id="plh"></h2><span id="pln"></span></header>
+  <div class="pl"><div id="plg"></div><div class="pk"><div class="pv"><canvas id="plc" width="640" height="360" role="img" aria-label="Skill preview"></canvas><b id="plb"></b></div><div id="pld" aria-live="polite"></div></div></div>
+  <div class="foot"><button type="button" class="alt" id="plbk">Back</button><button class="go" id="plok">Next</button></div>
 </form>
 <form id="load" class="panel wide" hidden>
-  <h2>Choose players and racket</h2>
-  <fieldset><legend>Your character</legend><div id="chars" class="cards"></div></fieldset>
+  <header><h2 id="loadj"></h2><span id="loadn"></span></header>
+  <fieldset id="flatih" hidden><legend>Shot to practice</legend><div class="seg dua" id="latihs"></div><p style="margin-top:8px">Balls keep coming. The more you get right, the fainter the rings get, until you hit by feel.</p></fieldset>
+  <fieldset id="fmap"><legend>Map</legend><div id="maps"></div></fieldset>
+  <fieldset id="flvl"><legend>Opponents</legend><div class="seg">
+    <label><input type="radio" name="lvl" id="lvl0" value="0" checked><span>Casual</span></label>
+    <label><input type="radio" name="lvl" id="lvl1" value="1"><span>Club</span></label>
+    <label><input type="radio" name="lvl" id="lvl2" value="2"><span>Pro</span></label>
+    <label><input type="radio" name="lvl" id="lvl3" value="3"><span>Extreme</span></label></div></fieldset>
+  <div hidden>  <fieldset><legend>Your character</legend><div id="chars" class="cards"></div></fieldset>
   <label class="mate" for="mate">Partner <select id="mate"></select></label>
   <div id="gaya" class="dat" hidden><label>Outfit <select id="gbj"></select></label><label>Racket color <select id="gct"></select></label></div>
   <fieldset><legend>Your racket</legend><div id="rks" class="cards rk"></div></fieldset>
+</div>
   <div class="foot"><button type="button" class="alt" id="back">Back</button><button class="go" id="go">Start match</button></div>
 </form>
 <form id="cup" class="panel wide" hidden>
@@ -409,7 +439,7 @@ body:has(#menu:not([hidden])) #tools{flex-direction:column;display:flex}body:has
 <div id="story" class="panel wide" hidden>
   <header><h2 id="pjudul">Chasing the sunset</h2><button type="button" class="alt" id="pnara"></button></header>
   <div id="psvg"></div>
-  <div class="pbawah"><div id="pinfo"></div><div class="ppilih"><label>Partner <select id="pmate"></select></label><label>Racket <select id="prk"></select></label></div></div>
+  <div class="pbawah"><div id="pinfo"></div><div class="ppilih"><button type="button" class="alt pil" id="pmateb"></button><button type="button" class="alt pil" id="prkb"></button><span hidden><select id="pmate"></select><select id="prk"></select></span></div></div>
   <div class="foot"><button type="button" class="alt" id="pback">Back to menu</button><button type="button" class="alt" id="pulang">Read the ending</button><button type="button" class="go" id="pgo"></button></div>
 </div>
 <div id="daring" class="panel wide" hidden>
@@ -419,7 +449,7 @@ body:has(#menu:not([hidden])) #tools{flex-direction:column;display:flex}body:has
   <div id="dkamar" hidden>
     <div class="dkd"><span>Room code</span><strong id="dkode"></strong><button type="button" class="alt" id="dsalin">Copy invite link</button></div>
     <div id="dtims"><section><h3>Team 1</h3><div id="ks0"></div><div id="ks1"></div></section><section><h3>Team 2</h3><div id="ks2"></div><div id="ks3"></div></section></div>
-    <div class="dat"><label>Character <select id="dme"></select></label><label>Racket <select id="drk"></select></label></div>
+    <div class="dat"><button type="button" class="alt pil" id="dmeb"></button><button type="button" class="alt pil" id="drkb"></button><span hidden><select id="dme"></select><select id="drk"></select></span></div>
     <div class="dat"><label>Map <select id="dmap"></select></label><label><b>Bots</b> <select id="dlvl"></select></label></div>
   </div>
   <p id="dstat" role="status"></p>
@@ -598,6 +628,7 @@ const tired=()=>0;   // stamina cuma dipakai untuk dash, tidak melemahkan lari a
 const capOf=()=>1,biaya=(p,trik)=>trik?.5:p.human?.25/(p.c.d.n||1):p.c.d.c*p.burn*1.6;   // stamina = 2 bar: trick shot satu bar, dash biasa setengah bar
 const PAS=.022;                            // servis perfect: selisih paling jauh dari puncak pantulan (detik)
 const BK=['x','y','z','vx','vy','vz','out','cv','low','kick','bs','glassed','pop','jel','dl','sm','push','umpan','tipu','hv','suit','hot','lp','t3','luar'],POSES=['oh','lob','bh','fh'];
+const SOLO={x:.3,n:3.6,b:6.8,v:1.12};       // 1v1: jaga tengah, dan kedua pemain sedikit lebih cepat karena menutup lapangan sendirian
 const DEKAT=3.4,JAUH=5.4;                  // meter: trick shot sampai DEKAT tetap bagus, lewat JAUH jadi bola tanggung
 const redam=n=>[1,.4,.15][Math.min(2,n)];   // tiap bola tanggung bikin yang berikutnya di reli yang sama lebih jarang
 const RAKET=3,RETAK=.3+1.15*.36;            // raket patah pada retakan ketiga dalam satu game; RETAK: kekuatan smash terkecil yang merusak
@@ -637,7 +668,7 @@ class Game{
     this.tg=[0,0];this.slowT=0;this.beku=[0,0];this.ez=this.L.ez;this.whiff=.8-.45*this.ez;
     const T=this.team||[[5,0],[1,4],[0,0],[3,3]];
     this.P.forEach((p,i)=>{p.c=CHARS[T[i][0]];p.r=RACKETS[T[i][1]];this.atur(p)});
-    this.P[2].hx=-1;this.P[3].hx=1;
+    this.P[2].hx=-1;this.P[3].hx=1;if(this.solo)this.P[1].mati=this.P[3].mati=1;
     this.pts=[0,0];this.games=[0,0];this.srv=0;this.faults=0;
     this.stats={longest:0,rally:0,points:[0,0],win:0,err:0,smash:0,jump:0,perfect:0,n:0,trik:0,lob:0,luar:0,df:0,jenis:{}};
     this.form=['net','back'];this.input={x:0,z:0};this.aim={x:0,z:0};
@@ -647,20 +678,22 @@ class Game{
 
       p.pow=.86+.026*(a[0]*.5+k[0]*.5);p.ctl=1.4-.075*(a[1]*.55+k[1]*.45);
       if(p.team&&!this.adu)p.pow*=this.L.pow;else if(i===1||this.duo&&!p.human)p.pow*=1.08;
-      p.spd=(p.human?5.6+.5*this.ez:p.L.spd)*(.86+.028*a[2]);p.R=1.15+.05*a[3];
+      p.spd=(p.human?5.6+.5*this.ez:p.L.spd)*(.86+.028*a[2])*(this.solo?SOLO.v:1);p.R=1.15+.05*a[3];
       p.rhm=RAKET+(c.id==='gembul'?2:0);p.rh=p.rh?Math.min(p.rh,p.rhm):p.rhm;p.patah=0;p.mag=0;p.burn=(1.45-.09*a[4])*(p.human?1-.35*this.ez:1);p.win=(.032+.0026*k[2])*(c.id==='tono'?1.25:1)*(p.human?1.375+.56*this.ez:1);if(p.human)p.R+=.3*this.ez;p.spin=(.55+.08*k[3])*(c.id==='dewi'?1.35:1);
   }
-  get server(){const i=[0,2,1,3][this.srv%4];return this.P[this.inv[i]]}
+  get server(){const i=(this.solo?[0,2,0,2]:[0,2,1,3])[this.srv%4];return this.P[this.inv[i]]}
   setup(jump){
     const s=this.server,st=s.team,sg=side(st),right=(this.pts[0]+this.pts[1])%2===0?1:-1;
     this.sx=right*sg;                       // sisi x server
     s.hx=this.sx;this.P[s.i^1].hx=-this.sx;
     {const k=this.bs,A=st===(k<0?1:0)?[2,3]:[0,1];this.P[this.inv[A[0]]].hx=(A[0]?-1:1)*k;this.P[this.inv[A[1]]].hx=(A[0]?1:-1)*k}
-    this.recv=this.P.find(p=>p.team!==st&&p.hx===-this.sx);
+    if(this.solo)this.P[s.team?0:2].hx=-this.sx;
+    this.recv=this.P.find(p=>p.team!==st&&p.hx===-this.sx&&!p.mati);
     this.form[st]='net';this.form[1-st]='back';
     for(const p of this.P){
       const g=side(p.team);
       p.start=p===s?[this.sx*2.2,7.5*g]:p.team===st?[p.hx*2.3,2.9*g]:p===this.recv?[p.hx*2.9,8*g]:[p.hx*2.2,6*g];
+      if(p.mati)p.start=[99*g,9*g],[p.x,p.z]=p.start;
       if(jump)[p.x,p.z]=p.start;p.arm=p.arm==='perfect'?null:p.arm;
       p.opts=[];p.plan=p.swing=p.ch=null;p.stun=p.kb=p.dash=p.run=p.ram=p.fly=p.wj=0;p.lari=null;if(p.luar){p.luar=0;p.x=Math.sign(p.x)*4.3;p.z=g*1.2}p.tr=null;p.sky=null;p.patah=0;p.vx=p.vz=0;
     }
@@ -735,7 +768,7 @@ class Game{
   jarakLuar(p,q){const g=side(p.team),s=Math.sign(q.x)*5.2;return Math.hypot(p.x-s,p.z-g*1.2)+Math.hypot(q.x-.5*Math.sign(q.x)-s,q.z-g*1.2)}
   kejar(){
     const t=1-this.last,o=this.jalurLuar().filter(q=>q.y<1.9&&q.y>.5);if(!o.length||this.latih&&t)return false;const q=o[o.length-1],bisa=(p,v)=>this.jarakLuar(p,q)/(p.spd*v)<=q.t+.08;
-    const T=this.P.filter(p=>p.team===t&&!p.luar&&!(this.latih&&p.i)).sort((a,b)=>this.jarakLuar(a,q)-this.jarakLuar(b,q)),p=T.find(p=>p.human&&bisa(p,1.8))||T.find(p=>!p.human&&bisa(p,2.1)&&Math.random()<[.3,.45,.6,.8][this.lvl]);
+    const T=this.P.filter(p=>p.team===t&&!p.luar&&!(this.latih&&p.i)&&!p.mati).sort((a,b)=>this.jarakLuar(a,q)-this.jarakLuar(b,q)),p=T.find(p=>p.human&&bisa(p,1.8))||T.find(p=>!p.human&&bisa(p,2.1)&&Math.random()<[.3,.45,.6,.8][this.lvl]);
     if(!p)return false;this.mulaiKejar(p);if(this.kirim&&!this.tamu)this.kirim({k:'kj',hid:this.hid,i:p.i});return true;
   }
   mulaiKejar(p){
@@ -889,7 +922,7 @@ class Game{
     const cand=[];
     for(const p of this.P){
       p.rendah=p.team===t&&!!this.b.lp;   // menghadapi lob perfect: cuma slice, lob balik, atau contra
-      if(p.team!==t||p.luar||this.latih&&p.i){p.plan=p.sky=null;continue}
+      if(p.team!==t||p.luar||p.mati||this.latih&&p.i){p.plan=p.sky=null;continue}
       if(this.serving&&p!==this.recv){p.plan=null;continue}
       let best=null,top=null,py=0;p.sky=null;const grp=[null,null,null];
       for(const s of this.pred.pts){
@@ -960,10 +993,11 @@ class Game{
   }
   // Dash tiap karakter berbeda (CHARS.d). Ke arah lari; tanpa arah, ke titik pukul.
   // Titik tercepat di jalur bola yang bisa dikejar dash; kalau tidak ada yang keburu, ambil yang paling mendekati.
-  cegat(p,min=.1){
-    let best=null,bc=1e9;if(!this.pred)return null;
+  cegat(p,min=.1){return this.cegat1(p,min,.3,2.2)||(this.latih?this.cegat1(p,Math.min(min,.02),.08,3.2):null)}
+  cegat1(p,min,y0,y1){
+    let best=null,bc=1e9;if(!this.pred||!this.pred.pts.length)return null;const ujung=this.pred.pts[this.pred.pts.length-1].t-this.pa-.05;
     for(const s of this.pred.pts){
-      const t=s.t-this.pa;if(t<min||s.y<.3||s.y>2.2||Math.abs(s.z)<.65||(this.serving&&s.n<1))continue;
+      const t=s.t-this.pa;if(t<min||this.latih&&t>Math.max(ujung,min+.02)||s.y<y0||s.y>y1||Math.abs(s.z)<.65||(this.serving&&s.n<1))continue;
       const x=clamp(s.x+(s.x>p.x?-.55:.55),-4.65,4.65),d=Math.hypot(x-p.x,s.z-p.z),kurang=Math.max(0,d/17+.03-t),c=kurang*40+Math.abs(s.y-1)*.35+t*.8+d*.05;
       if(c<bc)bc=c,best={t,x,z:clamp(s.z*side(p.team),.65,9.6)*side(p.team),pred:this.pred};
     }
@@ -985,8 +1019,9 @@ class Game{
   dashReady(p){const q=p.c.d;return p.dcd<=((q.n||1)-1)*q.cd}
   dash(p=this.P[0]){
     if(p.lari){if(p.human&&!p.lari.cepat){if(p.st<biaya(p))return this.fx('weak',{p});p.st-=biaya(p);p.lari.cepat=1;this.fx('dash',{p,k:'sprint',from:[p.x,p.z]})}return}if(p.luar)return;
-    const I=p.human?this.input:{x:0,z:0},q=p.c.d;if(this.phase!=='rally'&&this.latih!=='jalan'||!this.dashReady(p)||p.fly||p.dash>0||p.tr)return;
-    if(p.human&&(p===this.taker||this.keBola(p,I))&&this.last!==p.team&&!p.sky&&this.b.z*side(p.team)>-9&&this.trik(p))return;
+    const I=p.human?this.input:{x:0,z:0},q=p.c.d;if(this.phase!=='rally'&&this.latih!=='jalan'||!this.latih&&!this.dashReady(p)||p.fly||!this.latih&&p.dash>0||p.tr)return;
+    if(p.human&&(p===this.taker||this.latih||this.keBola(p,I))&&this.last!==p.team&&!p.sky&&this.b.z*side(p.team)>-9&&this.trik(p))return;
+    if(!this.dashReady(p)||p.dash>0)return;
     if(p.stun>0)return;
     let x=I.x,z=I.z,to=null;
     if(!x&&!z){const o=p.human&&p.sky||p.plan;if(!o)return;x=o.x-p.x;z=o.z-p.z;to=1}
@@ -1010,7 +1045,7 @@ class Game{
   }
   lewatDekat(p,dekat){const x=p.x+p.vx*.2,z=p.z+p.vz*.2;return this.pred.pts.some(s=>{const t=s.t-this.pa;return t>0&&t<dekat&&s.y>.35&&s.y<2.4&&Math.hypot(s.x-x,s.z-z)<p.R-.1})}
   // gagal memukul bola yang diambil: teman boleh mencoba lagi
-  lepas(p){if(this.tk!==p.i||this.phase!=='rally'||this.last===p.team||this.n>1)return;const m=this.P.find(o=>o.team===p.team&&o!==p);this.tk=m.i;this.think(true);if(!this.duo)this.tk=null;if(this.kirim&&this.taker)this.kirim({k:'tk',hid:this.hid,i:this.peta[this.taker.i]})}
+  lepas(p){if(this.solo||this.tk!==p.i||this.phase!=='rally'||this.last===p.team||this.n>1)return;const m=this.P.find(o=>o.team===p.team&&o!==p);this.tk=m.i;this.think(true);if(!this.duo)this.tk=null;if(this.kirim&&this.taker)this.kirim({k:'tk',hid:this.hid,i:this.peta[this.taker.i]})}
   // Penanda untuk tim t: ke mana jump smash lawan mengarah. pasti = sudah dipukul, titiknya dari lintasan bola.
   ancaman(t){
     if(this.phase!=='rally')return null;const b=this.b,s=side(t);
@@ -1025,7 +1060,7 @@ class Game{
     if(l.b==='lob'){b.from='lob';b.kind='Lob';aimLob(b,x,z,l.v)}
     else if(l.b==='tanggung'){b.from='lob';b.kind='Pop-up';b.pop=1;b.jel=.6;b.dl=z;aimLob(b,x,z,l.v)}
     else if(l.b==='luar'){b.y=3.9;b.z=-3;b.kind='Jump smash';b.t3=1;b.sm=.2;aimShot(b,x,z,l.v,.14)}
-    else if(l.b==='smes'){b.y=3.6;b.z=-3.4;b.kind='Jump smash';aimShot(b,x,z,l.v,.14);b.sm=.95;b.low=.7}
+    else if(l.b==='smes'){b.y=3.6;b.z=-3.4;b.kind='Jump smash';aimShot(b,x,z,l.v,.14);b.sm=.95;b.low=.7;b.kick=b.bs=0}
     else aimShot(b,x,z,l.v,l.b==='dalam'?.1:.25);if(l.kd)b.kind=l.kd;
     Object.assign(this.lat,{kena:false,pf:false,nm:''});this.phase='rally';this.last=1;this.lastP=o;this.n=0;this.serving=false;this.netHit=false;this.stats.rally=1;this.tg=[0,0];o.anim={k:'fh',t:0};this.tk=0;this.fx('hit',{p:o,pow:.4});this.think();
   }
@@ -1271,12 +1306,13 @@ class Game{
       if(p.bidik&&(this.last===p.team||this.phase!=='rally'))p.bidik=null;if(p.human&&!p.jauh)p.bidik=p.fly&&this.phase==='rally'?[this.aim.x,this.aim.z]:null;
       const g=side(p.team);p.cool-=dt;p.react-=dt;p.turbo-=dt;p.stun-=dt;p.dash-=dt;p.run-=dt;p.ram-=dt;p.R0??=p.R;p.mag-=dt;p.R=p.R0+(p.ram>0?.45:0)+(p.mag>0?.8:0);p.jt+=dt;if(p.human&&p.sky&&!p.fly&&p.sky.t<.36)p.sky=this.skyLate(p);if(p.wj>0){p.wj-=dt;if(p.human&&p.sky)this.jump(p)}
       const run=Math.hypot(p.vx,p.vz);p.st=Math.min(1,p.st+dt*.008/p.burn*(p.c.id==='sena'?1.4:1));p.dcd-=dt;p.patah=Math.max(0,p.patah-dt);if(p.anim)p.anim.t+=dt;for(const o of new Set([p.plan,p.sky,...(p.opts||[])]))if(o)o.t-=dt;if(p.human){if(!p.i)this.pa+=dt;if(!p.jauh){this.ikut(p);this.pick(p)}}
+      if(p.mati)continue;
       if(p.jauh){this.ikutJauh(p,dt);continue}
       if(p.fly&&(!p.plan||p.plan.t<-.12||this.phase!=='rally')){p.fly=0;p.plan=p.sky=null;if(this.phase==='rally')this.think()}
       let hx=p.start[0],hz=p.start[1],spd=p.spd*(p.turbo>0?1.45:1)*(this.beku[p.team]>0?p.human?.75:.5:1)*(p.run>0?1.8:1)*(p.human&&this.slowT>0?1.7:1)*(p.stun>0?.25:1)*(1-.35*tired(p))*(p.ch&&this.phase==='rally'?.9:1),bebas=p.human&&this.latih==='jalan',jalan=!bebas&&p.human&&this.phase==='serve'&&p===this.server&&p.x*this.sx>.2&&p.z*g>BOX+.1,lock=!bebas&&this.phase==='serve'&&!(jalan&&(I.x||I.z)&&!this.tos);if(jalan&&!lock)this.geser=1;
       if(this.phase==='rally'){
         if(this.P[p.i^1].human&&!p.human&&!this.demo){const u=this.P[p.i^1];if(Math.abs(u.x)>.7)p.cov=-Math.sign(u.x)}     // partner menutup sisi yang kamu tinggalkan
-        hx=clamp((this.P[p.i^1].human&&p.cov||p.hx)*2.3+b.x*.22,-4.3,4.3);hz=(this.form[p.team]==='net'?2.9:7.5)*g;
+        hx=clamp((this.P[p.i^1].human&&p.cov||p.hx)*2.3+b.x*.22,-4.3,4.3);if(this.solo)hx=clamp(b.x*SOLO.x,-2.4,2.4);hz=(this.form[p.team]==='net'?this.solo?SOLO.n:2.9:this.solo?SOLO.b:7.5)*g;
         if(p.plan&&!(this.leave&&!p.human)){const to=p.human&&p.sky||p.plan;hx=to.x;hz=to.z;if(p.c.id==='sari'&&Math.hypot(hx-p.x,hz-p.z)>1.8)spd*=1.12}
         else spd*=.8;
         if(p.react>0){hx=p.x;hz=p.z}
@@ -1439,6 +1475,7 @@ const ucapkan=(c,k,o={})=>{                    // hasil: lama bicara dalam detik
   setTimeout(()=>{if(VOX.id!==id)return;diam();o.usai&&o.usai()},lama*1000+60);return lama};
 const balon=[...document.querySelectorAll('.omong')].map(e=>({e,i:-1,t:0})),emo={},IKON={bagus:'👍',maaf:'🙏',tos:'🙌',ejek:'😜'};
 const omong=(i,k,prio=1,o={})=>{
+  if(game&&game.solo&&i%2){if(i===1)return false;i=2}   // 1v1: tidak ada partner yang bicara
   if(mode!=='play'&&!VP||!game||game.demo)return false;const now=performance.now(),p=game.P[i],c=CHARS.indexOf(p.c),D=dataSuara()[c];
   if(VOX.habis>now&&prio<=VOX.prio||prio===1&&now-VOX.habis<1500)return false;
   const ada=Object.keys(D.m).filter(q=>q.replace(/\d+$/,'')===k&&isNaN(k));if(!ada.length)return false;
@@ -1449,7 +1486,7 @@ const acak1=(...a)=>a[Math.random()*a.length|0],SEMANGAT=[1,2,2,2,2,2,2,1,1,2,2]
 // reaksi setelah poin: tos, pujian, ejekan, atau saling menyemangati
 const reaksi=t=>{const g=game,r=Math.random(),me=t*2+(Math.random()<.35?0:1),lw=(1-t)*2+(Math.random()*2|0);
   if(g!==reaksi.g||g.phase!=='dead')return;
-  if(r<(t?.35:.55)&&R3.tos(t))return;                      // kalimatnya keluar saat telapak bertemu
+  if(r<(t?.35:.55)&&!g.solo&&R3.tos(t))return;                      // kalimatnya keluar saat telapak bertemu
   if(!t){if(g.lastP===g.P[0]&&r<.8)omong(1,'bagus',2);else omong(me,'menang',2)}
   else if(r<.62)omong(1,'tos',2,{n:SEMANGAT[CHARS.indexOf(g.P[1].c)]});
   else if(r<.8)omong(lw,'kalah',2);
@@ -1479,7 +1516,7 @@ let emoT=0;const emote=n=>{if(TU&&TU.s.ev==='emote'&&mode==='play')tutorBerhasil
 let VP=null;
 const usaiPose=()=>{if(!VP)return;const f=VP.f;clearTimeout(VP.h);VP=null;R3.free(null);$('juara').hidden=true;balon.forEach(b=>b.t=0);f()};
 const pose=(g,judul,f)=>{VP={t:0,f,p:[acak1(0,1),acak1(0,1)]};game.b.y=-9;for(const k in emo)delete emo[k];
-  $('juara').hidden=false;$('juara').querySelector('strong').textContent=judul;$('juara').querySelector('span').textContent=g.P[0].c.name+' & '+g.P[1].c.name;R3.pesta();cheer=6;
+  $('juara').hidden=false;$('juara').querySelector('strong').textContent=judul;$('juara').querySelector('span').textContent=g.P[0].c.name+(g.solo?'':' & '+g.P[1].c.name);R3.pesta();cheer=6;
   lagu([523,659,784,1047,784,1047,1319],.3,.42,125);nanti(0,()=>tone(131,130,.4,.9,'triangle'));penonton('victory',1.05);clap(.16);nanti(3600,()=>VP&&VP.f===f&&penonton('poin',.6));
   setTimeout(()=>VP&&VP.f===f&&omong(0,'juara',4,{usai:()=>VP&&VP.f===f&&setTimeout(()=>VP&&VP.f===f&&omong(1,'juara',4),200)}),750);
   VP.h=setTimeout(()=>VP&&VP.f===f&&usaiPose(),7200)};
@@ -1509,7 +1546,7 @@ const hadiah=n=>n>=(BAJU.length-1)*2?null:n%2?['c',(n>>1)+1]:['b',(n>>1)+1],nama
 const punya=(j,i)=>i===0||Array.from({length:harian.n},(_,k)=>hadiah(k)).some(h=>h&&h[0]===j&&h[1]===i);
 const simpanHari=()=>{try{localStorage.padelHarian=JSON.stringify(harian)}catch(e){}};
 const hariUI=()=>{const t=TANTANG[hariIni()%TANTANG.length],ok=harian.hari===hariIni(),h=hadiah(harian.n);$('hari').classList.toggle('ok',ok);$('hari').innerHTML=`<b>${ok?'Daily challenge done':'Daily challenge'}</b><span>${ok?'Come back tomorrow for a new one.':t[0]+(h?`. Reward: ${namaHadiah(h)}`:'.')}</span>`};
-const cekHari=g=>{const d=hariIni();if(g.latih||g.demo||g.tutor||harian.hari===d||!TANTANG[d%TANTANG.length][1](g.stats,g))return'';const h=hadiah(harian.n);harian.hari=d;harian.n++;if(h)harian[h[0]==='b'?'bj':'ct']=h[1];simpanHari();gayaUI();hariUI();nanti(1200,()=>bunyi('hadiah'));return`<p class="hdone"><b>Daily challenge done!</b> ${h?'You got the '+namaHadiah(h)+'. It is on now; change it under Choose players.':'You already have every reward.'}</p>`};
+const cekHari=g=>{const d=hariIni();if(g.latih||g.demo||g.tutor||harian.hari===d||!TANTANG[d%TANTANG.length][1](g.stats,g))return'';const h=hadiah(harian.n);harian.hari=d;harian.n++;if(h)harian[h[0]==='b'?'bj':'ct']=h[1];simpanHari();gayaUI();hariUI();nanti(1200,()=>bunyi('hadiah'));return`<p class="hdone"><b>Daily challenge done!</b> ${h?'You got the '+namaHadiah(h)+'. It is on now; change it when you pick your '+(h[0]==='b'?'character':'racket')+'.':'You already have every reward.'}</p>`};
 const gayaUI=()=>{$('gaya').hidden=!harian.n;$('gbj').innerHTML=BAJU.map((b,i)=>punya('b',i)?`<option value="${i}"${i===harian.bj?' selected':''}>${b[0]}</option>`:'').join('');$('gct').innerHTML=CAT.map((b,i)=>punya('c',i)?`<option value="${i}"${i===harian.ct?' selected':''}>${b[0]}</option>`:'').join('')};
 $('gbj').onchange=$('gct').onchange=()=>{harian.bj=+$('gbj').value;harian.ct=+$('gct').value;simpanHari()};
 const dandan=(c,k,bj,ct)=>[bj&&BAJU[bj]?{...c,look:{...c.look,c1:BAJU[bj][1],c2:BAJU[bj][2]}}:c,ct&&CAT[ct]?{...k,c:CAT[ct][1],d:CAT[ct][2]}:k];
@@ -1540,7 +1577,7 @@ const aku=p=>p.human&&p===game.P[0];   // pemain di komputer ini, bukan teman on
 const board=()=>{
   const g=game,N=['0','15','30','40'],s=g.server.team;$('score').classList.toggle('lat',!!g.latih);
   if(TU&&g.latih)return;if(g.latih){const l=g.lat;$('score').innerHTML=`<div><span>${PUKUL[g.latih][0]}</span><b>${l.ok}/${l.n}</b></div><div><span>In a row</span><b>${l.seri}</b></div>`;return}
-  $('score').innerHTML=['You','Rivals'].map((n,t)=>`<div class="${s===t?'on':''}"><i${s===t&&!g.faults?' class="s2"':''}></i><span>${n}</span><b>${g.games[t]}</b><em>${N[g.pts[t]]}</em></div>`).join('');
+  $('score').innerHTML=['You',g.solo?'Rival':'Rivals'].map((n,t)=>`<div class="${s===t?'on':''}"><i${s===t&&!g.faults?' class="s2"':''}></i><span>${n}</span><b>${g.games[t]}</b><em>${N[g.pts[t]]}</em></div>`).join('');
 };
 
 /* ---------- kejadian game ---------- */
@@ -1600,7 +1637,7 @@ const fx1=(e,d)=>{
   if(e==='fault'){const s=game.server;say(d.let?'Let':'Fault!',d.let?d.why:d.why+'. Second serve coming',1200);if(d.let||Math.random()<.6||s.team)komen(d.let?'let':'fault',.8);if(!d.let){board();if(!s.team){tone(300,170,.2,.3,'triangle');sorak(290,220,.09,.6,1);const G=game;if(aku(s)?Math.random()<.65:Math.random()<.5)setTimeout(()=>game===G&&omong(1,aku(s)?'tos':'maaf',2,aku(s)?{n:SEMANGAT[CHARS.indexOf(G.P[1].c)]}:{}),350)}}return}
   if(e==='point'){
     R3&&R3.point(d.team);board();cheer=1.4;const besar=d.game||game.stats.rally>=12||game.jenis==='udara';if(d.team===0){penonton('poin',besar?1:.72);clap(.12);lagu(d.game?[523,659,784,1047]:[659,988],.2,.3,95)}else{penonton('ooh',.8);if(game.stats.rally>=10)clap(.14);tone(330,196,.16,.4,'triangle')}
-    reaksi.g=game;const K=komenPoin(d,game),G0=game;if(!d.over)setTimeout(()=>{if(!K)reaksi(d.team);else if(!d.team&&G0===game&&game.phase==='dead'&&Math.random()<.6)R3.tos(0)},480);
+    reaksi.g=game;const K=komenPoin(d,game),G0=game;if(!d.over)setTimeout(()=>{if(!K)reaksi(d.team);else if(!d.team&&G0===game&&game.phase==='dead'&&!game.solo&&Math.random()<.6)R3.tos(0)},480);
     const g=game,gold=g.pts[0]===3&&g.pts[1]===3;
     say(d.over?(d.team?'You lose':'You win!'):d.game?(d.team?'Their game':'Your game!'):gold?'Golden point':d.team?'Their point':'Your point!',d.why,1900);
   }
@@ -1618,7 +1655,7 @@ const fx1=(e,d)=>{
     if(TU){tutorSimpan(TU.b);$('otitle').textContent='Tutorial complete!';$('again').textContent='Play a match'}
     $('oxp').innerHTML='';if(g.P[0].c.id==='nara'){const x=dapatXp(g);naraUI('oxp',x);if(x.naik){$('otitle').textContent+=' Level up!';g.winner&&bunyi('hadiah')}}
     const buka=()=>{if(mode!=='over'||game!==g)return;$('over').hidden=false;$('over').scrollTop=0;$('again').focus({preventScroll:true})};
-    if(!g.winner)pose(g,g.cup&&cup.done?'Champions!':'Victory!',buka);else{buka();komikOn=true;lagu([392,349,311,262],.22,.5,190);komikOn=false;const c=CHARS.indexOf(g.P[1].c);nanti(900,()=>mode==='over'&&game===g&&ucapkan(c,'tumbang'+(Math.random()*3|0)))}
+    if(!g.winner)pose(g,g.cup&&cup.done?'Champions!':'Victory!',buka);else{buka();komikOn=true;lagu([392,349,311,262],.22,.5,190);komikOn=false;const c=CHARS.indexOf(g.P[g.solo?2:1].c);nanti(900,()=>mode==='over'&&game===g&&ucapkan(c,(g.solo?'menang':'tumbang')+(Math.random()*3|0)))}
   }
 };
 let tagT=0;
@@ -1724,7 +1761,7 @@ const contoh=(cv,k,t)=>{
 };
 let indBack='menu';
 const indView=from=>{indBack=from;close();$('ind').hidden=false;$('tools').hidden=true;$('ind').scrollTop=0;$('indi'+indi).focus({preventScroll:true});const t0=performance.now(),jalan=t=>{if($('ind').hidden)return;IND.forEach((_,i)=>contoh($('ic'+i),i,Math.max(0,t-t0)/1000));requestAnimationFrame(jalan)};IND.forEach((_,i)=>contoh($('ic'+i),i,1.4));requestAnimationFrame(jalan)};
-$('indm').onclick=()=>indView('menu');$('indp').onclick=()=>indView('paused');$('indok').onclick=()=>{close();$('tools').hidden=false;$(indBack).hidden=false};
+$('indm').onclick=()=>indView('atur');$('indp').onclick=()=>indView('paused');$('indok').onclick=()=>{close();$('tools').hidden=false;$(indBack).hidden=false};
 
 /* ---------- map ---------- */
 // sky: gradasi dari puncak ke horizon. raw: warna map pertama dipakai apa adanya, map lain dikonversi dari sRGB.
@@ -1872,7 +1909,7 @@ const petaView=()=>{
   $('pmate').innerHTML=CHARS.map((c,i)=>i===NARA||!cBuka(i)||(i===p?0:f.includes(i)&&i>5)?'':`<option value="${i}"${i===p?' selected':''}>${c.name}</option>`).join('');
   $('prk').innerHTML=RACKETS.map((r,i)=>rBuka(i)?`<option value="${i}"${i===kisah.rk?' selected':''}>${r.name}: ${r.skill}</option>`:'').join('');
   const pn=poinNara();$('pnara').innerHTML=`Malcolm level ${nara.lv}${pn?` <em>${pn}</em>`:''}`;$('pulang').hidden=!su;
-  $('pgo').textContent=su?'Play again':'Play chapter '+(pilihBab+1);$('pjudul').textContent=d>7?'The sunset is back!':'Chasing the sunset';
+  isiTombol('pmateb','c',p,'Partner');isiTombol('prkb','r',kisah.rk,'Racket');$('pgo').textContent=su?'Play again':'Play chapter '+(pilihBab+1);$('pjudul').textContent=d>7?'The sunset is back!':'Chasing the sunset';
 };
 const kisahView=()=>{close();mode='menu';mix();hud(false);$('tools').hidden=true;$('msg').classList.remove('on');demo();pilihBab=Math.min(kisah.d,7);R3.map(BAB[pilihBab].m);$('story').hidden=false;petaView();$('pgo').focus({preventScroll:true})};
 const kisahMain=(b,komikDulu=true)=>{const[p,f]=regu(b),B=BAB[b],go=()=>begin({lvl:B.l,assist:$('assist').checked,map:B.m,to:b===7?3:2,cerita:b},[[NARA,kisah.rk],[p,CHARS[p].fav],...f.map(c=>[c,CHARS[c].fav])],`Against ${f.map(c=>CHARS[c].name).join(' and ')}. First to ${b===7?3:2} games`);komikDulu?komik(b,'a',go):go()};
@@ -1898,17 +1935,17 @@ const skillUI=()=>{const p=game.P[0],e=$('skill'),on=p.arm||p.turbo>0||game.slow
 
 /* ---------- alur ---------- */
 const hud=on=>{for(const i of ['score','pause','skill','dash','stam','rak'])$(i).hidden=!on;$('tools').hidden=false;$('jump').hidden=!on||!touch;$('touch').hidden=!on||!touch;$('keys').hidden=!on||touch;document.body.classList.toggle('hp',touch);if(!on)$('serve').hidden=true};
-const close=()=>{usaiUlang();diam();antre=null;penDiam();if(VP){clearTimeout(VP.h);VP=null;R3.free(null);$('juara').hidden=true}balon.forEach(b=>b.t=0);for(const i of ['menu','load','cup','ind','paused','over','story','nara','komik','daring','kelas'])$(i).hidden=true};
+let PV=null;const close=()=>{if(PV){PV=null;R3.free(null)}usaiUlang();diam();antre=null;penDiam();if(VP){clearTimeout(VP.h);VP=null;R3.free(null);$('juara').hidden=true}balon.forEach(b=>b.t=0);for(const i of ['menu','load','cup','ind','paused','over','story','nara','komik','daring','kelas','pilih','atur','cara'])$(i).hidden=true};
 const pick=n=>+document.querySelector(`[name=${n}]:checked`).value;
 const demo=()=>{game=new Game({lvl:1,demo:true,fx,team:draft(rand(6)|0,rand(5)|0)});R3&&R3.cast(game)};
 const save=()=>{const o={lvl:pick('lvl'),assist:$('assist').checked,me:pick('me'),mate:+$('mate').value,rk:pick('rk'),map:pick('map'),mode:pick('mode')};try{localStorage.padel=JSON.stringify(o)}catch(e){}return o};
 const begin=(o,team,sub)=>{
   audio();close();mode='play';streak=0;mix();R3.map(o.map);
-  game=new Game({lvl:o.lvl,assist:o.assist,cup:!!o.cup,map:o.map,to:o.to,cerita:o.cerita,duo:o.duo,tamu:o.tamu,lag:o.lag,kirim:o.kirim,manusia:o.manusia,kursi:o.kursi,latih:o.latih,fx,team});latP=1;if(o.latih)game.wait=2;R3.cast(game);skillUI();board();hud(true);document.activeElement?.blur();
+  game=new Game({lvl:o.lvl,assist:o.assist,cup:!!o.cup,map:o.map,to:o.to,cerita:o.cerita,duo:o.duo,tamu:o.tamu,lag:o.lag,kirim:o.kirim,manusia:o.manusia,kursi:o.kursi,latih:o.latih,solo:o.solo,fx,team});latP=1;if(o.latih)game.wait=2;R3.cast(game);skillUI();board();hud(true);document.activeElement?.blur();
   say(TU?TU.s.t:o.latih?PUKUL[o.latih][0]:o.cup?BABAK[cup.r]:o.cerita>=0?'Chapter '+(o.cerita+1):['Your serve','Partner\'s serve','Their serve'][Math.min(2,game.server.i)],sub||'Press left or right to aim',2200);
-  for(const k in emo)delete emo[k];const G=game;Promise.all([...game.P.map(p=>CHARS.indexOf(p.c)),12,13].map(muatSuara)).then(()=>setTimeout(()=>{if(G.latih)return;const ok=()=>game===G&&mode==='play'&&G.phase==='serve',sapa=()=>ok()&&omong(1,'mulai',2,{usai:()=>setTimeout(()=>ok()&&omong(2+(Math.random()*2|0),'mulai',2),250)});if(!ok())return;penonton('poin',.6);if(!komen(o.cup&&cup.r===2||o.cerita===7?'final':'buka',.6,()=>setTimeout(sapa,200)))sapa()},500));
+  for(const k in emo)delete emo[k];const G=game;Promise.all([...game.P.map(p=>CHARS.indexOf(p.c)),12,13].map(muatSuara)).then(()=>setTimeout(()=>{if(G.latih)return;const ok=()=>game===G&&mode==='play'&&G.phase==='serve',sapa=()=>ok()&&G.solo?omong(2,'mulai',2):ok()&&omong(1,'mulai',2,{usai:()=>setTimeout(()=>ok()&&omong(2+(Math.random()*2|0),'mulai',2),250)});if(!ok())return;penonton('poin',.6);if(!komen(o.cup&&cup.r===2||o.cerita===7?'final':'buka',.6,()=>setTimeout(sapa,200)))sapa()},500));
 };
-const start=()=>{const o=save();if(o.mode===4){const k=Object.keys(PUKUL)[pick('lth')];return begin({...o,latih:k},draft(o.me,o.rk,o.mate),PUKUL[k][1])}begin(o,draft(o.me,o.rk,o.mate))};
+const start=()=>{const o=save();if(o.mode===4){const k=Object.keys(PUKUL)[pick('lth')];return begin({...o,latih:k},draft(o.me,o.rk,o.mate),PUKUL[k][1])}const T=draft(o.me,o.rk,o.mate);o.mode===5?begin({...o,solo:1},T,`Against ${CHARS[T[2][0]].name}. No partner, the whole side is yours`):begin(o,T)};
 
 /* ---------- turnamen ---------- */
 // Gugur 8 tim. Tim 0 selalu kamu. res[babak] = daftar {w: tim pemenang, s: skor menurut urutan bagan}.
@@ -1943,14 +1980,13 @@ const cupView=()=>{
   $('cup').hidden=false;$('cup').scrollTop=0;if(cup.r&&innerWidth<=720)document.querySelector(cup.done?'#bracket section:last-child .tm':'.tm.now').scrollIntoView({block:'center'});$('cgo').focus({preventScroll:true});
 };
 const cupPlay=()=>begin({...cup.o,lvl:cupLvl(),map:cup.maps[cup.r],cup:1},[...cup.t[0].p,...foe().p],`Against ${foe().n} at ${MAPS[cup.maps[cup.r]].n}`);
-const cupAgain=()=>{cup=null;try{localStorage.removeItem('padelCup')}catch(e){}close();$('load').hidden=false;$('tools').hidden=true;$('load').scrollTop=0;$('go').textContent='View bracket'};
+const cupAgain=()=>{cup=null;try{localStorage.removeItem('padelCup')}catch(e){}$('mode1').checked=true;mulaiPilih()};
 const modeUI=()=>{
-  const md=pick('mode'),t=md===1,ks=md===2,on=cup&&!cup.done;const dr=md===3,lt=md===4;$('fmap').hidden=t||ks||dr||lt;$('flvl').hidden=ks||dr||lt;$('flatih').hidden=!lt;latihUI.p=+(document.querySelector('[name=lth]:checked')||{value:1}).value;latihUI();hariUI();gayaUI();document.querySelector('.mate').hidden=$('indm').hidden=lt;$('cupinfo').hidden=!t&&!ks&&!dr;
+  const md=pick('mode'),t=md===1,on=cup&&!cup.done,lt=md===4;$('fmap').hidden=md!==0&&md!==5;$('flvl').hidden=lt;$('flatih').hidden=!lt;latihUI.p=+(document.querySelector('[name=lth]:checked')||{value:1}).value;latihUI();hariUI();gayaUI();
   let n=0;try{n=+localStorage.padelPiala||0}catch(e){}
-  $('cupinfo').textContent='Knockout with 8 teams: quarterfinal, semifinal, final. The map and rivals change every round, and it keeps getting harder. '+(on?`You are in the ${BABAK[cup.r].toLowerCase()}.`:'')+(n?` Your trophies: ${n}.`:'');
-  if(ks)$('cupinfo').textContent=kisah.d>7?'The sunset is back. You can replay every chapter.':'Baron Gloom stole the Sunset Racket, and the sunset went with it. Travel to 8 places as Malcolm, turn rivals into friends, and unlock new characters and rackets.'+(kisah.d?` You are on chapter ${kisah.d+1}.`:'');
-  if(dr)$('cupinfo').textContent='Play with up to 3 friends, each on their own device. One of you makes a room, the others join with its code. Pick your teams and fill empty seats with bots.';
-  $('play').textContent=dr?'Play online':ks?kisah.d?'Continue story':'Start story':t&&on?'Continue tournament':'Choose players';$('go').textContent=t?'View bracket':lt?'Start practice':'Start match';
+  $('ms2').textContent=kisah.d>7?'Replay any chapter':kisah.d?`Chapter ${kisah.d+1} of 8`:'8 story chapters';$('ms0').textContent='2 against 2, best of 5';$('ms5').textContent='You against one rival';
+  $('ms1').textContent=on?`Continue: ${BABAK[cup.r].toLowerCase()}`:n?`8 teams. Trophies: ${n}`:'8 teams, 3 rounds';$('ms3').textContent='With up to 3 friends';$('ms4').textContent='One shot at a time';
+  $('go').textContent=t?'View bracket':lt?'Start practice':'Start match';
 };
 /* ---------- online: room sampai 4 orang ----------
    Sambungan langsung antar browser (WebRTC lewat PeerJS). Server PeerJS cuma mempertemukan kode, permainannya tidak lewat sana.
@@ -2066,14 +2102,14 @@ const dkunci=on=>{for(const i of['dbuat','dgabung','dkodein'])$(i).disabled=on};
 const isiPilihan=()=>{const a=+($('dme').value||pick('me')),b=+($('drk').value||pick('rk'));$('dme').innerHTML=CHARS.map((c,i)=>cBuka(i)?`<option value="${i}"${i===a?' selected':''}>${c.name} (${c.kind})</option>`:'').join('');$('drk').innerHTML=RACKETS.map((c,i)=>rBuka(i)?`<option value="${i}"${i===b?' selected':''}>${c.name}: ${c.skill}</option>`:'').join('')};
 const daringView=()=>{close();mode='menu';mix();hud(false);$('tools').hidden=true;$('msg').classList.remove('on');demo();isiPilihan();dkunci(false);dstat('');$('dawal').hidden=false;$('dkamar').hidden=$('dgo').hidden=true;$('daring').classList.remove('buka');$('dback').textContent='Back to menu';$('daring').hidden=false;$('dkodein').value?$('dgabung').focus():$('dbuat').focus()};
 const kamarView=t=>{
-  const n=N;if(!n)return daringView();if($('daring').hidden)daringView();if(n.host)siarKamar();if(!n.v)return;
+  const n=N;if(!n)return daringView();if(PV){if(n.host)siarKamar();return}if($('daring').hidden)daringView();if(n.host)siarKamar();if(!n.v)return;
   $('dawal').hidden=true;$('dkamar').hidden=false;$('daring').classList.add('buka');$('dgo').hidden=false;$('dback').textContent='Leave room';$('dkode').textContent=n.kode;
   const o=n.o||aturan(),v=n.v,teman=v.some((a,i)=>a[0]===2&&i!==n.kursi),kosong=v.some(a=>!a[0]);
   v.forEach((a,i)=>{const me=i===n.kursi,b=a[0]===2?'':n.host?a[0]?`<button type="button" class="alt" data-buka="${i}">Remove bot</button>`:`<button type="button" class="alt" data-bot="${i}">Add bot</button>`:`<button type="button" class="alt" data-duduk="${i}">Sit here</button>`;
     $('ks'+i).className='ks'+(me?' aku':'')+(a[0]?'':' kosong');$('ks'+i).innerHTML=(a[0]?`<img alt="" src="${$('ci'+a[1]).src}">`:'<i></i>')+`<div><strong>${a[0]?CHARS[a[1]].name:'Open seat'}</strong><span>${me?'You':a[0]===2?i?'Friend':'Host':a[0]?'Bot':'Send the code to a friend'}</span></div>${b}`});
   $('dmap').value=o.map;$('dlvl').value=o.lvl;for(const i of['dmap','dlvl'])$(i).disabled=!n.host;
   $('dgo').disabled=!n.host||!teman;$('dgo').textContent=!n.host?'Waiting for the host':teman&&kosong?'Fill with bots and start':'Start match';
-  dstat(t||(n.host?teman?'Friends can pick their own seat, on your team or against you.':'The room is open. Up to 3 friends can join.':n.main?'A match is running. You join the next one.':'You are in. The host starts the match.'));R3.map(o.map);
+  isiTombol('dmeb','c',+$('dme').value,'Character');isiTombol('drkb','r',+$('drk').value,'Racket');dstat(t||(n.host?teman?'Friends can pick their own seat, on your team or against you.':'The room is open. Up to 3 friends can join.':n.main?'A match is running. You join the next one.':'You are in. The host starts the match.'));R3.map(o.map);
 };
 $('dmap').innerHTML=MAPS.map((m,i)=>`<option value="${i}">${m.n}</option>`).join('');$('dlvl').innerHTML=LV.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
 $('dbuat').onclick=()=>{audio();buatKamar()};$('dgabung').onclick=()=>{audio();gabung()};$('dkodein').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('dgabung').click()}};
@@ -2092,7 +2128,7 @@ addEventListener('hashchange',undangan);
 const nm=(...a)=>d=>a.includes(d.name),TUTOR=[
   ['First steps','Run, stand, time and aim',[
     {t:'Run',s:'Use {WASD} to run into both rings.',l:'jalan',b:['Ring 1','Ring 2']},
-    {t:'Dash',s:'Hold a direction and press {Shift} to dash.',l:'jalan',ev:'dash'},
+    {t:'Dash',s:'Hold a direction and press {Shift} to dash. This is only running. Trick shots with a ball are in chapter 5.',l:'jalan',ev:'dash'},
     {t:'Where to stand',s:'Run to the ring on the floor. It puts the ball beside your body, not too close and not too far. Then tap {J}.',l:'dasar',bebas:1,ok:(d,a)=>!a.pos,salah:'Stand on the floor ring before you hit'},
     {t:'Perfect timing',s:'Hold {J}, and let go when the outer ring meets the inner one. Do it twice.',l:'dasar',n:2,ok:d=>d.perfect,salah:'Let go right when the two rings meet'},
     {t:'Left and right',s:'While you hold {J}, press left or right to aim. Send one to each side.',l:'dasar',b:['Left','Right'],bg:(d,a)=>a.ax<-.4?0:a.ax>.4?1:-1,salah:'Press left or right while you hold'},
@@ -2164,7 +2200,7 @@ const tutorSimpan=b=>{if(!tamat.includes(b))tamat.push(b);try{localStorage.padel
 const tutorBab=b=>{tutorSimpan(b);bunyi('hadiah');kelasView(`${TUTOR[b][0]} done!`)};
 let bab=0;const kelasView=(judul,baru)=>{TU=null;close();tutorUI();document.body.classList.remove('tutor');mode='menu';mix();hud(false);$('tools').hidden=true;$('msg').classList.remove('on');demo();R3.map(0);
   const k=TUTOR.findIndex((_,i)=>!tamat.includes(i));bab=k<0?0:k;$('kelast').textContent=judul||'Tutorial';$('kelasp').textContent=baru?'New here? Learn every shot by playing it. Each step waits until you get it right.':k<0?'You finished every chapter. Pick one to play it again.':'Each step waits until you get it right. Pick a chapter.';$('kelasb').textContent=baru?'Skip for now':'Back to menu';
-  $('babs').innerHTML=TUTOR.map((t,i)=>`<label><input type="radio" name="bab" value="${i}"${i===bab?' checked':''}><strong>${i+1}. ${t[0]}</strong><span>${t[1]}</span>${tamat.includes(i)?'<b>✓ Done</b>':''}</label>`).join('');$('kelas').hidden=false;$('kelas').scrollTop=0;$('kelasgo').focus({preventScroll:true})};
+  $('babs').innerHTML=TUTOR.map((t,i)=>`<label><input type="radio" name="bab" value="${i}"${i===bab?' checked':''}><strong>${i+1}. ${t[0]}</strong><span>${t[1]}</span><em>${langkah(i).length} steps</em>${tamat.includes(i)?'<b>✓ Done</b>':''}</label>`).join('');$('kelas').hidden=false;$('kelas').scrollTop=0;$('kelasgo').focus({preventScroll:true})};
 $('babs').onchange=()=>bab=pick('bab');$('kelas').onsubmit=e=>{e.preventDefault();mendatar();audio();tutorLangkah(bab,0)};$('kelasb').onclick=()=>{try{localStorage.padelTutor=JSON.stringify(tamat)}catch(e){}toMenu()};
 $('tutm').onclick=()=>kelasView();
 
@@ -2177,9 +2213,79 @@ const resume=d=>{setTimeout(tutorUI);if(game.kirim&&d!==1)kirimMain({k:'lanjut'}
 const tegak=matchMedia('(pointer:coarse) and (orientation:portrait)');
 const mendatar=async()=>{if(!matchMedia('(pointer:coarse)').matches)return;try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen({navigationUI:'hide'})}catch(e){}try{await screen.orientation.lock('landscape')}catch(e){}};
 tegak.addEventListener('change',()=>{if(tegak.matches&&mode==='play'&&!game.kirim)pause()});$('putar').onclick=mendatar;
-$('menu').addEventListener('submit',e=>{e.preventDefault();mendatar();audio();mix();if(pick('mode')===3){save();return daringView()}if(pick('mode')===2){save();return kisahView()}if(pick('mode')===1&&cup&&!cup.done)return cupView();close();$('load').hidden=false;$('tools').hidden=true;$('load').scrollTop=0});
+/* ---------- halaman pilih karakter dan raket, dengan video skill ----------
+   Videonya bukan rekaman: pertandingan kecil yang dimainkan skrip, digambar mesin yang sama lalu disalin ke bingkai. */
+const PVK=[[[.4,3.2,13.4],[0,.9,4.6],36],[[.5,4.6,14.6],[0,.35,.2],37]],PVT={power:'35% faster!',tipu:'Fooled!',aim:'Right in the corner!',spin:'Wild kick!',beku:'Frozen!',magnet:'Extra reach!'};
+const pvMain=()=>{const V=PV,o=V.o,i=V.i,c=o.t==='c'?i:o.me??5,r=o.t==='r'?i:o.rk??CHARS[i].fav,L=[0,5,1,3,2,4].filter(k=>k!==c),a=o.t==='r'?RACKETS[i].arm:'';
+  const jauh=o.t==='c'||a==='turbo';
+  const g=new Game({solo:1,lvl:a==='umpan'?3:1,assist:true,latih:jauh?'trik':'slice',team:[[c,r],...L.slice(0,3).map(k=>[k,CHARS[k].fav])],fx:(e,d)=>{
+    if(!PV||PV.g!==g)return;
+    if(e==='dash')R3.dashFx(d);
+    if(['hit','floor','glass','skill'].includes(e))fx(e,d);
+    if(e==='skill'||e==='dash'&&d.p===g.P[0]&&o.t==='c')pvCap(o.t==='c'?CHARS[c].d.name:RACKETS[i].skill);
+    if(e==='floor'&&V.hit&&g.last===0&&['aim','spin'].includes(a)&&V.sisa>1)pvCap(PVT[a]);if(e==='hit'){if(d.p===g.P[0]){V.hit=1;if(['power','tipu','magnet'].includes(a))pvCap(PVT[a]);V.sisa=o.t==='c'?1.5:a==='umpan'?4:2.3}else if(d.p.team&&V.hit&&a==='umpan'&&!V.balas){V.balas=1;V.sisa=1.6;pvCap('Easy pop-up!')}}
+    if(e==='point'||e==='latih')V.sisa=Math.min(V.sisa,.8)}});
+  g.polos=!o.gaya;Object.assign(V,{g,a,sisa:7,t0:-1,skill:0,ef:0,cin:0,hit:0,balas:0,dash:0,cam:PVK[o.t==='c'||['magnet','turbo','fajar'].includes(a)?0:1]});g.wait=.5;game=g;acc=0;R3.cast(g);R3.bersih();$('plb').classList.remove('on')};
+const pvCap=t=>{const b=$('plb');b.textContent=t;b.classList.remove('on');void b.offsetWidth;b.classList.add('on')};
+const pvLangkah=dt=>{const V=PV,g=V.g,p=g.P[0],I=g.input,a=V.a,ch=V.o.t==='c';
+  if((V.sisa-=dt)<=0)return pvMain();
+  if(g.phase!=='rally')return;
+  if(V.t0<0){V.t0=0;V.sisi=Math.sign(g.b.vx)||1;p.st=1;p.sk=1;g.latih=null;g.last=1;                       // sesudah bola pertama, lawan boleh membalas
+    if(a==='fajar')p.rh=1,p.st=0;
+    if(a==='magnet'&&p.plan){p.x=clamp(p.plan.bx-V.sisi*(p.R+.22),-4.4,4.4);p.z=p.plan.z;V.x=p.x;V.z=p.z}}
+  V.t0+=dt;
+  if(ch){const s=!V.dash&&g.last===1&&g.cegat(p);if(s&&s.t<.5){V.dash=1;I.x=Math.sign(s.x-p.x);I.z=0;g.dash()}
+    if(V.hit&&V.dash===1&&p.c.d.n>1&&V.sisa<1.25){V.dash=2;p.st=1;p.dcd=0;I.x=-Math.sign(p.x)||1;I.z=0;g.dash()}else if(V.dash&&!p.tr)I.x=0;return}
+  if(V.skill&&(V.ef=(V.ef||0)-dt)<=0){const l=g.P[2];V.ef=.13;       // tanda di lapangan untuk skill yang tidak berbentuk pukulan
+    if(a==='beku')R3.debu(l.x,.9,l.z,'#bfe9ff',5,1.1,.2,0,.5,0),R3.debu(l.x,.1,l.z,'#ffffff',3,1.4,.16,0,.2,0);
+    if(a==='turbo'&&!V.hit)R3.debu(p.x,.5,p.z,'#ff8a5c',4,.7,.2,-p.vx*.3,.4,-p.vz*.3);
+    if(a==='slow'&&g.slowT>0)R3.debu(l.x,1,l.z,'#2bb5a8',3,.8,.17,0,.4,0),R3.debu(g.b.x,g.b.y,g.b.z,'#2bb5a8',2,.4,.12,0,.2,0);
+    if(a==='magnet'&&!V.hit&&!V.cin--){V.cin=2;R3.ring(p.x,.03,p.z,0);R3.debu(p.x,1,p.z,'#e4483c',4,2.2,.13,0,.5,0)}
+    if(a==='tipu'&&V.hit&&V.sisa>1.4)R3.debu(l.x,2.1,l.z,'#f2b84b',3,.7,.15,0,.9,0)}
+  if(!V.skill&&V.t0>(a==='fajar'?.35:.12)){V.skill=1;p.sk=1;g.skill()}
+  g.aim.x=a==='umpan'?0:-(Math.sign(p.x)||1)*.95;g.aim.z=.3;
+  if(a==='magnet'&&!V.hit){p.x=V.x;p.z=V.z;p.vx=p.vz=0}
+  if(V.hit||!p.plan)return;
+  const s=a==='spin'?'drop':'drive';if(!p.ch&&!p.swing&&p.plan.t<(a==='turbo'?.2:.62))g.press(s);else if(p.ch&&p.plan.t<.05)g.release(s)};
+const pvSalin=()=>{const V=PV,k=$('plc'),x=k.getContext('2d'),w=cv.width,h=cv.height,q=k.width/k.height,sw=Math.min(w,h*q),sh=sw/q;x.drawImage(cv,(w-sw)/2,(h-sh)/2,sw,sh,0,0,k.width,k.height)};
+const pvKamera=()=>{const V=PV,p=V.g.P[0],[e,l,f]=V.cam,s=V.cam===PVK[0]?.45:.15;V.kx=V.kx===undefined?p.x*s:V.kx+(p.x*s-V.kx)*.06;const w=cv.clientWidth/Math.max(1,cv.clientHeight),z=w<16/9?2*Math.atan(Math.tan(f*Math.PI/360)*(16/9)/w)*180/Math.PI:f;R3.free([[e[0]+V.kx,e[1],e[2]],[l[0]+V.kx,l[1],l[2]],z])};
+// o: t 'c' atau 'r', h judul, n [langkah, jumlah], v pilihan awal, no(i) alasan tidak bisa dipilih, ok(i), balik(), go teks tombol, gaya: milik pemain sendiri, me/rk pasangan di video
+const pilihView=o=>{close();mode='menu';mix();hud(false);$('tools').hidden=true;$('msg').classList.remove('on');R3.map(o.map??pick('map'));
+  PV={o,i:o.v};$('plh').textContent=o.h;$('pln').textContent=o.n?`Step ${o.n[0]} of ${o.n[1]}`:'';$('plok').textContent=o.go||'Next';
+  const A=o.t==='c'?CHARS:RACKETS;$('plg').className=o.t;$('plg').innerHTML=A.map((c,i)=>{const no=o.no(i);return`<button type="button" data-i="${i}" class="${no?'kunci':''}" aria-pressed="${i===o.v}"><img alt="" src="${$((o.t==='c'?'ci':'ri')+i).src}"><strong>${c.name}</strong>${no?`<em>${no}</em>`:''}</button>`}).join('');
+  $('pilih').hidden=false;plIsi();pvMain();$('plg').children[o.v].focus({preventScroll:true})};
+const plIsi=()=>{const{o,i}=PV,C=o.t==='c',c=(C?CHARS:RACKETS)[i],no=o.no(i);
+  const W=C?BAJU:CAT,j=C?'b':'c',kini=C?harian.bj:harian.ct,cat=o.gaya&&harian.n?W.map((b,k)=>punya(j,k)?`<button type="button" data-w="${k}" title="${b[0]}" aria-label="${b[0]}" aria-pressed="${k===kini}" style="background:${b[1]?`linear-gradient(135deg,${b[1]} 55%,${b[2]} 55%)`:'#fff'}">${b[1]?'':'×'}</button>`:'').join(''):'';
+  $('pld').innerHTML=`<div><h3>${c.name}${C?` <small>${c.kind}</small>`:''}</h3><p><b>${C?`Dash: ${c.d.name}`:c.skill}.</b> ${C?c.d.s:c.desc}.</p>${C?`<p><b>Perk.</b> ${c.pas}.</p>`:''}${cat?`<div class="wrn"><span>${C?'Outfit':'Paint'}</span>${cat}</div>`:''}</div>${bars(C?CS:RS,c.st)}`;
+  $('plok').disabled=!!no;for(const b of $('plg').children)b.setAttribute('aria-pressed',+b.dataset.i===i)};
+$('plg').onclick=e=>{const b=e.target.closest('button');if(!b||!PV)return;audio();PV.i=+b.dataset.i;plIsi();pvMain()};
+$('plg').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1,ArrowDown:0,ArrowUp:0}[e.code];if(d===undefined)return;e.preventDefault();const B=[...$('plg').children],i=B.indexOf(document.activeElement),k=getComputedStyle($('plg')).gridTemplateColumns.split(' ').length,b=B[i+(d||(e.code==='ArrowDown'?k:-k))];if(b){b.focus();b.click()}};
+$('pld').onclick=e=>{const b=e.target.closest('[data-w]');if(!b||!PV)return;harian[PV.o.t==='c'?'bj':'ct']=+b.dataset.w;simpanHari();plIsi();R3.cast(game)};
+$('pilih').onsubmit=e=>{e.preventDefault();if(!PV)return;const{o,i}=PV;if(o.no(i))return;audio();close();o.ok(i)};
+$('plbk').onclick=()=>{const o=PV&&PV.o;close();o?o.balik():toMenu()};
+const kunciC=i=>cBuka(i)?'':'Chapter '+babDari('c',i),kunciR=i=>rBuka(i)?'':'Chapter '+babDari('r',i);
+let ALUR=[];
+const alurKe=k=>{const L=ALUR,n=[k+1,L.length],balik=()=>alurKe(k-1),me=pick('me'),lanjut=()=>{save();alurKe(k+1)};
+  if(k<0)return toMenu();
+  if(L[k]==='c')return pilihView({t:'c',h:'Choose your character',n,v:me,no:kunciC,gaya:1,balik,ok:i=>{$('me'+i).checked=true;mates();lanjut()}});
+  if(L[k]==='p')return pilihView({t:'c',h:'Choose your partner',n,v:+$('mate').value,no:i=>i===me?'You':kunciC(i),balik,ok:i=>{$('mate').value=i;lanjut()}});
+  if(L[k]==='r')return pilihView({t:'r',h:'Choose your racket',n,v:pick('rk'),no:kunciR,gaya:1,me,balik,ok:i=>{$('rk'+i).checked=true;lanjut()}});
+  close();mode='menu';demo();R3.map(pick('map'));modeUI();$('tools').hidden=true;$('loadj').textContent=pick('mode')===4?'Choose a shot':pick('mode')===1?'Choose the level':'Choose the court';$('loadn').textContent=`Step ${n[0]} of ${n[1]}`;$('load').hidden=false;$('go').focus({preventScroll:true})};
+const mulaiPilih=()=>{ALUR=pick('mode')>3?['c','r','x']:['c','p','r','x'];alurKe(0)};
+// story dan online: kembali ke halaman asalnya
+const isiTombol=(id,j,i,t)=>{$(id).innerHTML=`<img alt="" src="${$((j==='c'?'ci':'ri')+i).src}"><span><small>${t}</small><b>${(j==='c'?CHARS:RACKETS)[i].name}</b></span>`};
+{const pulang=()=>{const b=pilihBab;kisahView();pilihBab=b;R3.map(BAB[b].m);petaView()},isi=(s,i)=>{$(s).value=i;$(s).onchange({target:$(s)});pulang()};
+  $('pmateb').onclick=()=>{const boleh=[...$('pmate').options].map(q=>+q.value);pilihView({t:'c',h:'Choose your partner',go:'Done',v:+$('pmate').value,map:BAB[pilihBab].m,no:i=>i===NARA?'You':kunciC(i)||(boleh.includes(i)?'':'Rival here'),balik:pulang,ok:i=>isi('pmate',i)})};
+  $('prkb').onclick=()=>pilihView({t:'r',h:'Choose your racket',go:'Done',v:kisah.rk,me:NARA,gaya:1,map:BAB[pilihBab].m,no:kunciR,balik:pulang,ok:i=>isi('prk',i)});
+  const kamar=()=>N?kamarView():daringView(),set=(s,i)=>{$(s).value=i;$(s).onchange();kamar()};
+  $('dmeb').onclick=()=>pilihView({t:'c',h:'Choose your character',go:'Done',gaya:1,v:+$('dme').value,no:kunciC,balik:kamar,ok:i=>set('dme',i)});
+  $('drkb').onclick=()=>pilihView({t:'r',h:'Choose your racket',go:'Done',gaya:1,v:+$('drk').value,me:+$('dme').value,no:kunciR,balik:kamar,ok:i=>set('drk',i)})}
+$('mods').onclick=e=>{const b=e.target.closest('[data-mode]');if(b){$('mode'+b.dataset.mode).checked=true;save();$('play').click()}};
+const bukaDari=id=>{close();$('tools').hidden=true;$(id).hidden=false;$(id).scrollTop=0},keMenu=()=>{save();close();$('tools').hidden=false;$('menu').hidden=false};
+$('atm').onclick=()=>bukaDari('atur');$('crm').onclick=()=>bukaDari('cara');$('aturok').onclick=$('caraok').onclick=keMenu;
+$('menu').addEventListener('submit',e=>{e.preventDefault();mendatar();audio();mix();if(pick('mode')===3){save();return daringView()}if(pick('mode')===2){save();return kisahView()}if(pick('mode')===1&&cup&&!cup.done)return cupView();mulaiPilih()});
 $('load').addEventListener('submit',e=>{e.preventDefault();if(pick('mode')===1){audio();newCup(save());cupView()}else start()});
-$('back').onclick=()=>{close();modeUI();$('tools').hidden=false;$('menu').hidden=false};
+$('back').onclick=()=>alurKe(ALUR.length-2);
 $('jump').addEventListener('pointerdown',e=>{e.preventDefault();if(mode==='play')game.jump()});
 $('jump').onclick=e=>{if(e.detail===0&&mode==='play')game.jump()};
 $('dash').addEventListener('pointerdown',e=>{e.preventDefault();if(mode==='play')game.dash()});
@@ -2459,7 +2565,7 @@ const stage=()=>{
     return{g,b,up,hip,hd,legs,L,Le,A,Ae,eb,en,rk,rp,eyes,wag,glow,mulut,buka,alis,rv:[0,0],look:c.look,ph:rand(6),yaw:0,sq:0,sv:0,air:0,last:0,tp:9,blink:rand(3),rot:[.3,.5,.2,1,0,0],lr:[.9,-.4,-.25,.9]};
   };
   let men=[],won=-1,free=null;
-  const cast=g=>{men.forEach(m=>S.remove(m.g));men=g.P.map((p,i)=>{const t=g.team&&g.team[i]||[],me=i===0&&!g.demo,q=dandan(p.c,p.r,me?harian.bj:t[2],me?harian.ct:t[3]);return person(q[0],q[1],p.team===1)});won=-1;vmFor=null};
+  const cast=g=>{men.forEach(m=>S.remove(m.g));men=g.P.map((p,i)=>{const t=g.team&&g.team[i]||[],me=i===0&&!g.demo&&!g.polos,q=dandan(p.c,p.r,me?harian.bj:t[2],me?harian.ct:t[3]);return person(q[0],q[1],p.team===1)});won=-1;vmFor=null};
   // potret kartu dirender dari model yang sama
   const portraits=()=>{
     const Q=new T.Scene(),c=new T.PerspectiveCamera(26,1.3,.1,20);Q.background=new T.Color('#f6b48f');
@@ -2517,7 +2623,7 @@ const stage=()=>{
     const f=side(p.team),v=Math.hypot(p.vx,p.vz),b=g.b,tr=tired(p),L=m.look,ju=p.jd?clamp(p.jt/p.jd,0,1):0,air=ju>0&&ju<1&&p.jt<p.jd;let jy=4*ju*(1-ju)*p.jh;if(m===men[0]){if(p.fly&&p.human&&mode!=='menu'&&!RP)m.lt=1;else if(!air||RP||mode==='menu')m.lt=0;loncatan=m.lt?4*ju*(1-ju)*LT*(calm?.4:1):0;jy+=loncatan}
     const dk=p.dash>0||(p.run>0&&m.dk==='sprint')?m.dk:null,dead=g.phase==='dead'&&mode!=='menu',jr=VP&&p.i<2?GAYAJ[CHARS.indexOf(p.c)]:null,aksi=jr&&VP.t>1.15+p.i*.35?jr:null,joy=!!jr||dead&&won===p.team,sad=dead&&won===1-p.team;m.dt+=dt;
     const E=q=>1-Math.exp(-dt*q),to=(o,k,w,q)=>{o[k]+=(w-o[k])*E(q)};
-    m.eb.visible=mode!=='menu'&&!VP&&!RP;m.en.scale.x=Math.max(.02,p.st);m.en.position.x=(1-p.st)*-.26*f;m.rk.visible=!p.patah;m.rk.rt.forEach((o,i)=>o.visible=p.rh<p.rhm-i);m.rp.forEach((o,i)=>o.visible=!p.human&&p.rh<p.rhm&&i<p.rh);m.en.material.color.set(p.st<.5?'#ff6a4a':'#5fe0a0');
+    m.eb.visible=(mode!=='menu'||!!PV&&PV.a==='fajar'&&p.team===0)&&!VP&&!RP;m.en.scale.x=Math.max(.02,p.st);m.en.position.x=(1-p.st)*-.26*f;m.rk.visible=!p.patah;m.rk.rt.forEach((o,i)=>o.visible=p.rh<p.rhm-i);m.rp.forEach((o,i)=>o.visible=!p.human&&p.rh<p.rhm&&i<p.rh);m.en.material.color.set(p.st<.5?'#ff6a4a':'#5fe0a0');
     // gerak kaki mengikuti arah lari
     const fv=-p.vz*f,lv=p.vx*f,a=Math.min(1,v/3.6),fast=Math.min(1.35,v/5.5),back=fv<-.4&&Math.abs(fv)>Math.abs(lv)*.8,want=v<.5?0:clamp(-Math.atan2(lv,Math.max(.01,Math.abs(fv)))*(back?-1:1),-1.15,1.15);
     to(m,'yaw',dk?0:want,12);const cs=p.ch||p.swing,ct=p.human&&cs&&p.plan&&p.plan.t<.3&&niat(p)==='contra'&&Math.abs(p.plan.bx)<4||p.anim&&p.anim.ct&&p.anim.t<.3;to(m.b.rotation,'y',hadap!==null?-hadap*f*1.35:dk&&dk!=='gasing'&&v>1?Math.atan2(-lv,fv):ct?2.5:aksi&&aksi.putar&&!calm?m.b.rotation.y+.5*aksi.putar*dt*14/7:0,dk?26:14);m.ph+=(back?-1:1)*v*dt*2.5*L.jln.f*(dk==='sprint'?.85:1);
@@ -2667,9 +2773,9 @@ const stage=()=>{
     const w=cv.clientWidth,h=cv.clientHeight;
     if(w!==W||h!==H||mutu!==mutu0){W=w;H=h;mutu0=mutu;r.setPixelRatio(Math.min(devicePixelRatio,2)*MUTU[mutu]);r.setSize(w,h,false);cam.aspect=w/h}
     clock+=dt;const g=game,b=g.b,asp=w/h,tall=asp<.9,menu=mode==='menu';
-    if(VP){VP.t+=dt;const q=VP.t,c=calm?0:Math.sin(q*.5)*.9,z=Math.max(0,1-q/.9);const tg=Math.max(men[0].look.h,men[1].look.h);free=[[c,1.4+z*.8,.12-(tg-1)*2-z*.3],[0,.62+tg*.55,4.2],50+z*14];}
+    if(VP){VP.t+=dt;const q=VP.t,c=calm?0:Math.sin(q*.5)*.9,z=Math.max(0,1-q/.9);const tg=Math.max(men[0].look.h,g.solo?0:men[1].look.h);const X=g.solo?men[0].g.position.x:0;free=[[c+X,1.4+z*.8,.12-(tg-1)*2-z*.3],[X,.62+tg*.55,4.2],50+z*14];}
     if(tosA){const s0=tosA.s;tosA.s+=dt;if(s0<.58&&tosA.s>=.58){const a=men[tosA.t*2].g.position,b=men[tosA.t*2+1].g.position;panN=clamp(a.x/7,-.6,.6);tepuk(tosA.t);panN=0;puff((a.x+b.x)/2,1.75,(a.z+b.z)/2,'#ffd23f',12,2.4,.13,0,.6,0)}if(tosA.s>1.4||g.phase!=='dead'||mode==='menu')tosA=null}
-    if(g.phase!=='dead')won=-1;men.forEach((m,i)=>{animate(m,g.P[i],g,dt);m.g.visible=!(g.latih&&i%2)});stepFx(dt);angin(dt);if(pestaT>0&&(pestaT-=dt,Math.random()<dt*14))puff(rand(-4,4),rand(3,5),rand(-3,6),['#ffd23f','#ff5fa8','#4cc6ff','#7dffb8'][rand(4)|0],10,2.4,.13,0,1.4,0);
+    if(g.phase!=='dead')won=-1;men.forEach((m,i)=>{animate(m,g.P[i],g,dt);m.g.visible=!((g.latih||g.solo)&&i%2)});stepFx(dt);angin(dt);if(pestaT>0&&(pestaT-=dt,Math.random()<dt*14))puff(rand(-4,4),rand(3,5),rand(-3,6),['#ffd23f','#ff5fa8','#4cc6ff','#7dffb8'][rand(4)|0],10,2.4,.13,0,1.4,0);
     const F=g.off||[0,0,0],kf=Math.exp(-dt*13);for(let i=0;i<3;i++)F[i]*=kf;const bx=b.x+F[0],bz=b.z+F[2];{const o=g.P[0];if(o.fly&&loncatan){naik=loncatan;puncak=Math.max(1,b.y)}else if(naik&&(RP||mode==='menu'||g.phase!=='rally'||g.n||g.last===1))naik=0}const by=Math.max(RB,b.y+F[1])+(g.P[0].fly?naik:naik*clamp((b.y-RB)/puncak,0,1));   // koreksi bola online disebar halus
     ball.position.set(bx,by,bz);ball.visible=!b.out||b.y>.1;if(dt>0)pos.unshift([bx,by,bz,clock]);while(pos.length>71||pos.length>1&&clock-pos[pos.length-1][3]>TL0)pos.pop();
     const live=g.phase==='rally'&&Math.hypot(b.vx,b.vy,b.vz)>3,tc=lin(WARNA[b.kind]||'#ffffff'),ts=(TEBAL[b.kind]||1)*(b.hot===2?1.5:b.hot?1.2:1);if(b.kind!==kind0||g.lastP!==last0){kind0=b.kind;last0=g.lastP;pos.length=1}trail.forEach((t,i)=>{const a=pos[i],q=pos[i+1],ln=q?Math.hypot(a[0]-q[0],a[1]-q[1],a[2]-q[2]):0;t.visible=live&&ln>.004;if(!t.visible)return;const f=1-(clock-q[3])/TL0,w=.115*ts*(.2+.8*f)*(fp>.5?.4:1)*(RP?.4:1);t.material.color.copy(tc);t.material.opacity=Math.min(1,f*1.7);t.position.set((a[0]+q[0])/2,(a[1]+q[1])/2,(a[2]+q[2])/2);t.lookAt(q[0],q[1],q[2]);t.scale.set(w,w,ln)});
@@ -2747,7 +2853,7 @@ const stage=()=>{
     r.render(S,cam);
   };
   portraits();
-  return{figur,draw,ring,cast,map,tos:t=>{const[a,b]=[game.P[t*2],game.P[t*2+1]];if(Math.hypot(a.x-b.x,a.z-b.z)>7||a.jt<a.jd||b.jt<b.jd)return false;tosA={t,s:0};return true},dorong:p=>{const s=p.team?1:-1;for(let i=0;i<3;i++)puff(p.x+(i-1)*.25,.08,p.z+s*.3,'#ffffff',4,1.1,.13,0,.7,s*1.2);ring(p.x,.03,p.z,0)},pesta:()=>{pestaT=6},dashFx,patah:p=>{const c=p.r;puff(p.x,1.1,p.z,c.c,14,2.6,.12,0,2.4,0);puff(p.x,1.1,p.z,c.d,10,2,.09,0,3,0);ring(p.x,.03,p.z,0)},point:t=>{won=t},free:v=>{free=v},bersih:()=>{pos.length=0},stats:()=>r.info};
+  return{debu:puff,figur,draw,ring,cast,map,tos:t=>{const[a,b]=[game.P[t*2],game.P[t*2+1]];if(Math.hypot(a.x-b.x,a.z-b.z)>7||a.jt<a.jd||b.jt<b.jd)return false;tosA={t,s:0};return true},dorong:p=>{const s=p.team?1:-1;for(let i=0;i<3;i++)puff(p.x+(i-1)*.25,.08,p.z+s*.3,'#ffffff',4,1.1,.13,0,.7,s*1.2);ring(p.x,.03,p.z,0)},pesta:()=>{pestaT=6},dashFx,patah:p=>{const c=p.r;puff(p.x,1.1,p.z,c.c,14,2.6,.12,0,2.4,0);puff(p.x,1.1,p.z,c.d,10,2,.09,0,3,0);ring(p.x,.03,p.z,0)},point:t=>{won=t},free:v=>{free=v},bersih:()=>{pos.length=0},stats:()=>r.info};
 };
 
 /* ---------- putaran utama ---------- */
@@ -2760,6 +2866,7 @@ const jaga=ms=>{if(uji==='tetap'||ms>200||mode!=='play')return;lama+=(ms-lama)*.
 const tick=dt=>{
   if(mode==='ulang'){putarUlang(dt);if(mode==='ulang')return}
   if(mode==='play'||mode==='menu'){
+    if(PV)pvLangkah(dt);
     if(mode==='play')readInput(dt);
     const on=mode==='play'&&!!game.kirim,dt0=dt;slow-=dt;henti-=dt;if(henti>0&&mode==='play'&&!on)dt=1e-4;acc+=dt*game.skala*(on?game.laju:game.terbang||slow<=0?1:.25);   // online: tanpa jeda efek, supaya dua komputer tetap sejalan
     let ph=game.phase,sv=game.server;
@@ -2773,14 +2880,16 @@ const tick=dt=>{
       const my=game.phase==='serve'&&game.server.i===0&&game.wait<=0;$('serve').hidden=!my;if(my){const t=game.tos?'Hit at the top of the bounce!':touch?'Tap a shot to bounce the ball':'Press J, L, or K to bounce the ball';$('bar').style.visibility=jelas()>0?'visible':'hidden';$('pin').style.opacity=game.tos?1:0;if($('svt').textContent!==t)$('svt').textContent=t;const n=game.faults?'Second serve':'First serve';if($('svn').textContent!==n){$('svn').textContent=n;$('serve').classList.toggle('dua',!!game.faults)}$('bar').style.setProperty('--k',game.lebarServis);$('bar').style.setProperty('--p',1+.35*game.ez)}if(my)$('pin').style.left=50+game.meter*48+'%';
     }
   }
+  if(PV)pvKamera();
   if(mode!=='ulang')R3.draw(mode==='pause'?0:dt);
+  if(PV)pvSalin();
 };
 const loop=t=>{requestAnimationFrame(loop);jaga(t-prev);const dt=Math.min(.1,(t-prev)/1000);prev=t;tick(dt)};
 const boot=d=>{
   demo();
   try{R3=stage();R3.map(pick('map'));R3.cast(game)}catch(e){console.error(e);$('menu').innerHTML='<h2>Couldn\'t load 3D</h2><p>This game needs WebGL and an internet connection. Try reloading, or open it in another browser.</p>';return}
   if(d&&d.g){
-    prefs(d.g);modeUI();R3.map(d.g.map||0);game=new Game({lvl:d.g.lvl,assist:d.g.assist,cup:!!d.g.cup&&!!cup,map:d.g.map||0,team:d.g.team,fx});R3.cast(game);Object.assign(game,{pts:d.g.pts,games:d.g.games,srv:d.g.srv,stats:{...game.stats,...d.g.stats}});skillUI();game.setup(true);
+    prefs(d.g);modeUI();R3.map(d.g.map||0);game=new Game({lvl:d.g.lvl,assist:d.g.assist,cup:!!d.g.cup&&!!cup,map:d.g.map||0,solo:d.g.solo,team:d.g.team,fx});R3.cast(game);Object.assign(game,{pts:d.g.pts,games:d.g.games,srv:d.g.srv,stats:{...game.stats,...d.g.stats}});skillUI();game.setup(true);
     $('menu').hidden=true;board();pause();
   }
   {let baru=false;try{baru=!localStorage.padel&&!localStorage.padelTutor&&!localStorage.padelStory}catch(e){}if(baru&&mode==='menu'&&!location.hash)kelasView('Welcome to Sunset Padel',true)}
@@ -2788,7 +2897,7 @@ const boot=d=>{
 };
 window.PADEL={get R3(){return R3},playStep,S16,get ac(){return ac},get bus(){return bus},get game(){return game},get mode(){return mode},tick};
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>{const g=game;return(mode==='play'||mode==='pause')&&!g.over&&!g.latih&&!g.duo&&!g.tutor?{g:{lvl:g.lvl,assist:g.assist,cup:g.cup,map:g.map,mode:g.cup?1:0,team:g.team,me:g.team[0][0],rk:g.team[0][1],mate:g.team[1][0],pts:g.pts,games:g.games,srv:g.srv,stats:g.stats}}:{}});
+hot?.snapshot?.(()=>{const g=game;return(mode==='play'||mode==='pause')&&!g.over&&!g.latih&&!g.duo&&!g.tutor?{g:{lvl:g.lvl,assist:g.assist,cup:g.cup,map:g.map,mode:g.cup?1:g.solo?5:0,solo:g.solo,team:g.team,me:g.team[0][0],rk:g.team[0][1],mate:g.team[1][0],pts:g.pts,games:g.games,srv:g.srv,stats:g.stats}}:{}});
 if(hot?.ready)hot.ready(boot);else boot(hot?.data??{});
 }
 </script>
