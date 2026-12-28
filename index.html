@@ -1556,20 +1556,27 @@ const dandan=(c,k,bj,ct)=>[bj&&BAJU[bj]?{...c,look:{...c.look,c1:BAJU[bj][1],c2:
 const RK={f:[],t:0,l:0,hit:-9,siapa:0,kt:0,ks:0,klip:null,emas:false,tunda:0};let RP=null;
 const rekam=dt=>{const g=game;RK.t+=dt;if(RK.g!==g){Object.assign(RK,{g,f:[],l:0,hit:-9,kt:0,klip:null,emas:false,tunda:0})}if(g.phase==='serve'){RK.kt=0;RK.klip=null}if(g.phase!=='dead')RK.emas=g.pts[0]===3&&g.pts[1]===3;
   if(RK.t-RK.l<1/31||g.phase==='serve'&&!g.tos)return;RK.l=RK.t;const s=o=>o?{...o}:o;
-  RK.f.push({t:RK.t,b:{...g.b},last:g.last,lastP:g.lastP,ph:g.phase,P:g.P.map(p=>({x:p.x,z:p.z,vx:p.vx,vz:p.vz,jt:p.jt,jd:p.jd,jh:p.jh,dash:p.dash,run:p.run,stun:p.stun,rh:p.rh,patah:p.patah,st:p.st,fly:p.fly,tr:s(p.tr),anim:s(p.anim),swing:s(p.swing),ch:s(p.ch),plan:p.i?s(p.plan):null,sky:null}))});while(RK.f.length>150)RK.f.shift();if(RK.kt&&!RK.klip&&RK.t>RK.kt+1)RK.klip=RK.f.filter(q=>q.t>=RK.kt-1.05)};
-const mulaiUlang=()=>{if(!RK.emas){RK.hit=RK.kt;RK.siapa=RK.ks}const f=!RK.emas&&RK.klip||RK.f.filter(q=>q.t>=Math.max(RK.hit-1.05,RK.point-3.4)&&q.t<=RK.point+.4);RK.tunda=0;if(mode!=='play'||f.length<20||game.phase!=='dead')return;
+  RK.f.push({t:RK.t,n:g.n,b:{...g.b},last:g.last,lastP:g.lastP,ph:g.phase,P:g.P.map(p=>({x:p.x,z:p.z,vx:p.vx,vz:p.vz,jt:p.jt,jd:p.jd,jh:p.jh,dash:p.dash,run:p.run,stun:p.stun,rh:p.rh,patah:p.patah,st:p.st,fly:p.fly,tr:s(p.tr),anim:s(p.anim),swing:s(p.swing),ch:s(p.ch),plan:p.i?s(p.plan):null,sky:null}))});while(RK.f.length>150)RK.f.shift();if(RK.kt&&!RK.klip&&RK.t>RK.kt+1)RK.klip=RK.f.filter(q=>q.t>=RK.kt-1.05)};
+const tinggiU=(p,i,lt)=>{const u=p.jd?clamp(p.jt/p.jd,0,1):0;return 4*u*(1-u)*((p.jh||0)+(i===0&&lt?R3.LT:0))};
+const mulaiUlang=()=>{if(!RK.emas){RK.hit=RK.kt;RK.siapa=RK.ks}const io=RK.siapa?RK.siapa.i:0;let ih=RK.f.findIndex(q=>q.t>=RK.hit)-1,lo=0;while(ih>0&&RK.f[ih].P[io].fly){lo=RK.f[ih].t;ih--}
+  const f=!RK.emas&&RK.klip||RK.f.filter(q=>q.t>=Math.max(lo&&RK.hit-lo<3.6?lo-.4:RK.hit-1.05,RK.point-3.4)&&q.t<=RK.point+.4);RK.tunda=0;if(mode!=='play'||f.length<20||game.phase!=='dead')return;
   const p=RK.siapa,q=f.reduce((a,b)=>Math.abs(b.t-RK.hit)<Math.abs(a.t-RK.hit)?b:a).P[p.i],s=side(p.team),luar=Math.abs(q.x)>5;
   RP={f,t:f[0].t,i:0,p:p.i,bunyi:false,eye:luar?[Math.sign(q.x)*3.6,1.5,q.z-s*2.6]:[clamp(q.x+(q.x>0?-1:1)*3.1,-4.5,4.5),1.35,s*clamp(q.z*s-1.7,1,8.6)],look:[q.x,1.2,q.z]};RP.naik=[RP.eye[0]*.7,3.7,s*Math.min(9.5,Math.abs(RP.eye[2])+2.6)];
+  const lt=f.some(o=>o.t<=RK.hit&&o.P[p.i].fly),H=Math.max(...f.map(o=>tinggiU(o.P[p.i],p.i,lt)));RP.lt=lt;
+  if(H>.8&&!luar){const z=Math.min(9.6,q.z*s+4.4),d=z-q.z*s,x=clamp(q.x+(q.x>0?-1:1)*Math.sqrt(Math.max(9,28-d*d)),-4.6,4.6);RP.lompat=H;RP.lepas=lo&&RK.hit-lo>.5?lo:0;RP.eye=[x,1.6,s*z];RP.y0=1.6;RP.look=[q.x,1.2,q.z]}
   mode='ulang';for(const k in keys)keys[k]=0;drop();game.P[0].ch=null;$('msg').classList.remove('on');tagT=0;document.body.classList.add('ulang');$('ulang').hidden=false;hiss(900,.7,.3,.35,.05,4200);R3.bersih()};
 const usaiUlang=()=>{if(!RP)return;RP=null;mode='play';document.body.classList.remove('ulang');$('ulang').hidden=true;R3.free(null);R3.bersih();acc=0};
-const putarUlang=dt=>{const R=RP,f=R.f,v=Math.abs(R.t-RK.hit)<.42?.3:.8;R.t+=dt*v;while(R.i<f.length-2&&f[R.i+1].t<=R.t)R.i++;if(R.t>=f[f.length-1].t)return usaiUlang();
+const putarUlang=dt=>{const R=RP,f=R.f,v=R.lepas&&R.t>R.lepas&&R.t<RK.hit-.12?Math.max(.8,(RK.hit-R.lepas)/1.1):Math.abs(R.t-RK.hit)<.42?.3:.8;R.t+=dt*v;while(R.i<f.length-2&&f[R.i+1].t<=R.t)R.i++;if(R.t>=f[f.length-1].t)return usaiUlang();
   if(!R.bunyi&&R.t>=RK.hit){R.bunyi=true;tone(170,52,.5,.3);hiss(1800,1.2,.45,.2,.004,500)}
   const a=f[R.i],b=f[R.i+1],k=clamp((R.t-a.t)/(b.t-a.t||1),0,1),m=(x,y)=>x+(y-x)*k,g=game,G=Object.create(g);
-  Object.defineProperties(G,{phase:{value:'rally'},last:{value:a.last},lastP:{value:a.lastP},off:{value:[0,0,0],writable:true},b:{value:{...a.b,x:m(a.b.x,b.b.x),y:m(a.b.y,b.b.y),z:m(a.b.z,b.b.z)}},
-    P:{value:g.P.map((p,i)=>{const x=a.P[i],y=b.P[i],o=Object.create(p);for(const n in x)Object.defineProperty(o,n,{value:x[n],writable:true});o.x=m(x.x,y.x);o.z=m(x.z,y.z);if(y.jt>=x.jt)o.jt=m(x.jt,y.jt);if(o.anim&&y.anim&&y.anim.t>=o.anim.t)o.anim.t=m(o.anim.t,y.anim.t);if(i===0)o.fly=0;return o})}});
-  const B=G.b,h=G.P[R.p],T=R.t<RK.hit?[h.x*.75+B.x*.25,1.25,h.z*.75+B.z*.25]:[B.x*.8,clamp(B.y,.6,2.3),B.z],e=1-Math.exp(-dt*(R.t<RK.hit?9:5));for(let i=0;i<3;i++)R.look[i]+=(T[i]-R.look[i])*e;
-  if(R.t>RK.hit+.04)for(let i=0;i<3;i++)R.eye[i]+=(R.naik[i]-R.eye[i])*(1-Math.exp(-dt*3.4));
-  R3.free([R.eye,R.look,R.fov=(R.fov||50)+((R.t<RK.hit?50:64)-(R.fov||50))*(1-Math.exp(-dt*3))]);game=G;try{R3.draw(dt*v)}finally{game=g}};
+  Object.defineProperties(G,{phase:{value:'rally'},last:{value:a.last},n:{value:a.n},lastP:{value:a.lastP},off:{value:[0,0,0],writable:true},b:{value:{...a.b,x:m(a.b.x,b.b.x),y:m(a.b.y,b.b.y),z:m(a.b.z,b.b.z)}},
+    P:{value:g.P.map((p,i)=>{const x=a.P[i],y=b.P[i],o=Object.create(p);for(const n in x)Object.defineProperty(o,n,{value:x[n],writable:true});o.x=m(x.x,y.x);o.z=m(x.z,y.z);if(y.jt>=x.jt)o.jt=m(x.jt,y.jt);if(o.anim&&y.anim&&y.anim.t>=o.anim.t)o.anim.t=m(o.anim.t,y.anim.t);o.tinggi=i===0&&x.fly?1:0;if(i===0)o.fly=0;return o})}});
+  const B=G.b,h=G.P[R.p],T=R.t<RK.hit?[h.x*.75+B.x*.25,1.25,h.z*.75+B.z*.25]:[B.x*.8,clamp(B.y,.6,2.3),B.z],tj=R.lompat&&R.t<RK.hit+.1,e=1-Math.exp(-dt*(tj?16:R.t<RK.hit?9:5));
+  if(R.lompat){const y=tinggiU(h,R.p,R.lt);if(tj){T[0]=h.x;T[1]=y+.75;T[2]=h.z}else{const w=.72;T[0]=h.x*w+B.x*(1-w);T[1]=(y+.7)*w+clamp(B.y,.3,6)*(1-w);T[2]=h.z*w+B.z*(1-w)}
+    const ey=R.y0+y*1.12;R.eye[1]+=(Math.max(ey,R.t>RK.hit?4.2:0)-R.eye[1])*(R.t<RK.hit?1-Math.exp(-dt*20):1-Math.exp(-dt*3))}
+  for(let i=0;i<3;i++)R.look[i]+=(T[i]-R.look[i])*e;
+  if(R.t>RK.hit+.04&&!R.lompat)for(let i=0;i<3;i++)R.eye[i]+=(R.naik[i]-R.eye[i])*(1-Math.exp(-dt*3.4));
+  R3.free([R.eye,R.look,R.fov=(R.fov||(R.lompat?60:50))+((R.t<RK.hit?R.lompat?60:50:R.lompat?68:64)-(R.fov||50))*(1-Math.exp(-dt*3))]);game=G;try{R3.draw(dt*v)}finally{game=g}};
 $('ulang').onclick=()=>usaiUlang();
 
 /* ---------- papan skor ---------- */
@@ -2620,7 +2627,7 @@ const stage=()=>{
     if(VP){const k=p.i<2?0:1;p=Object.assign(Object.create(asli),k?{vx:0,vz:0}:{x:p.i?-.92:.92,z:4.2,vx:0,vz:0,dash:0,run:0,fly:null,swing:null,ch:null,anim:null,stun:0,jt:0,jd:0,patah:0})}
     else if(tosA&&p.team===tosA.t){const o=g.P[p.i^1],A=tosA,q=A.s,k=q<.5?q/.5:q<.85?1:Math.max(0,1-(q-.85)/.5),e=k*k*(3-2*k),mx=(p.x+o.x)/2,mz=(p.z+o.z)/2,kr=(p.x===o.x?p.i&1:p.x>o.x)?1:-1,x=p.x+(mx+kr*.5-p.x)*e,z=p.z+(mz-p.z)*e,n=Math.max(dt,.001),l=m.tl||[x,z];p=Object.assign(Object.create(asli),{x,z,vx:clamp((x-l[0])/n,-9,9),vz:clamp((z-l[1])/n,-9,9)});m.tl=[x,z];if(q>.36&&q<.95)hadap=-kr}else m.tl=null;
     const em=!VP&&emo[p.i]&&(emo[p.i].t-=dt)>0?EMO[emo[p.i].k]:null;
-    const f=side(p.team),v=Math.hypot(p.vx,p.vz),b=g.b,tr=tired(p),L=m.look,ju=p.jd?clamp(p.jt/p.jd,0,1):0,air=ju>0&&ju<1&&p.jt<p.jd;let jy=4*ju*(1-ju)*p.jh;if(m===men[0]){if(p.fly&&p.human&&mode!=='menu'&&!RP)m.lt=1;else if(!air||RP||mode==='menu')m.lt=0;loncatan=m.lt?4*ju*(1-ju)*LT*(calm?.4:1):0;jy+=loncatan}
+    const f=side(p.team),v=Math.hypot(p.vx,p.vz),b=g.b,tr=tired(p),L=m.look,ju=p.jd?clamp(p.jt/p.jd,0,1):0,air=ju>0&&ju<1&&p.jt<p.jd;let jy=4*ju*(1-ju)*p.jh;if(m===men[0]){if(p.fly&&p.human&&mode!=='menu'&&!RP||RP&&p.tinggi)m.lt=1;else if(!air||mode==='menu')m.lt=0;loncatan=m.lt?4*ju*(1-ju)*LT*(calm?.4:1):0;jy+=loncatan}
     const dk=p.dash>0||(p.run>0&&m.dk==='sprint')?m.dk:null,dead=g.phase==='dead'&&mode!=='menu',jr=VP&&p.i<2?GAYAJ[CHARS.indexOf(p.c)]:null,aksi=jr&&VP.t>1.15+p.i*.35?jr:null,joy=!!jr||dead&&won===p.team,sad=dead&&won===1-p.team;m.dt+=dt;
     const E=q=>1-Math.exp(-dt*q),to=(o,k,w,q)=>{o[k]+=(w-o[k])*E(q)};
     m.eb.visible=(mode!=='menu'||!!PV&&PV.a==='fajar'&&p.team===0)&&!VP&&!RP;m.en.scale.x=Math.max(.02,p.st);m.en.position.x=(1-p.st)*-.26*f;m.rk.visible=!p.patah;m.rk.rt.forEach((o,i)=>o.visible=p.rh<p.rhm-i);m.rp.forEach((o,i)=>o.visible=!p.human&&p.rh<p.rhm&&i<p.rh);m.en.material.color.set(p.st<.5?'#ff6a4a':'#5fe0a0');
@@ -2776,7 +2783,7 @@ const stage=()=>{
     if(VP){VP.t+=dt;const q=VP.t,c=calm?0:Math.sin(q*.5)*.9,z=Math.max(0,1-q/.9);const tg=Math.max(men[0].look.h,g.solo?0:men[1].look.h);const X=g.solo?men[0].g.position.x:0;free=[[c+X,1.4+z*.8,.12-(tg-1)*2-z*.3],[X,.62+tg*.55,4.2],50+z*14];}
     if(tosA){const s0=tosA.s;tosA.s+=dt;if(s0<.58&&tosA.s>=.58){const a=men[tosA.t*2].g.position,b=men[tosA.t*2+1].g.position;panN=clamp(a.x/7,-.6,.6);tepuk(tosA.t);panN=0;puff((a.x+b.x)/2,1.75,(a.z+b.z)/2,'#ffd23f',12,2.4,.13,0,.6,0)}if(tosA.s>1.4||g.phase!=='dead'||mode==='menu')tosA=null}
     if(g.phase!=='dead')won=-1;men.forEach((m,i)=>{animate(m,g.P[i],g,dt);m.g.visible=!((g.latih||g.solo)&&i%2)});stepFx(dt);angin(dt);if(pestaT>0&&(pestaT-=dt,Math.random()<dt*14))puff(rand(-4,4),rand(3,5),rand(-3,6),['#ffd23f','#ff5fa8','#4cc6ff','#7dffb8'][rand(4)|0],10,2.4,.13,0,1.4,0);
-    const F=g.off||[0,0,0],kf=Math.exp(-dt*13);for(let i=0;i<3;i++)F[i]*=kf;const bx=b.x+F[0],bz=b.z+F[2];{const o=g.P[0];if(o.fly&&loncatan){naik=loncatan;puncak=Math.max(1,b.y)}else if(naik&&(RP||mode==='menu'||g.phase!=='rally'||g.n||g.last===1))naik=0}const by=Math.max(RB,b.y+F[1])+(g.P[0].fly?naik:naik*clamp((b.y-RB)/puncak,0,1));   // koreksi bola online disebar halus
+    const F=g.off||[0,0,0],kf=Math.exp(-dt*13);for(let i=0;i<3;i++)F[i]*=kf;const bx=b.x+F[0],bz=b.z+F[2];{const o=g.P[0];if((o.fly||RP&&o.tinggi)&&loncatan){naik=loncatan;puncak=Math.max(1,b.y)}else if(naik&&(mode==='menu'||g.phase!=='rally'||g.n||g.last===1))naik=0}const by=Math.max(RB,b.y+F[1])+(g.P[0].fly||RP&&g.P[0].tinggi?naik:naik*clamp((b.y-RB)/puncak,0,1));   // koreksi bola online disebar halus
     ball.position.set(bx,by,bz);ball.visible=!b.out||b.y>.1;if(dt>0)pos.unshift([bx,by,bz,clock]);while(pos.length>71||pos.length>1&&clock-pos[pos.length-1][3]>TL0)pos.pop();
     const live=g.phase==='rally'&&Math.hypot(b.vx,b.vy,b.vz)>3,tc=lin(WARNA[b.kind]||'#ffffff'),ts=(TEBAL[b.kind]||1)*(b.hot===2?1.5:b.hot?1.2:1);if(b.kind!==kind0||g.lastP!==last0){kind0=b.kind;last0=g.lastP;pos.length=1}trail.forEach((t,i)=>{const a=pos[i],q=pos[i+1],ln=q?Math.hypot(a[0]-q[0],a[1]-q[1],a[2]-q[2]):0;t.visible=live&&ln>.004;if(!t.visible)return;const f=1-(clock-q[3])/TL0,w=.115*ts*(.2+.8*f)*(fp>.5?.4:1)*(RP?.4:1);t.material.color.copy(tc);t.material.opacity=Math.min(1,f*1.7);t.position.set((a[0]+q[0])/2,(a[1]+q[1])/2,(a[2]+q[2])/2);t.lookAt(q[0],q[1],q[2]);t.scale.set(w,w,ln)});
     blob.position.set(bx,.012,bz);blob.visible=!b.out;blob.scale.setScalar(1+b.y*.18);
@@ -2853,7 +2860,7 @@ const stage=()=>{
     r.render(S,cam);
   };
   portraits();
-  return{debu:puff,figur,draw,ring,cast,map,tos:t=>{const[a,b]=[game.P[t*2],game.P[t*2+1]];if(Math.hypot(a.x-b.x,a.z-b.z)>7||a.jt<a.jd||b.jt<b.jd)return false;tosA={t,s:0};return true},dorong:p=>{const s=p.team?1:-1;for(let i=0;i<3;i++)puff(p.x+(i-1)*.25,.08,p.z+s*.3,'#ffffff',4,1.1,.13,0,.7,s*1.2);ring(p.x,.03,p.z,0)},pesta:()=>{pestaT=6},dashFx,patah:p=>{const c=p.r;puff(p.x,1.1,p.z,c.c,14,2.6,.12,0,2.4,0);puff(p.x,1.1,p.z,c.d,10,2,.09,0,3,0);ring(p.x,.03,p.z,0)},point:t=>{won=t},free:v=>{free=v},bersih:()=>{pos.length=0},stats:()=>r.info};
+  return{LT,layar:(i,dy)=>{V.set(men[i].g.position.x,men[i].g.position.y+dy,men[i].g.position.z).project(cam);return[+V.x.toFixed(2),+V.y.toFixed(2),V.z<1]},debu:puff,figur,draw,ring,cast,map,tos:t=>{const[a,b]=[game.P[t*2],game.P[t*2+1]];if(Math.hypot(a.x-b.x,a.z-b.z)>7||a.jt<a.jd||b.jt<b.jd)return false;tosA={t,s:0};return true},dorong:p=>{const s=p.team?1:-1;for(let i=0;i<3;i++)puff(p.x+(i-1)*.25,.08,p.z+s*.3,'#ffffff',4,1.1,.13,0,.7,s*1.2);ring(p.x,.03,p.z,0)},pesta:()=>{pestaT=6},dashFx,patah:p=>{const c=p.r;puff(p.x,1.1,p.z,c.c,14,2.6,.12,0,2.4,0);puff(p.x,1.1,p.z,c.d,10,2,.09,0,3,0);ring(p.x,.03,p.z,0)},point:t=>{won=t},free:v=>{free=v},bersih:()=>{pos.length=0},stats:()=>r.info};
 };
 
 /* ---------- putaran utama ---------- */
