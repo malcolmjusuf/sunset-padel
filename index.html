@@ -2022,14 +2022,15 @@ const buatKamar=async()=>{
     P.on('error',e=>{if(N!==n)return;if(e.type==='unavailable-id'&&!n.kode){P.destroy();coba()}else if(!n.kode)gagalN("Couldn't open a room. Check your internet connection and try again.")})};
   coba();
 };
+const jawab=l=>!!(l.c.peerConnection&&l.c.peerConnection.remoteDescription),TAKADA=k=>'No room with the code '+k+'. Check the code, or ask your friend to make a new room.',DIAM='The room is not answering. Ask the host to keep the game open on screen, then try again.';   // jawab: tuan rumah sudah membalas, jadi yang macet jaringannya
 const gabung=async()=>{
   const kode=$('dkodein').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(kode.length!==5)return dstat('A room code has 5 letters or numbers.',true);
   tinggal();const n=N={host:false,kode,o:null,L:[],kursi:0,v:null};dstat('Joining room '+kode+'...');dkunci(true);
   try{await muatPeer()}catch(e){return N===n&&gagalN("Couldn't load the online service. Check your internet connection and try again.")}
   if(N!==n)return;const P=n.peer=new Peer();
   P.on('open',()=>{if(N===n&&!n.L.length)pasang(n,P.connect('sunset-padel-'+kode,{reliable:true,serialization:'json'}))});
-  P.on('error',e=>{if(N!==n||n.v)return;gagalN(e.type==='peer-unavailable'?'No room with the code '+kode+'. Check the code, or ask your friend to make a new room.':e.type==='network'||e.type==='server-error'?"Couldn't reach the online service. Check your internet connection and try again.":JARING)});
-  n.lama=setTimeout(()=>N===n&&!n.v&&gagalN(JARING),20000);
+  P.on('error',e=>{if(N!==n||n.v)return;if(e.type==='peer-unavailable'&&(n.cari=(n.cari||0)+1)<2){for(const l of[...n.L])lepasL(n,l);dstat('Looking for room '+kode+'...');return setTimeout(()=>{if(N===n&&!n.v&&!n.L.length&&!P.destroyed)pasang(n,P.connect('sunset-padel-'+kode,{reliable:true,serialization:'json'}));setTimeout(()=>N===n&&!n.v&&!n.L.some(jawab)&&gagalN(TAKADA(kode)),6000)},2000)}gagalN(e.type==='peer-unavailable'?'No room with the code '+kode+'. Check the code, or ask your friend to make a new room.':e.type==='network'||e.type==='server-error'?"Couldn't reach the online service. Check your internet connection and try again.":JARING)});
+  n.lama=setTimeout(()=>N===n&&!n.v&&gagalN(n.L.some(jawab)?JARING:n.cari?TAKADA(kode):DIAM),20000);
 };
 // l = satu sambungan. sepi: hitungan detak tanpa kabar (20 = sekitar 10 detik). Dihitung per detak, jadi tab yang sempat dibekukan browser tidak langsung dianggap putus.
 const pasang=(n,c)=>{
@@ -2124,10 +2125,11 @@ $('dback').onclick=()=>{if(N){tinggal();daringView()}else toMenu()};$('dgo').onc
 $('dme').onchange=$('drk').onchange=()=>{if(!N||!N.v)return;if(N.host){siarKamar();kamarView()}else kirim({k:'pilih',...pilihanku()})};
 $('dtims').onclick=e=>{const b=e.target.closest('button'),n=N;if(!b||!n)return;const d=b.dataset;if(d.duduk)return kirim({k:'duduk',i:+d.duduk});if(!n.host)return;if(d.bot&&!n.s[d.bot])n.s[d.bot]=botBaru(n);if(d.buka&&n.s[d.buka]&&n.s[d.buka].bot)n.s[d.buka]=null;siarKamar();kamarView();const f=$('ks'+(d.bot||d.buka)).querySelector('button');f&&f.focus({preventScroll:true})};
 $('dkamar').addEventListener('change',e=>{if(!N||!N.host||!e.target.matches('#dmap,#dlvl'))return;N.o=aturan({map:+$('dmap').value,lvl:+$('dlvl').value});siarKamar();kamarView()});
-$('dsalin').onclick=async()=>{const u=location.href.split('#')[0]+'#room='+N.kode;try{await navigator.clipboard.writeText(u);$('dsalin').textContent='Link copied'}catch(e){dstat(u)}setTimeout(()=>$('dsalin').textContent='Copy invite link',1800)};
+$('dsalin').onclick=async()=>{const u=(/^(127\.0\.0\.1|malcolmjusuf\.github\.io)$/.test(location.hostname)?location.href.split('#')[0].split('?')[0]:'https://malcolmjusuf.github.io/sunset-padel/')+'#room='+N.kode;try{await navigator.clipboard.writeText(u);$('dsalin').textContent='Link copied'}catch(e){dstat(u)}setTimeout(()=>$('dsalin').textContent='Copy invite link',1800)};
 addEventListener('pagehide',()=>{if(N)for(const l of N.L)try{l.c.send({k:'keluar'})}catch(e){}});
 const undangan=()=>{const m=/^#room=([A-Za-z0-9]{5})$/.exec(location.hash);if(!m||N||mode!=='menu')return;history.replaceState(null,'',location.href.split('#')[0]);$('dkodein').value=m[1].toUpperCase();daringView();dstat('Your friend invited you. Press Join.')};
 addEventListener('hashchange',undangan);
+document.addEventListener('visibilitychange',()=>{const P=N&&N.host&&N.peer;if(!document.hidden&&P&&P.disconnected&&!P.destroyed)P.reconnect()});
 
 /* ---------- tutorial ----------
    Wizard per bab. Tiap langkah punya bola sendiri dan baru lanjut kalau yang diminta benar-benar berhasil. {J} dan kawan-kawan diganti nama tombol sesuai perangkat.
