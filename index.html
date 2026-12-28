@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="A cartoon 3D padel game for PC. Story mode, tournaments, trick shots, and online matches with a friend."><meta property="og:title" content="Sunset Padel"><meta property="og:description" content="A cartoon 3D padel game you can play in the browser, alone or online with a friend."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23dcf23a' stroke='%2314264d' stroke-width='3'/%3E%3Cpath d='M5 9q11 7 22 0M5 23q11-7 22 0' fill='none' stroke='%2314264d' stroke-width='2.5'/%3E%3C/svg%3E"><title>Sunset Padel</title>
+<meta name="description" content="A cartoon 3D padel game. Story mode, tournaments, daily challenges, trick shots, and online matches for up to 4 friends."><meta property="og:title" content="Sunset Padel"><meta property="og:description" content="A cartoon 3D padel game you can play in the browser, alone or online with up to 3 friends."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23dcf23a' stroke='%2314264d' stroke-width='3'/%3E%3Cpath d='M5 9q11 7 22 0M5 23q11-7 22 0' fill='none' stroke='%2314264d' stroke-width='2.5'/%3E%3C/svg%3E"><title>Sunset Padel</title>
 <meta name="claude:search" content="Story mode with 8 chapters, animated comics, a map, unlockable characters and rackets, and Nara, who levels up. A 3D padel doubles game, two against two, with glass wall rebounds, diagonal serves, and golden point. Eight maps (sunset beach, Jakarta nights, Ubud rice fields, pine forest, snowy peak, desert, sakura garden, final arena) and an eight-team knockout tournament. Pick a character and a racket with their own stats and skills, then play three shots: smash or volley, lob or bandeja, drop or slice. Hold to charge, aim, release on time, and leap for jump smashes against the computer at three difficulty levels.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800;900&display=swap">
 <style>
@@ -280,6 +280,14 @@ kbd{font:400 15px/1 "Lilita One",sans-serif;border:2px solid var(--ink);border-b
 .hp .omong{font-size:12px;max-width:190px;padding:4px 9px 5px;border-width:2px}
 @media(orientation:portrait){.hp #tools{gap:4px}.hp #tools button{height:36px;padding:0 7px}.hp #score{transform:scale(.6)}.hp #msg{top:18%}.hp #serve{bottom:calc(var(--bw) + 236px);width:min(320px,calc(100vw - 120px))}.hp #jump{right:calc(var(--kn) + 150px);bottom:calc(var(--bw) + 78px)}}
 @media(max-height:480px){#menu{gap:12px}#menu h1{font-size:44px}.panel{max-height:calc(100% - 32px)}.panel.wide{top:10px;bottom:10px;left:50%;transform:translateX(-50%)}.panel.wide h2{font-size:30px}#daring{gap:10px}#daring .foot .go,#daring .foot .alt{height:48px}#daring .foot{padding:8px 0 12px}.dor img{width:72px;height:72px}#daring .dor section{grid-template-columns:72px 1fr}.dkd strong{font-size:34px}}
+.seg .lebar{grid-column:1/-1}#latihs small{display:block;font:700 12px/1 Nunito,sans-serif;opacity:.8;margin-top:3px}#latihs span{align-content:center;height:46px}
+#hari{display:grid;gap:2px;margin:0;padding:10px 14px;border:3px solid var(--ink);border-radius:14px;background:var(--gold);font-size:15px;line-height:1.3}#hari b{font:400 18px/1.1 "Lilita One",sans-serif}#hari.ok{background:#8be8a8}
+.mate[hidden],.dat[hidden]{display:none}#score.lat div{grid-template-columns:auto auto;justify-content:space-between;gap:18px;padding:0 0 0 14px}#score.lat b{padding:0 14px;min-width:56px}#score.lat div:last-child{background:var(--ink)}
+#ohari .hdone{margin:0 0 6px;padding:10px 14px;border:3px solid var(--ink);border-radius:14px;background:#8be8a8;font-size:15px;line-height:1.35}#osig{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:0 12px;padding:8px 14px 9px;border:3px solid var(--ink);border-left:14px solid var(--ink);border-left-color:var(--w);border-radius:14px;background:#fff}#osig[hidden]{display:none}#osig span{grid-column:1/-1;font-size:14px;font-weight:800}#osig strong{font:400 28px/1 "Lilita One",sans-serif}#osig em{font-style:normal;font-weight:800}
+#ulang{position:fixed;inset:0;z-index:4;cursor:pointer;color:#fff;box-shadow:inset 0 9vh 0 var(--ink),inset 0 -9vh 0 var(--ink)}#ulang[hidden]{display:none}#ulang strong{position:absolute;left:24px;top:4.5vh;transform:translateY(-50%);font:400 30px/1 "Lilita One",sans-serif;color:var(--gold)}#ulang span{position:absolute;right:24px;bottom:4.5vh;transform:translateY(50%);font-weight:800}
+.ulang #score,.ulang .pill,.ulang #tools,.ulang #keys,.ulang #tag,.ulang #sd,.ulang #touch,.ulang #pause,.ulang #msg,.ulang #jump,.ulang .omong{visibility:hidden}
+#dtims{display:grid;grid-template-columns:1fr 1fr;gap:16px}#daring #dtims section{gap:10px;padding:14px 16px}.ks{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;min-height:70px}.ks img,.ks i{width:64px;height:64px;box-sizing:border-box;object-fit:cover;border:3px solid var(--ink);border-radius:12px}.ks i{border-style:dashed;opacity:.5}.ks strong{display:block;font:400 22px/1.1 "Lilita One",sans-serif}.ks span{font-size:14px;font-weight:700}.ks.aku img{background:var(--gold);box-shadow:0 0 0 3px var(--gold)}.ks .alt{height:44px;padding:0 14px;font-size:15px}
+@media(max-width:720px){#dtims{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -291,6 +299,7 @@ kbd{font:400 15px/1 "Lilita One",sans-serif;border:2px solid var(--ink);border-b
 <div id="tag"></div>
 <div class="omong"></div><div class="omong"></div>
 <div id="juara" hidden><strong></strong><span></span><p>Space to continue</p></div>
+<div id="ulang" hidden><strong>Replay</strong><span>Tap or press Space to skip</span></div>
 <div id="fpv"><p></p></div>
 <div class="op"></div><div class="op"></div>
 <div id="tm"><i></i><u></u></div>
@@ -312,8 +321,10 @@ kbd{font:400 15px/1 "Lilita One",sans-serif;border:2px solid var(--ink);border-b
     <label><input type="radio" name="mode" id="mode2" value="2"><span>Story</span></label>
     <label><input type="radio" name="mode" id="mode0" value="0" checked><span>Quick match</span></label>
     <label><input type="radio" name="mode" id="mode1" value="1"><span>Tournament</span></label>
-    <label><input type="radio" name="mode" id="mode3" value="3"><span>Online</span></label></div>
+    <label><input type="radio" name="mode" id="mode3" value="3"><span>Online</span></label>
+    <label class="lebar"><input type="radio" name="mode" id="mode4" value="4"><span>Practice</span></label></div>
     <p id="cupinfo" hidden></p></fieldset>
+  <fieldset id="flatih" hidden><legend>Shot to practice</legend><div class="seg dua" id="latihs"></div><p style="margin-top:8px">Balls keep coming. The more you get right, the fainter the rings get, until you hit by feel.</p></fieldset>
   <fieldset id="fmap"><legend>Map</legend><div id="maps"></div></fieldset>
   <fieldset id="flvl"><legend>Opponents</legend><div class="seg">
     <label><input type="radio" name="lvl" id="lvl0" value="0" checked><span>Casual</span></label>
@@ -322,6 +333,7 @@ kbd{font:400 15px/1 "Lilita One",sans-serif;border:2px solid var(--ink);border-b
   <label class="check"><input type="checkbox" id="assist" checked><span>Running assist: your player moves toward the ball when you aren't steering</span></label>
   <button type="button" class="alt" id="indm">Perfect indicator settings</button>
   <button class="go" id="play">Choose players</button>
+  <p id="hari"></p>
   <details><summary>How to play</summary><ul>
     <li>Hold a shot button to charge, release to hit. A fuller charge hits harder, spins more, and fills your skill faster. You can hold as long as you like without losing power. While you hold, your player slows to a stop and WASD only aims, so get into position first. If you are out of position, press Shift.</li>
     <li>You can hit the ball from anywhere within reach. The perfect ring follows your position along the ball's path: hold the button, then release when the outer ring meets the inner one. Green means perfect, orange means your timing is right but your position is off. Releasing early still hits, just not as hard as a perfect.</li>
@@ -344,14 +356,18 @@ kbd{font:400 15px/1 "Lilita One",sans-serif;border:2px solid var(--ink);border-b
     <li>Contra happens by itself when you are cornered: the ball is already behind you, or passing you tight against a wall. It goes off your own glass first. It's an emergency shot: without charge it pops up, with a full charge it goes deeper.</li>
     <li>A shot that hits the opponents' glass before bouncing on the floor is out.</li>
     <li>40-40 goes straight to a golden point.</li>
+    <li>A hard smash can bounce up and over the side fence. If you are close enough, your player runs out through the door by the net: press Shift to sprint, then hold a shot and release it before the second bounce to send the ball back over the fence.</li>
+    <li>Practice: pick one shot and balls keep coming. The rings fade as you get it right. Press N to bring them back.</li>
+    <li>There is a new daily challenge every day. Each one you finish gives you an outfit or a racket color.</li>
     <li>Mouse: left click for drive, right click for lob. Keyboard: J smash or volley, K lob or bandeja, L drop or slice, Space jump, E skill, Shift dash, M music, N change indicator, V voices, P pause.</li>
     <li>Emotes: 1 praise, 2 sorry, 3 cheer, 4 tease. Your partner and rivals may answer back. When a jump smash ring appears, someone on your team will shout.</li>
-    <li>Online: choose Online, create a room, and send the code or the link to a friend. If a ball comes between you and your partner, whoever holds a shot button first takes it. Pausing pauses both of you, and if one of you leaves, a bot takes over.</li></ul></details>
+    <li>Online: choose Online, create a room, and send the code or the link to up to 3 friends. Everyone picks a seat, and bots fill the rest. If a ball comes between you and your partner, whoever holds a shot button first takes it. Pausing pauses everyone, and if someone leaves, a bot takes over.</li></ul></details>
 </form>
 <form id="load" class="panel wide" hidden>
   <h2>Choose players and racket</h2>
   <fieldset><legend>Your character</legend><div id="chars" class="cards"></div></fieldset>
   <label class="mate" for="mate">Partner <select id="mate"></select></label>
+  <div id="gaya" class="dat" hidden><label>Outfit <select id="gbj"></select></label><label>Racket color <select id="gct"></select></label></div>
   <fieldset><legend>Your racket</legend><div id="rks" class="cards rk"></div></fieldset>
   <div class="foot"><button type="button" class="alt" id="back">Back</button><button class="go" id="go">Start match</button></div>
 </form>
@@ -378,15 +394,14 @@ kbd{font:400 15px/1 "Lilita One",sans-serif;border:2px solid var(--ink);border-b
   <div class="foot"><button type="button" class="alt" id="pback">Back to menu</button><button type="button" class="alt" id="pulang">Read the ending</button><button type="button" class="go" id="pgo"></button></div>
 </div>
 <div id="daring" class="panel wide" hidden>
-  <div><h2>Play with a friend</h2></div>
-  <div id="dawal"><section><h3>Start a room</h3><p>You get a code to send to your friend.</p><button type="button" class="go" id="dbuat">Create room</button></section>
+  <div><h2>Play with friends</h2></div>
+  <div id="dawal"><section><h3>Start a room</h3><p>You get a code to send to up to 3 friends.</p><button type="button" class="go" id="dbuat">Create room</button></section>
     <section><h3>Join a room</h3><p>Type the code your friend sent you.</p><div class="dgab"><input type="text" id="dkodein" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Room code" placeholder="CODE"><button type="button" class="go" id="dgabung">Join</button></div></section></div>
   <div id="dkamar" hidden>
     <div class="dkd"><span>Room code</span><strong id="dkode"></strong><button type="button" class="alt" id="dsalin">Copy invite link</button></div>
-    <div class="dor"><section><h3>You</h3><img alt="" id="dimg0"><div class="dpl"><label>Character <select id="dme"></select></label><label>Racket <select id="drk"></select></label></div></section>
-      <section><h3>Friend</h3><img alt="" id="dimg1" hidden><div class="dpl" id="dteman"></div></section></div>
-    <fieldset><div class="seg"><label><input type="radio" name="dduo" id="dtim" value="tim" checked><span>Same team</span></label><label><input type="radio" name="dduo" id="dlawan" value="lawan"><span>Against each other</span></label></div><p id="dmode"></p></fieldset>
-    <div class="dat"><label>Map <select id="dmap"></select></label><label><b id="dlvll">Opponents</b> <select id="dlvl"></select></label></div>
+    <div id="dtims"><section><h3>Team 1</h3><div id="ks0"></div><div id="ks1"></div></section><section><h3>Team 2</h3><div id="ks2"></div><div id="ks3"></div></section></div>
+    <div class="dat"><label>Character <select id="dme"></select></label><label>Racket <select id="drk"></select></label></div>
+    <div class="dat"><label>Map <select id="dmap"></select></label><label><b>Bots</b> <select id="dlvl"></select></label></div>
   </div>
   <p id="dstat" role="status"></p>
   <div class="foot"><button type="button" class="alt" id="dback">Back to menu</button><button type="button" class="go" id="dgo" hidden>Start match</button></div>
@@ -394,7 +409,7 @@ kbd{font:400 15px/1 "Lilita One",sans-serif;border:2px solid var(--ink);border-b
 <div id="nara" class="panel" hidden><h2>Nara's level</h2><div id="nisi"></div><button type="button" class="go" id="nok">Done</button></div>
 <div id="komik" hidden><h2 id="kjudul"></h2><div id="kisi"></div><div class="kbawah"><button type="button" class="alt" id="klewat">Skip</button><button type="button" class="go" id="klanjut">Next</button></div></div>
 <div id="paused" class="panel" hidden><h2 id="pjd">Pause</h2><button class="go" id="resume">Resume</button><button class="alt" id="indp">Change indicator</button><button class="alt" id="quit">Back to menu</button></div>
-<div id="over" class="panel" hidden><h2 id="otitle"></h2><div id="oxp"></div><dl id="ostats"></dl><button class="go" id="again">Play again</button><button class="alt" id="tomenu">Back to menu</button></div>
+<div id="over" class="panel" hidden><h2 id="otitle"></h2><div id="ohari"></div><div id="oxp"></div><div id="osig" hidden></div><dl id="ostats"></dl><button class="go" id="again">Play again</button><button class="alt" id="tomenu">Back to menu</button></div>
 
 <script id="core">
 // Aturan, fisika dan AI. Tidak menyentuh DOM, jadi bisa dites terpisah.
@@ -435,7 +450,7 @@ const RACKETS=[
 function stepBall(b,dt,ev,jit){
   const pz=b.z,py=b.y;
   b.vy-=GR*dt;if(b.cv)b.vx+=b.cv*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.z+=b.vz*dt;
-  if(pz*b.z<0&&!b.out){
+  if(pz*b.z<0&&!b.out&&!b.luar){
     const y=(py+b.y)/2;
     if(y<NET+RB){
       if(y>NET-.04){b.vy=Math.max(b.vy,0)+1.3;b.vz*=.55;b.vx*=.6}
@@ -443,12 +458,14 @@ function stepBall(b,dt,ev,jit){
       ev('net');
     }
   }
-  if(b.y<RB&&b.vy<0){b.y=RB;b.vy*=-.75;b.vx*=.84;b.vz*=.84;if(b.low){b.vy*=b.low;b.vx+=b.kick}if(b.bs){b.vx*=1-b.bs;b.vz*=1-b.bs}b.cv=b.low=b.kick=b.bs=0;ev('floor')}
+  if(b.y<RB&&b.vy<0&&b.t3===1){b.t3=2;b.y=RB;b.vx=Math.sign(b.x)*Math.max(.6,HW-RB-Math.abs(b.x))/.58;b.vy=8.6;b.vz*=.12;b.cv=b.low=b.kick=b.bs=0;ev('floor')}   // smash por tres: mantul tinggi melewati pagar samping
+  else if(b.y<RB&&b.vy<0){b.y=RB;b.vy*=-.75;b.vx*=.84;b.vz*=.84;if(b.low){b.vy*=b.low;b.vx+=b.kick}if(b.bs){b.vx*=1-b.bs;b.vz*=1-b.bs}b.cv=b.low=b.kick=b.bs=0;ev('floor')}
   if(b.out)return;
+  if(b.luar){if(Math.abs(b.x)<HW-RB-.02)b.luar=0;return}
   if(Math.abs(b.x)>HW-RB||Math.abs(b.z)>HL-RB)b.cv=0;
   const az=Math.abs(b.z);
   if(Math.abs(b.x)>HW-RB){
-    if(b.y>(az>8?4:3)){b.out=1;ev('out')}
+    if(b.y>(az>8&&!b.t3?4:3)){b.out=1;if(b.t3)b.vx=clamp(b.vx,-1.75,1.75);ev('out')}
     else{
       const glass=az>8?b.y<3:az>6&&b.y<2;
       b.x=Math.sign(b.x)*(HW-RB);b.vx*=glass?-.74:-.5;
@@ -525,8 +542,9 @@ const BACK=5,isHigh=(p,type,y)=>type==='ban'||y>1.8&&!p.rendah&&!(p.human&&(type
 // Tiga tombol pemain. drive: smash, voli, drive. lob: bandeja kalau bola datang dari lob, selain itu lob. drop: drop di depan, slice di belakang.
 // Contra tidak dipilih: keluar sendiri kalau kepepet, yaitu bola sudah lewat di belakang, atau lewat di samping mepet dinding kaca.
 const pinned=(p,s,n)=>{
-  if(!p.human||n!==1||p.fly||p.tr||s.y>1.9)return null;
+  if(!p.human||n!==1||p.fly||p.tr||p.lari||s.y>1.9)return null;
   const a=Math.abs(s.z),x=Math.abs(s.x);
+  if(p.mepet)return s.vz*Math.sign(s.z)>0&&a>6.9?'back':null;
   if(s.vz*Math.sign(s.z)>0&&a>7&&a-Math.abs(p.z)>.6)return'back';
   if(s.vx*Math.sign(s.x)>0&&x>3.9&&a>6.4&&x-p.x*Math.sign(s.x)>1)return'side';
   return null;
@@ -554,56 +572,68 @@ const flying=p=>p.jt<p.jd;          // sedang di udara
 const tired=()=>0;   // stamina cuma dipakai untuk dash, tidak melemahkan lari atau pukulan
 const capOf=()=>1,biaya=(p,trik)=>trik?.5:p.human?.25/(p.c.d.n||1):p.c.d.c*p.burn*1.6;   // stamina = 2 bar: trick shot satu bar, dash biasa setengah bar
 const PAS=.022;                            // servis perfect: selisih paling jauh dari puncak pantulan (detik)
-const BK=['x','y','z','vx','vy','vz','out','cv','low','kick','bs','glassed','pop','jel','dl','sm','push','umpan','tipu','hv','suit','hot','lp'],POSES=['oh','lob','bh','fh'];
+const BK=['x','y','z','vx','vy','vz','out','cv','low','kick','bs','glassed','pop','jel','dl','sm','push','umpan','tipu','hv','suit','hot','lp','t3','luar'],POSES=['oh','lob','bh','fh'];
 const DEKAT=3.4,JAUH=5.4;                  // meter: trick shot sampai DEKAT tetap bagus, lewat JAUH jadi bola tanggung
 const redam=n=>[1,.4,.15][Math.min(2,n)];   // tiap bola tanggung bikin yang berikutnya di reli yang sama lebih jarang
 const RAKET=3,RETAK=.3+1.15*.36;            // raket patah pada retakan ketiga dalam satu game; RETAK: kekuatan smash terkecil yang merusak
 const charge=c=>!c||c.t<=0?0:c.t<FULL?c.t/FULL:1;
 
+// Latihan satu pukulan: k = nama pukulan yang dihitung, p = posisi mulai, b = bola dari pelatih [jenis, x, z, laju atau tinggi]
+const LATIH={
+  voli:{k:['Volley','Smash'],p:[0,3.2],b:'drive',v:12.5,z:[6.2,7],x:1.6},
+  lob:{k:['Lob'],p:[0,7],b:'drive',v:11,z:[5.4,6.4],x:2.2},
+  slice:{k:['Slice','Víbora'],p:[0,7.4],b:'drive',v:12,z:[5.8,6.8],x:2.4},
+  bandeja:{k:['Bandeja'],p:[0,5.6],b:'lob',v:5.6,z:[6.6,7.8],x:2},
+  contra:{k:['Contra'],p:[0,6.2],b:'dalam',v:15,z:[7,7.6],x:1.8,cuma:s=>s.n===1&&!s.gl&&Math.abs(s.z)>7.3},
+  loncat:{k:['Jump smash'],p:[0,5],b:'tanggung',v:5.4,z:[3.6,6.6],x:2.6},
+  trik:{k:['Trick shot'],p:[2.8,6],b:'jauh',v:14,z:[6,7],x:3.2},
+  luar:{k:['Outside save'],p:[0,4.8],b:'luar',v:21,z:[4.8,6.4],x:3.85,cuma:s=>s.n===1}};
+
 class Game{
   constructor(o){
     Object.assign(this,{lvl:0,assist:true,demo:false,fx(){}} ,o);
     this.L=LEVELS[this.lvl];
-    // duo: 'tim' = satu tim lawan bot, 'lawan' = saling lawan. j = nomor pemain manusia kedua di komputer ini
-    this.gt=0;this.hid=0;this.tk=null;this.off=null;this.j=this.duo==='tim'?1:this.duo==='lawan'?2:-1;this.bs=this.duo==='lawan'?-1:1;this.peta=this.duo==='tim'?[1,0,2,3]:this.duo==='lawan'?[2,3,0,1]:[0,1,2,3];
-    if(this.duo){const f=this.fx;this.fx=(e,d)=>{f(e,d);this.siar(e,d)}}
-    const lw=this.duo==='lawan';
+    // duo = main online. manusia = kursi (nomor di komputer tuan rumah) yang diisi orang, kursi = kursiku. peta: nomor di sini -> kursi, inv: sebaliknya. adu = ada orang di kedua tim
+    this.gt=0;this.hid=0;this.tk=null;this.off=null;if(this.duo&&!this.manusia){this.manusia=this.duo==='lawan'?[0,2]:[0,1];this.kursi=this.tamu?this.manusia[1]:0}
+    const ks=this.kursi=this.duo?this.kursi|0:0,mn=this.manusia||[0],bl=ks>1;this.bs=bl?-1:1;this.peta=[ks,ks^1,bl?0:2,bl?1:3];this.inv=[0,1,2,3].map(i=>this.peta.indexOf(i));this.adu=mn.some(i=>i<2)&&mn.some(i=>i>1);const org=i=>mn.includes(this.peta[i]);
+    {const f=this.fx;this.fx=(e,d)=>{if(e==='hit'&&d.p===this.P[0])this.catat(d);f(e,d);if(this.duo)this.siar(e,d)}}
     this.b={x:0,y:1,z:8,vx:0,vy:0,vz:0,out:0};
-    this.P=[0,1,2,3].map(i=>({i,team:i>>1,human:(i===0||i===this.j)&&!this.demo,jauh:!!this.duo&&(this.tamu?i!==0:i===this.j),x:0,z:0,vx:0,vz:0,hx:i%2?-1:1,plan:null,react:0,swing:null,cool:0,
-      L:i===1||lw&&i===3?{...this.L,q:[.8,.85,.9][this.lvl],spd:[5,5.2,5.4][this.lvl],react:.15,err:.024}:this.L,sk:0,arm:null,turbo:0,dash:0,dcd:0,run:0,ram:0,st:1,jt:9,jd:0,jh:0,fly:0,sky:null}));
+    this.P=[0,1,2,3].map(i=>({i,team:i>>1,human:org(i)&&!this.demo,jauh:!!this.duo&&(this.tamu?i!==0:i>0&&org(i)),x:0,z:0,vx:0,vz:0,hx:i%2?-1:1,plan:null,react:0,swing:null,cool:0,
+      L:i===1||this.duo&&!org(i)&&org(i^1)?{...this.L,q:[.8,.85,.9][this.lvl],spd:[5,5.2,5.4][this.lvl],react:.15,err:.024}:this.L,sk:0,arm:null,turbo:0,dash:0,dcd:0,run:0,ram:0,st:1,jt:9,jd:0,jh:0,fly:0,sky:null}));
     this.tg=[0,0];this.slowT=0;this.beku=[0,0];this.ez=this.L.ez;this.whiff=.8-.45*this.ez;
     const T=this.team||[[5,0],[1,4],[0,0],[3,3]];
     this.P.forEach((p,i)=>{p.c=CHARS[T[i][0]];p.r=RACKETS[T[i][1]];this.atur(p)});
     this.P[2].hx=-1;this.P[3].hx=1;
     this.pts=[0,0];this.games=[0,0];this.srv=0;this.faults=0;
-    this.stats={longest:0,rally:0,points:[0,0],win:0,err:0,smash:0,jump:0,perfect:0};
+    this.stats={longest:0,rally:0,points:[0,0],win:0,err:0,smash:0,jump:0,perfect:0,n:0,trik:0,lob:0,luar:0,df:0,jenis:{}};
     this.form=['net','back'];this.input={x:0,z:0};this.aim={x:0,z:0};
-    this.balik=!!this.tamu;this.setup(true);
+    if(this.latih){this.srv=1;this.lat={n:0,ok:0,seri:0,best:0};this.P[0].mepet=this.latih==='contra'}this.setup(true);
   }
   atur(p){const i=p.i,c=p.c,r=p.r,a=c.st,k=r.st;
 
       p.pow=.86+.026*(a[0]*.5+k[0]*.5);p.ctl=1.4-.075*(a[1]*.55+k[1]*.45);
-      if(p.team&&this.duo!=='lawan')p.pow*=this.L.pow;else if(i===1||this.duo&&!p.human)p.pow*=1.08;
+      if(p.team&&!this.adu)p.pow*=this.L.pow;else if(i===1||this.duo&&!p.human)p.pow*=1.08;
       p.spd=(p.human?5.6+.5*this.ez:p.L.spd)*(.86+.028*a[2]);p.R=1.15+.05*a[3];
       p.rhm=RAKET+(c.id==='gembul'?2:0);p.rh=p.rh?Math.min(p.rh,p.rhm):p.rhm;p.patah=0;p.mag=0;p.burn=(1.45-.09*a[4])*(p.human?1-.35*this.ez:1);p.win=(.032+.0026*k[2])*(c.id==='tono'?1.25:1)*(p.human?1.375+.56*this.ez:1);if(p.human)p.R+=.3*this.ez;p.spin=(.55+.08*k[3])*(c.id==='dewi'?1.35:1);
   }
-  get server(){const i=[0,2,1,3][this.srv%4];return this.P[this.tamu||this.balik?this.peta[i]:i]}
+  get server(){const i=[0,2,1,3][this.srv%4];return this.P[this.inv[i]]}
   setup(jump){
     const s=this.server,st=s.team,sg=side(st),right=(this.pts[0]+this.pts[1])%2===0?1:-1;
     this.sx=right*sg;                       // sisi x server
     s.hx=this.sx;this.P[s.i^1].hx=-this.sx;
-    if(st===1){const k=this.balik&&this.duo==='tim'?-1:1;this.P[0].hx=k,this.P[1].hx=-k}else this.P[2].hx=-1,this.P[3].hx=1;
+    {const k=this.bs,A=st===(k<0?1:0)?[2,3]:[0,1];this.P[this.inv[A[0]]].hx=(A[0]?-1:1)*k;this.P[this.inv[A[1]]].hx=(A[0]?1:-1)*k}
     this.recv=this.P.find(p=>p.team!==st&&p.hx===-this.sx);
     this.form[st]='net';this.form[1-st]='back';
     for(const p of this.P){
       const g=side(p.team);
       p.start=p===s?[this.sx*2.2,7.5*g]:p.team===st?[p.hx*2.3,2.9*g]:p===this.recv?[p.hx*2.9,8*g]:[p.hx*2.2,6*g];
       if(jump)[p.x,p.z]=p.start;p.arm=p.arm==='perfect'?null:p.arm;
-      p.opts=[];p.plan=p.swing=p.ch=null;p.stun=p.kb=p.dash=p.run=p.ram=p.fly=p.wj=0;p.tr=null;p.sky=null;p.patah=0;p.vx=p.vz=0;
+      p.opts=[];p.plan=p.swing=p.ch=null;p.stun=p.kb=p.dash=p.run=p.ram=p.fly=p.wj=0;p.lari=null;if(p.luar){p.luar=0;p.x=Math.sign(p.x)*4.3;p.z=g*1.2}p.tr=null;p.sky=null;p.patah=0;p.vx=p.vz=0;
     }
     if(this.kirim&&!this.tamu&&!jump)this.kirim({k:'su',gt:this.gt,hid:this.hid,srv:this.srv,f:this.faults,pts:this.tukar(this.pts),games:this.tukar(this.games)});
     this.pend=this.tahan=null;this.tk=null;this.off=null;this.lewat=0;this.geser=0;this.tos=null;this.phase='serve';this.wait=s.human?.5:1.5;this.meter=-1;this.mt=0;this.n=0;this.last=st;this.serving=true;this.netHit=false;this.pred=null;this.taker=null;
     this.stats.rally=0;this.tg=[0,0];
+    if(this.latih){const l=LATIH[this.latih],q=l.b==='jauh'?this.lat.sx=Math.random()<.5?-1:1:1;this.wait=.8;this.serving=false;this.P.forEach((p,i)=>{p.start=i?[i===2?0:i===1?-3.4:3.4,i===1?8.8:i===2?-6.2:-8.8]:[l.p[0]*q,l.p[1]];if(jump||i)[p.x,p.z]=p.start});this.P[0].st=this.P[0].sk=1;this.P[0].sk=0;this.P[0].rh=this.P[0].rhm}
   }
   // q 0..1, ax -1..1
   // Isi atau kuras stamina karena kejadian penting; tampil di layar.
@@ -624,6 +654,7 @@ class Game{
   get terbang(){return this.P.some(p=>p.human&&p.fly)}
   inZone(p,s=p.sky){return !!s&&Math.hypot(s.x-p.x,s.z-p.z)<=ZONA}
   jump(p=this.P[0]){
+    if(p.lari||p.luar)return;
     if(p.human&&this.phase==='serve'&&p===this.server)return this.press('drive');
     if(p.fly&&p.human)return this.slam(p);
     if(this.phase!=='rally'||p.fly)return;
@@ -663,9 +694,41 @@ class Game{
   }
   canHit(p){
     const b=this.b;
-    return this.phase==='rally'&&p.team!==this.last&&b.z*side(p.team)>.05&&!b.out&&this.n<2&&(!this.serving||(this.n===1&&p===this.recv));
+    return this.phase==='rally'&&p.team!==this.last&&b.z*side(p.team)>.05&&(!b.out||p.lari)&&this.n<2&&(!this.serving||(this.n===1&&p===this.recv));
+  }
+  // Mengejar bola yang melompati pagar samping: lari lewat pintu dekat net, pukul dari luar sebelum pantulan kedua.
+  jalurLuar(){const c={...this.b},o=[];let t=0,end=0;while(t<4&&!end){stepBall(c,1/60,e=>{if(e==='floor')end=1});t+=1/60;if(!end&&Math.abs(c.x)>5.35)o.push({t,x:c.x,y:c.y,z:c.z,n:1,v:c.vz,u:c.vx,gl:0})}return o}
+  jarakLuar(p,q){const g=side(p.team),s=Math.sign(q.x)*5.2;return Math.hypot(p.x-s,p.z-g*1.2)+Math.hypot(q.x-.5*Math.sign(q.x)-s,q.z-g*1.2)}
+  kejar(){
+    const t=1-this.last,o=this.jalurLuar().filter(q=>q.y<1.9&&q.y>.5);if(!o.length||this.latih&&t)return false;const q=o[o.length-1],bisa=(p,v)=>this.jarakLuar(p,q)/(p.spd*v)<=q.t+.08;
+    const T=this.P.filter(p=>p.team===t&&!p.luar&&!(this.latih&&p.i)).sort((a,b)=>this.jarakLuar(a,q)-this.jarakLuar(b,q)),p=T.find(p=>p.human&&bisa(p,1.8))||T.find(p=>!p.human&&bisa(p,2.1)&&Math.random()<[.3,.45,.6][this.lvl]);
+    if(!p)return false;this.mulaiKejar(p);if(this.kirim&&!this.tamu)this.kirim({k:'kj',hid:this.hid,i:p.i});return true;
+  }
+  mulaiKejar(p){
+    const o=this.jalurLuar();if(!o.length)return;const v=p.spd*(p.human?1.35:2.1),L=o.filter(q=>q.y<1.9&&q.y>.5);if(!L.length)return;const q=L.find(q=>q.y<1.35&&this.jarakLuar(p,q)/v<=q.t)||L[L.length-1],s=Math.sign(q.x);
+    for(const k of this.P)k.plan=k.sky=k.lari=null;this.pred={pts:o,bad:false};this.pa=0;this.leave=false;this.taker=p;this.tk=p.i;p.tr=p.swing=null;p.dash=p.run=p.fly=p.react=0;p.sky=null;p.lv=[p.vx,p.vz];
+    p.lari={s,x:q.x-.5*s,z:q.z,cepat:0};p.plan={c:0,k:0,t:q.t,x:q.x-.5*s,z:q.z,bx:q.x,y:q.y,v:q.v,u:q.u,late:-.1,sky:0};p.opts=[p.plan];this.fx('kejar',{p});
+  }
+  langkahLuar(p,dt){
+    const g=side(p.team),l=p.lari,s=l?l.s:Math.sign(p.x)||1,az=p.z*g;let tx,tz,v=p.spd*(l?l.cepat?1.8:p.human?1.35:2.1:1.3);
+    if(l){if(!p.luar&&Math.abs(p.x)>5.1)p.luar=1;[tx,tz]=p.luar?[l.x,l.z]:[s*5.4,g*1.2]}
+    else{if(Math.abs(p.x)<4.6){p.luar=0;return}[tx,tz]=Math.abs(az-1.2)>.45&&Math.abs(p.x)>5.1?[s*5.6,g*1.2]:[s*4.3,g*1.2]}
+    const dx=tx-p.x,dz=tz-p.z,d=Math.hypot(dx,dz),k=1-Math.exp(-dt*16),w=Math.min(v,p.luar&&l?d*12:v),V=p.lv||(p.lv=[0,0]);V[0]+=((d?dx/d*w:0)-V[0])*k;V[1]+=((d?dz/d*w:0)-V[1])*k;p.vx=V[0];p.vz=V[1];
+    let x=p.x+p.vx*dt,z=g*clamp((p.z+p.vz*dt)*g,.65,9.6);const pintu=z*g<1.8;if(!pintu)x=Math.abs(p.x)>5?Math.sign(p.x)*Math.max(5.2,Math.abs(x)):clamp(x,-4.65,4.65);p.x=clamp(x,-7.6,7.6);p.z=z;
+  }
+  hitLuar(p,type,ax,az,q,perfect,c){
+    if(this.kirim)this.tahan=[];this.tk=null;const b=this.b,g=-side(p.team),s=Math.sign(b.x),t=p.team,pop=!perfect&&Math.random()<clamp(1-q,0,.7)*.8*redam(this.tg[t]);
+    for(const k of['cv','low','kick','bs','glassed','jel','dl','sm','push','umpan','tipu','hv','suit','lp','t3','out'])b[k]=0;b.luar=1;b.pop=pop?1:0;b.hot=perfect?1:0;
+    const tx=clamp(ax*3.7+gauss()*(1-q)*.8,-4.2,4.2),tz=g*(pop?rand(3.4,6.4):clamp(7.6+az*1.6-(1-q)*1.6+gauss()*.3,5,9));
+    for(let ap=pop?5.2:5.8;ap<13;ap+=.3){aimLob(b,tx,tz,ap);const k=(s*4.95-b.x)/b.vx;if(b.y+b.vy*k-4.905*k*k>3.4)break}
+    if(pop){this.tg[t]++;b.jel=.45;b.dl=Math.abs(tz)}b.from='lob';b.kind=pop?'Pop-up':'Lob';
+    this.last=t;this.lastP=p;this.n=0;this.serving=false;this.netHit=false;this.stats.rally++;this.form[t]='back';this.form[1-t]=pop?'net':'back';p.lari=null;p.luar=1;p.swing=p.ch=p.plan=p.sky=p.tr=p.arm=null;p.opts=[];p.cool=.3;p.anim={k:'lob',t:0};
+    if(perfect){this.stam(p,.04,'perfect');if(p.human)this.stats.perfect++}p.sk=Math.min(1,p.sk+.2);
+    this.fx('hit',{p,pow:.6,smash:false,q,type:'lob',name:'Outside save',perfect,c,pop,suit:false,air:false,trik:0,jauh:false,counter:false,luar:1,sebab:pop?'dari luar':''});
+    this.think();this.siarBola(p);
   }
   hit(p,type,ax,az,q,perfect,c=.5,pop=false){
+    if(p.lari)return this.hitLuar(p,type,ax,az,q,perfect,c);
     if(this.kirim)this.tahan=[];this.tk=null;
     const pin=pinned(p,this.b,this.n);type=real(p,type,this.b,this.n,this.b.from);
     const b=this.b,g=-side(p.team),arm=p.arm,high0=isHigh(p,type,b.y),b0=b.y,vol=this.n===0,gl=b.glassed;
@@ -673,7 +736,7 @@ class Game{
     if(b.push&&p.team!==this.last){p.kb=.24;this.fx('push',{p})}   // menahan power penuh: terdorong mundur
     // Menahan jump smash dari lambung sedang atau tanggung merusak raket; perfect, trick shot, dan smash dari lambung dalam aman.
     let pecah=0;if(b.sm>=RETAK&&this.last!==p.team&&!perfect&&!arm&&!p.tr){if(--p.rh<=0){p.rh=p.rhm;p.patah=.7;pecah=1;pop=true;type='lob'}else pecah=2}
-    b.push=b.umpan=b.tipu=b.lp=0;const high=high0;if(type==='ban')type='drop';
+    b.push=b.umpan=b.tipu=b.lp=b.t3=b.luar=0;const high=high0;if(type==='ban')type='drop';
     const clean=perfect;if(arm){p.arm=null;perfect=true;q=1}
     const tr=tired(p),jel=b.pop?b.jel??.5:.5,inc=(b.hv||0)+(b.suit?.06:0),air=p.human&&p.fly?true:flying(p)&&b.y>2.6;
     if(!arm)q-=(perfect?.1:.28)*tr*(q>0?1:0);
@@ -710,7 +773,9 @@ class Game{
         else{name='Drop';pow=.3;aimShot(b,tx+nx*.7,g*(tz+nz*.4),8,Math.max(-.5,.16+nm),cv);if(p.human){b.low=Math.min(b.low||1,.92-.42*c);b.bs=.05+.5*c}else b.low=b.low||.8}
       }else if(high){
         name=air?'Jump smash':'Smash';smash=true;pow=air?1.2:1;if(air)W=Math.min(W*1.15,1.22)*(.84+.18*jel);if(p.human){this.stats.smash++;if(air)this.stats.jump++}
-        aimShot(b,tx+nx,g*(tz+nz),(17+q*7)*W*(p.c.id==='raka'?1.12:1),Math.max(-.6,.14+nm),cv);
+        const t3=air&&!shank&&jel>.38&&Math.abs(ax)>.42&&Math.random()<.42;
+        if(t3){aimShot(b,Math.sign(ax)*3.85,g*clamp(tz,4.4,6.8),(17+q*7)*W,.14,0);b.t3=1;b.kick=0}   // diarahkan ke samping: bisa melompati pagar
+        else aimShot(b,tx+nx,g*(tz+nz),(17+q*7)*W*(p.c.id==='raka'?1.12:1),Math.max(-.6,.14+nm),cv);
       }else{
         const baj=gl&&b.y>1.15;name=baj?'Bajada':vol?'Volley':'Drive';
         aimShot(b,tx+nx,g*(tz+nz),(12+q*3.5+(baj?2.5:0))*W,Math.max(-.6,.22+nm),cv);
@@ -753,10 +818,10 @@ class Game{
   // Titik pukul mengikuti pemain: di sepanjang jalur bola, ambil titik yang paling enak dari tempat pemain berdiri.
   // Paling banyak dua kesempatan: motong (sebelum kaca) dan setelah kaca. Untuk lob: sebelum dan sesudah mantul.
   ikut(p){
-    if(!p.plan||p.swing||p.fly||p.tr||p.plan.sky||p!==this.taker||!this.pred)return;
+    if(!p.plan||p.lari||p.swing||p.fly||p.tr||p.plan.sky||p!==this.taker||!this.pred)return;
     const b=this.b,ty=p.ch?p.ch.type:'drive',lob=this.n===0&&b.from==='lob'&&!b.pop,g=side(p.team),best=[null,null],px=p.x+p.vx*.1,pz=p.z+p.vz*.1,me={team:p.team,x:px,z:pz};
     for(const s of this.pred.pts){
-      const t=s.t-this.pa;if(t<-.2||s.y<.35||s.y>2.4||Math.abs(s.z)<.6||(this.serving&&s.n<1))continue;
+      const t=s.t-this.pa;if(t<-.2||s.y<.35||s.y>2.4||Math.abs(s.z)<.6||(this.serving&&s.n<1)||this.latih&&LATIH[this.latih].cuma&&!LATIH[this.latih].cuma(s))continue;
       const k=s.n===0?0:s.gl?2:1,i=k===2||lob&&k?1:0;if(i&&lob&&best[0]&&t<best[0].t+.34)continue;
       const q=this.stance(me,s.x,s.z,s.y,ty),late=Math.max(0,q.e-.1-p.spd*Math.max(0,t)),y=s.y,h=y<.6?(.6-y)*2:y>1.4&&y<1.85?.25:y>2.25?(y-2.25)*2:0;
       const c=q.e+Math.abs(s.z-pz)*.35+h*.5+late*3+t*.05+(lob&&!i&&y<1.8?.5:0);
@@ -779,6 +844,7 @@ class Game{
   // Rencana tim penerima; dipanggil setiap arah bola berubah.
   // keep: rencana ulang untuk pemain saja (ganti jenis pukulan), tanpa mengubah siapa yang mengambil bola.
   think(keep){
+    if(this.n===1&&this.P.some(p=>p.lari))return;
     const t=1-this.last,hs=side(this.last),fresh=this.n===0&&!keep;
     this.pred=predict(this.b,this.n,hs);this.pa=0;
     if(fresh){
@@ -788,12 +854,12 @@ class Game{
     const cand=[];
     for(const p of this.P){
       p.rendah=p.team===t&&!!this.b.lp;   // menghadapi lob perfect: cuma slice, lob balik, atau contra
-      if(p.team!==t){p.plan=p.sky=null;continue}
+      if(p.team!==t||p.luar||this.latih&&p.i){p.plan=p.sky=null;continue}
       if(this.serving&&p!==this.recv){p.plan=null;continue}
       let best=null,top=null,py=0;p.sky=null;const grp=[null,null,null];
       for(const s of this.pred.pts){
         const down=s.y<py,air=this.b.pop&&s.n===0&&down&&s.y>3.6;py=s.y;
-        if(s.y<.25||s.y>(air?SKY+.15:2.65)||Math.abs(s.z)<.6||(this.serving&&s.n<1))continue;
+        if(s.y<.25||s.y>(air?SKY+.15:2.65)||Math.abs(s.z)<.6||(this.serving&&s.n<1)||this.latih&&LATIH[this.latih].cuma&&!LATIH[this.latih].cuma(s))continue;
         const stand=clamp(s.x-.5*side(t),-4.6,4.6),d=Math.hypot(stand-p.x,s.z-p.z),late=Math.max(0,d-.25)/p.spd+p.react-s.t;
         let c=Math.abs(s.y-1.05)*.9+s.t*.3+d*.12+(late>0?3+late*9:0);
         if(s.n===0){if(Math.abs(s.z)>4.8)c+=.6;if(s.y>1.95&&Math.abs(s.z)<6.5)c-=1.1;if(air)c-=4-Math.abs(s.y-SKY)*3;else if(this.b.pop&&s.y>1.9)c-=1.5}
@@ -823,6 +889,7 @@ class Game{
     for(const p of this.P)if(p!==this.taker)p.plan=p.sky=null;
   }
   aiHit(p){
+    if(p.lari)return this.hit(p,'lob',rand(-1,1),rand(-.6,1),clamp(p.L.q+rand(-.15,.1),.1,.95),false,.6);
     const b=this.b,opp=this.P.filter(o=>o.team!==p.team),deep=Math.abs(p.z)>5.5,net=this.form[1-p.team]==='net',late=p.plan&&p.plan.late>-.05;
     let type='drive',r=Math.random();
     if(p.sk>=1&&r<.5)this.skill(p);
@@ -851,7 +918,7 @@ class Game{
   skill(p=this.P[0]){
     if(p.sk<1||p.arm||this.phase!=='rally')return;
     const a=p.r.arm;p.sk=0;
-    if(a==='turbo')p.turbo=6;else if(a==='slow'&&p.human&&this.duo!=='lawan')this.slowT=4;else if(a==='magnet')p.mag=6;else if(a==='beku')this.beku[1-p.team]=p.team&&!p.human?2:3;
+    if(a==='turbo')p.turbo=6;else if(a==='slow'&&p.human&&!this.adu)this.slowT=4;else if(a==='magnet')p.mag=6;else if(a==='beku')this.beku[1-p.team]=p.team&&!p.human?2:3;
     else if(a==='fajar'){for(const o of this.P)if(o.team===p.team)o.rh=o.rhm,o.st=1}
     else p.arm=a==='slow'||(p.team&&!p.human&&(a==='umpan'||a==='tipu'))?'perfect':a;      // tipuan dan umpan cuma mempan ke pemain komputer
     this.fx('skill',{p});
@@ -882,6 +949,7 @@ class Game{
   keBola(p,I){if(!this.bolaTeman(p))return false;const s=this.cegat(p);if(!s)return false;if(!I.x&&!I.z||p.ch||p.swing)return true;const x=s.x-p.x,z=s.z-p.z,d=Math.hypot(x,z);return d<.5||(x*I.x+z*I.z)/(d*Math.hypot(I.x,I.z))>0}
   dashReady(p){const q=p.c.d;return p.dcd<=((q.n||1)-1)*q.cd}
   dash(p=this.P[0]){
+    if(p.lari){if(p.human&&!p.lari.cepat){if(p.st<biaya(p))return this.fx('weak',{p});p.st-=biaya(p);p.lari.cepat=1;this.fx('dash',{p,k:'sprint',from:[p.x,p.z]})}return}if(p.luar)return;
     const I=p.human?this.input:{x:0,z:0},q=p.c.d;if(this.phase!=='rally'||!this.dashReady(p)||p.fly||p.dash>0||p.tr)return;
     if(p.human&&(p===this.taker||this.keBola(p,I))&&this.last!==p.team&&!p.sky&&this.b.z*side(p.team)>-9&&this.trik(p))return;
     if(p.stun>0)return;
@@ -896,7 +964,7 @@ class Game{
     }else{p.dash=q.t;if(q.k==='ram')p.ram=q.t+.45}
     this.fx('dash',{p,k:q.k,from});
   }
-  bolaTeman(p){const t=this.taker;return this.phase==='rally'&&!this.serving&&this.n<2&&this.last!==p.team&&t&&t!==p&&t.team===p.team?t:null}
+  bolaTeman(p){const t=this.taker;return this.phase==='rally'&&!this.serving&&this.n<2&&this.last!==p.team&&t&&t!==p&&t.team===p.team&&!t.lari&&!p.luar?t:null}
   // Menahan tombol membuat pemain berhenti, jadi hanya bola yang lewat dekat yang direbut; yang jauh tetap milik teman.
   // dekat: bola harus lewat dalam sekian detik. Teman online yang sudah siap memukul tidak direbut.
   rebut(p,dekat=9){
@@ -914,6 +982,16 @@ class Game{
     if(this.last!==t){if(!b.sm||this.n)return null;const o=this.pred&&this.pred.pts.find(q=>q.n>0);return o?{x:o.x,z:o.z,x0:b.x,z0:b.z,pasti:1}:null}
     const p=this.P.find(p=>p.team!==t&&p.bidik&&(p.fly||p.plan&&p.plan.sky||p.jauh));if(!p)return null;
     const[c,r]=zone('drive',true);return{x:clamp(p.bidik[0]*AIMX,-4.6,4.6),z:s*(c+p.bidik[1]*r),x0:p.fly||!p.plan?p.x:p.plan.bx,z0:p.fly||!p.plan?p.z:p.plan.z,pasti:0,i:p.i};
+  }
+  // pelatih melempar satu bola sesuai latihannya
+  umpan(){
+    const l=LATIH[this.latih],b=this.b,o=this.P[2];for(const k in b)b[k]=0;Object.assign(b,{x:.4,y:1.1,z:-5.9});
+    const x=l.b==='jauh'?-this.lat.sx*l.x:l.b==='luar'?(Math.random()<.5?-1:1)*l.x:rand(-l.x,l.x),z=rand(...l.z);b.from='drive';b.kind='Drive';
+    if(l.b==='lob'){b.from='lob';b.kind='Lob';aimLob(b,x,z,l.v)}
+    else if(l.b==='tanggung'){b.from='lob';b.kind='Pop-up';b.pop=1;b.jel=.6;b.dl=z;aimLob(b,x,z,l.v)}
+    else if(l.b==='luar'){b.y=3.9;b.z=-3;b.kind='Jump smash';b.t3=1;b.sm=.2;aimShot(b,x,z,l.v,.14)}
+    else aimShot(b,x,z,l.v,l.b==='dalam'?.1:.25);
+    Object.assign(this.lat,{kena:false,pf:false,nm:''});this.phase='rally';this.last=1;this.lastP=o;this.n=0;this.serving=false;this.netHit=false;this.stats.rally=1;this.tg=[0,0];o.anim={k:'fh',t:0};this.tk=0;this.fx('hit',{p:o,pow:.4});this.think();
   }
   // Tahan = charge, lepas = pukul. Ganti tombol saat menahan mengganti jenis pukulan.
   press(type){
@@ -946,11 +1024,12 @@ class Game{
   point(team,why){
     if(this.phase!=='rally')return;
     if(this.tamu&&!this.paksa){this.n=2;return}
-    if(this.kirim&&!this.tamu&&!this.sah&&this.P[this.j].team!==this.last){if(!this.pend){this.pend={team,why,t:clamp((this.lag||.05)+.1,.12,.45)};this.n=2}return}
+    if(this.kirim&&!this.tamu&&!this.sah&&this.P.some(p=>p.jauh&&p.human&&p.team!==this.last)){if(!this.pend){this.pend={team,why,t:clamp((this.lag||.05)+.1,.12,.45)};this.n=2}return}
+    if(this.latih){const l=this.lat,ok=team===0&&l.kena;l.n++;if(ok){l.ok++;l.seri++;l.best=Math.max(l.best,l.seri)}else l.seri=0;this.phase='dead';this.wait=1;for(const p of this.P)p.lari=null;return this.fx('latih',{ok,masuk:team===0,why,perfect:l.pf,nama:l.nm})}
     this.siarSkor({k:'po',team:this.bs<0?1-team:team,why});
     this.phase='dead';this.wait=2.1;this.faults=0;
     const S=this.stats;S.longest=Math.max(S.longest,S.rally);S.points[team]++;
-    if(this.lastP&&this.lastP.human&&!this.lastP.i&&S.rally>1){if(team===0)S.win++;else S.err++}
+    if(this.lastP&&this.lastP.human&&!this.lastP.i&&S.rally>1){if(team===0){S.win++;if(S.jenis[S.akhir])S.jenis[S.akhir][1]++}else S.err++}if(why==='Double fault'&&this.server===this.P[0])S.df++;for(const p of this.P)p.lari=null;
     this.pts[team]++;
     const a=this.pts[team];let game=false,over=false;
     if(a>=4)game=true;
@@ -970,10 +1049,14 @@ class Game{
     if(this.faults<1){this.siarSkor({k:'fa',why});this.faults++;this.phase='dead';this.wait=1.3;this.fx('fault',{why})}
     else{this.sah=1;try{this.point(1-this.last,'Double fault')}finally{this.sah=0}}
   }
-  /* ---------- main berdua lewat internet ----------
-     Kedua komputer menjalankan match yang sama. Tiap pemain manusia dihitung di komputernya sendiri (gerak, timing, hasil pukulan),
+  /* ---------- main sampai berempat lewat internet ----------
+     Semua komputer menjalankan match yang sama; tuan rumah meneruskan pesan antar tamu. Tiap pemain manusia dihitung di komputernya sendiri (gerak, timing, hasil pukulan),
      bot, skor dan giliran dihitung di komputer tuan rumah. Jam bersama = gt, jumlah langkah DT, jadi lintasan bola di dua sisi persis sama.
-     Tamu selalu melihat dirinya sebagai P[0]; peta = nomor pemain di komputer lawan bicara, bs = -1 kalau lapangannya diputar (mode lawan-lawanan). */
+     Tiap orang melihat dirinya sebagai P[0]; bs = -1 kalau lapangannya diputar (duduk di tim seberang). */
+  catat(d){                                                // pukulanku sendiri
+    const S=this.stats,k=d.trik?'Trick shot':d.luar?'Outside save':d.type&&this.b.kind;if(!k)return;S.n++;S.trik+=d.trik?1:0;S.luar+=d.luar?1:0;S.lob+=d.name==='Lob'?1:0;(S.jenis[k]||(S.jenis[k]=[0,0]))[0]++;S.akhir=k;
+    if(this.latih){const l=this.lat;l.nm=k;l.pf=d.perfect;l.kena=l.kena||LATIH[this.latih].k.includes(k)}
+  }
   siar(e,d){
     if(!this.kirim||this.sunyi)return;
     if(!['hit','tos','servis','jump','dash','skill','miss','push','retak','patah'].includes(e)||!d||!d.p||d.p.jauh)return;
@@ -997,14 +1080,39 @@ class Game{
     return{k:'s',gt:this.gt,p:this.P.filter(p=>!p.jauh).map(p=>[this.peta[p.i],r(p.x*s),r(p.z*s),r(p.vx*s),r(p.vz*s),r(p.st),r(p.sk),p.rh,p.ch?p.ch.type:p.swing?'-'+p.swing.type:0,p.arm||0,r(Math.max(0,p.stun||0)),p.bidik?[r(p.bidik[0]*s),r(p.bidik[1])]:0])};
   }
   // tamu menyamakan jamnya dengan tuan rumah: sedikit lebih cepat atau lebih lambat, tidak pernah melompat di tengah reli
-  get skala(){return this.terbang?this.airK:this.L.time*(this.slowT>0?.5:1)}
+  get skala(){return this.terbang?this.airK:this.L.time*(this.slowT>0?.5:1)*(this.P.some(p=>p.lari&&p.human)?.8:1)}
   jam(gt){
     const e=(gt-this.gt)*DT+(this.lag||0)*this.skala;this.beda=this.beda===undefined||Math.abs(e)>.4?e:this.beda+(e-this.beda)*.15;
     if(Math.abs(this.beda)>.25&&this.phase!=='rally'){this.gt+=Math.round(this.beda/DT);this.beda=0}
   }
   get laju(){return this.tamu&&this.beda!==undefined?1+clamp(this.beda*2.5,-.35,.6):1}
+  // pesan datang dalam nomor dan arah tuan rumah: ubah ke sudut pandang komputer ini
+  keSini(m){
+    if(!this.tamu)return m;const s=this.bs,I=i=>this.inv[i]??-1,T=t=>s<0?1-t:t,ev=e=>{const d={...e.d,p:I(e.d&&e.d.p)};if(d.from)d.from=[d.from[0]*s,d.from[1]*s];if(d.g){const g=d.g=[...d.g];if(e.e==='dash'){g[0]*=s;g[1]*=s}else if(e.e==='jump'&&g[5]){const q=g[5];g[5]=[q[0],q[1]*s,q[2]*s,q[3]*s,q[4]]}}return{...e,d}};
+    if(m.k==='s')return{...m,p:m.p.map(a=>{const b=[...a];b[0]=I(b[0]);for(const k of[1,2,3,4])b[k]*=s;if(Array.isArray(b[11]))b[11]=[b[11][0]*s,b[11][1]];return b})};
+    if(m.k==='b')return{...m,b:this.bolaKe(m.b,s),last:T(m.last),p:I(m.p),form:this.tukar(m.form),tg:this.tukar(m.tg),tk:m.tk>=0?I(m.tk):-1,ev:(m.ev||[]).map(ev)};
+    if(m.k==='e')return ev(m);
+    if(m.k==='tk'||m.k==='kj')return{...m,i:I(m.i)};
+    if(m.k==='po'||m.k==='fa')return{...m,team:T(m.team),last:T(m.last),p:m.p>=0?I(m.p):-1,pts:this.tukar(m.pts),games:this.tukar(m.games)};
+    if(m.k==='su')return{...m,pts:this.tukar(m.pts),games:this.tukar(m.games)};
+    return m;
+  }
+  // tuan rumah: apakah pesan tamu ini sah dari kursinya, dan perlu diteruskan ke tamu lain
+  sahkan(m,kursi){return m.k==='s'?Array.isArray(m.p)&&m.p.length===1&&m.p[0][0]===kursi:m.k==='b'?m.p===kursi:m.k==='e'?!!m.d&&m.d.p===kursi:m.k==='tk'?(m.i|0)>>1===kursi>>1:m.k==='sm'}
+  teruskan(m){
+    if(m.k==='s'||m.k==='e')return true;
+    if(m.k==='b')return m.hid===this.hid+1&&this.phase===(m.sv?'serve':'rally');
+    if(m.k==='tk'){const me=this.taker;return m.hid===this.hid&&this.phase==='rally'&&!(me&&!me.jauh&&me.human&&(me.ch||me.swing||me.fly||me.tr))}
+    return false;
+  }
+  // satu tamu pergi, yang lain tetap main: kursinya jadi bot milik tuan rumah
+  jadiBot(i){
+    const q=this.P[i];if(!q||!q.human||!i)return;q.human=false;q.ch=q.swing=q.tr=q.sky=q.udara=q.q=null;q.fly=0;q.R0=undefined;this.manusia=this.manusia.filter(k=>k!==this.peta[i]);this.atur(q);if(this.tamu)return;
+    q.jauh=false;if(this.P[i^1].human)q.L={...LEVELS[this.lvl],q:[.8,.85,.9][this.lvl],spd:[5,5.2,5.4][this.lvl],react:.15,err:.024},this.atur(q);this.tk=null;
+    if(this.phase==='serve'){if(this.server===q)this.tos=null,this.wait=Math.max(this.wait,1)}else if(this.phase==='rally'&&!this.pend)this.think();
+  }
   terima(m){
-    if(m.k==='s'&&this.tamu)this.jam(m.gt);
+    if(m.k==='s'&&this.tamu&&!m.r)this.jam(m.gt);m=this.keSini(m);
     const P=i=>this.P[i],num=v=>typeof v==='number'&&isFinite(v)?v:0;
     if(m.k==='s'){for(const a of m.p){const p=P(a[0]);if(!p||!p.jauh)continue;
       if(p.q&&m.gt<p.q.gt)continue;p.q={gt:m.gt,x:num(a[1]),z:num(a[2]),vx:num(a[3]),vz:num(a[4])};p.st=clamp(num(a[5]),0,1);p.sk=clamp(num(a[6]),0,1);p.rh=clamp(num(a[7])|0,0,p.rhm);
@@ -1016,6 +1124,7 @@ class Game{
       if(m.hid!==this.hid||this.phase!=='rally'||!P(m.i))return;const me=this.taker;
       if(!this.tamu&&me&&!me.jauh&&me.human&&(me.ch||me.swing||me.fly||me.tr))return this.kirim&&this.kirim({k:'tk',hid:this.hid,i:this.peta[me.i]});
       this.tk=m.i;if(!this.taker||this.taker.i!==m.i)this.think(true);return}
+    if(m.k==='kj'){if(this.tamu&&m.hid===this.hid&&this.phase==='rally'&&this.n===1&&P(m.i))this.mulaiKejar(P(m.i));return}
     if(m.k==='sm'){if(!this.tamu&&this.phase==='serve'&&this.server.jauh){this.phase='rally';this.last=this.server.team;this.fault('Missed the ball')}return}
     if(!this.tamu)return;
     if(m.k==='po'||m.k==='fa'){                            // skor dari tuan rumah
@@ -1033,7 +1142,7 @@ class Game{
     const o=[b.x,b.y,b.z],lead=clamp(this.gt-m.gt,0,90),nb=this.bolaKe(m.b,1);for(const k in b)delete b[k];Object.assign(b,{out:0},nb);
     this.hid=m.hid;this.pend=null;this.tos=null;this.phase='rally';this.last=m.last;this.lastP=P;this.n=0;this.serving=!!m.sv;this.netHit=false;this.stats.rally=m.r|0;
     this.form=[...m.form];this.tg=[...m.tg];this.tk=this.tamu&&m.tk>=0?m.tk:null;
-    P.fly=0;P.sky=P.plan=P.ch=P.swing=P.tr=null;if(m.an)P.anim={k:POSES.includes(m.an[0])?m.an[0]:'fh',t:0,ct:m.an[1]};
+    for(const p of this.P)p.lari=null;P.fly=0;P.sky=P.plan=P.ch=P.swing=P.tr=null;if(m.an)P.anim={k:POSES.includes(m.an[0])?m.an[0]:'fh',t:0,ct:m.an[1]};
     for(const e of m.ev)this.terimaEv(e);
     this.think();for(let i=0;i<lead&&this.phase==='rally';i++){stepBall(b,DT,e=>this.event(e),true);this.pa+=DT;for(const p of this.P)for(const q of new Set([p.plan,p.sky,...(p.opts||[])]))if(q)q.t-=DT}
     this.off=[o[0]-b.x,o[1]-b.y,o[2]-b.z];
@@ -1055,14 +1164,14 @@ class Game{
     const q=p.q;if(p.ch)p.ch.t+=dt;if(this.phase!=='rally'){p.fly=0}
     if(p.fly&&p.udara){const u=p.udara;u.t-=dt;const k=Math.min(1,dt/Math.max(u.t,.04));p.vx=(u.x-p.x)*k/dt;p.vz=(u.z-p.z)*k/dt;p.x+=(u.x-p.x)*k;p.z+=(u.z-p.z)*k;if(u.t<-.15)p.fly=0;return}
     if(!q)return;
-    const a=clamp((this.gt-q.gt)*DT,0,.2),g=side(p.team),x=clamp(q.x+q.vx*a,-4.65,4.65),z=g*clamp((q.z+q.vz*a)*g,.65,9.6),k=Math.hypot(x-p.x,z-p.z)>3?1:1-Math.exp(-dt*16);
+    const a=clamp((this.gt-q.gt)*DT,0,.2),g=side(p.team),x=clamp(q.x+q.vx*a,-7.7,7.7),z=g*clamp((q.z+q.vz*a)*g,.65,9.6),k=Math.hypot(x-p.x,z-p.z)>3?1:1-Math.exp(-dt*16);
     p.x+=(x-p.x)*k;p.z+=(z-p.z)*k;p.vx=q.vx;p.vz=q.vz;
   }
   // teman atau lawan pergi: komputer ini melanjutkan sendiri, bot menggantikan
   putus(){
-    if(!this.duo)return;const q=this.P[this.j];this.kirim=null;this.tahan=null;this.tamu=false;this.tk=null;this.sendiri=true;
+    if(!this.duo)return;const Q=this.P.filter(p=>p.jauh&&p.human);this.kirim=null;this.tahan=null;this.tamu=false;this.tk=null;this.sendiri=true;
     for(const p of this.P){p.jauh=false;p.q=null;if(p.i&&p.fly){p.fly=0}p.udara=null}
-    q.human=false;q.ch=q.swing=q.tr=q.sky=null;q.R0=undefined;this.atur(q);
+    for(const q of Q){q.human=false;q.ch=q.swing=q.tr=q.sky=null;q.R0=undefined;this.atur(q)}
     if(this.pend){const d=this.pend;this.pend=null;this.n=1;return this.point(d.team,d.why)}
     if(this.phase==='serve'){if(this.server.i)this.tos=null,this.wait=1}
     else if(this.phase==='rally'){if(this.n>=2){this.n=1;this.point(this.last,'The ball bounced twice')}else this.think()}
@@ -1074,15 +1183,16 @@ class Game{
     const b=this.b,h=this.last,own=b.z*side(h)>0,o=1-h;
     if(e==='net'){this.netHit=true;return this.think()}
     if(e==='floor'){
-      if(this.n===1)return this.point(h,this.serving?'Unreturned serve':'The ball bounced twice');
+      if(this.n===1)return this.point(h,b.out===1?'Out over the side: por tres':this.serving?'Unreturned serve':'The ball bounced twice');
       if(own)return this.serving?this.fault('Into the net'):this.point(o,this.netHit?'Into the net':'Didn\'t make it over');
       if(this.serving){
         if(Math.abs(b.z)>BOX||b.x*this.sx>0)return this.fault('Outside the service box');
         if(this.netHit)return this.fault('Touched the net, serve again',true)
       }
-      this.n=1;b.pop=0;return this.think();
+      this.n=1;b.pop=0;if(b.t3&&!this.tamu&&this.kejar())return;return this.think();
     }
     if(e==='out'){
+      if(this.n===1&&b.t3&&(this.tamu||this.P.some(p=>p.lari)))return;
       if(this.n===1)return this.point(h,b.out===1?'Out over the side: por tres':'Out over the back: por cuatro');
       return this.serving?this.fault('Serve out'):this.point(o,'Out');
     }
@@ -1100,7 +1210,8 @@ class Game{
   step(dt){
     this.gt++;if(this.pend&&(this.pend.t-=dt)<=0){const d=this.pend;this.pend=null;this.sah=1;try{this.point(d.team,d.why)}finally{this.sah=0}}
     const b=this.b,I=this.input;this.slowT-=dt;this.beku[0]-=dt;this.beku[1]-=dt;
-    if(this.phase==='serve'){
+    if(this.phase==='serve'&&this.latih){Object.assign(b,{x:.4,y:1.1,z:-5.9,vx:0,vy:0,vz:0,out:0});if((this.wait-=dt)<=0)this.umpan()}
+    else if(this.phase==='serve'){
       this.wait-=dt;
       const s=this.server;b.vx=b.vy=b.vz=0;b.out=0;
       b.x=clamp(s.x+.66*side(s.team),-4.8,4.8);b.z=s.z-.35*side(s.team);b.y=.85;
@@ -1128,13 +1239,13 @@ class Game{
       if(p.fly&&(!p.plan||p.plan.t<-.12||this.phase!=='rally')){p.fly=0;p.plan=p.sky=null;if(this.phase==='rally')this.think()}
       let hx=p.start[0],hz=p.start[1],spd=p.spd*(p.turbo>0?1.45:1)*(this.beku[p.team]>0?p.human?.75:.5:1)*(p.run>0?1.8:1)*(p.human&&this.slowT>0?1.7:1)*(p.stun>0?.25:1)*(1-.35*tired(p))*(p.ch&&this.phase==='rally'?.9:1),jalan=p.human&&this.phase==='serve'&&p===this.server&&p.x*this.sx>.2&&p.z*g>BOX+.1,lock=this.phase==='serve'&&!(jalan&&(I.x||I.z)&&!this.tos);if(jalan&&!lock)this.geser=1;
       if(this.phase==='rally'){
-        if((p.i===1||this.duo==='lawan'&&p.i===3)&&!p.human&&!this.demo){const u=this.P[p.i-1];if(Math.abs(u.x)>.7)p.cov=-Math.sign(u.x)}     // partner menutup sisi yang kamu tinggalkan
-        hx=clamp((p.i===1&&p.cov||p.hx)*2.3+b.x*.22,-4.3,4.3);hz=(this.form[p.team]==='net'?2.9:7.5)*g;
+        if(this.P[p.i^1].human&&!p.human&&!this.demo){const u=this.P[p.i^1];if(Math.abs(u.x)>.7)p.cov=-Math.sign(u.x)}     // partner menutup sisi yang kamu tinggalkan
+        hx=clamp((this.P[p.i^1].human&&p.cov||p.hx)*2.3+b.x*.22,-4.3,4.3);hz=(this.form[p.team]==='net'?2.9:7.5)*g;
         if(p.plan&&!(this.leave&&!p.human)){const to=p.human&&p.sky||p.plan;hx=to.x;hz=to.z;if(p.c.id==='sari'&&Math.hypot(hx-p.x,hz-p.z)>1.8)spd*=1.12}
         else spd*=.8;
         if(p.react>0){hx=p.x;hz=p.z}
       }
-      if(p.human&&p.ch&&this.phase==='rally'&&!p.fly){const k=Math.hypot(p.vx,p.vz)<.25?0:Math.exp(-dt*4.6);p.vx*=k;p.vz*=k}      // charge: melambat sampai berhenti, arah hanya untuk membidik
+      if(p.human&&p.ch&&this.phase==='rally'&&!p.fly&&!p.lari&&!p.luar){const k=Math.hypot(p.vx,p.vz)<.25?0:Math.exp(-dt*4.6);p.vx*=k;p.vz*=k}      // charge: melambat sampai berhenti, arah hanya untuk membidik
       else if(p.human&&!lock&&(I.x||I.z)){
         const m=Math.max(1,Math.hypot(I.x,I.z)),k=1-Math.exp(-dt*12);
         p.vx+=(I.x/m*spd/(this.phase==='rally'&&!p.plan?.8:1)-p.vx)*k;p.vz+=(I.z/m*spd-p.vz)*k;
@@ -1154,7 +1265,7 @@ class Game{
         else{const d=Math.hypot(b.x-p.x,b.z-p.z);if(d>.7&&d<p.R+.5){p.x+=(b.x-p.x)/d*dt*2;p.z+=(b.z-p.z)/d*dt*2}}
       }
       if(p.kb>0){p.kb-=dt;if(!p.fly){p.vx*=.8;p.vz=g*3.2}}
-      p.x=clamp(p.x+p.vx*dt,-4.65,4.65);p.z=g*clamp((p.z+p.vz*dt)*g,.65,9.6);if(jalan&&this.geser){if(this.tos)p.vx=p.vz=0;p.x=this.sx*clamp(p.x*this.sx,.25,4.5);p.z=g*clamp(p.z*g,BOX+.15,9.4);p.start=[p.x,p.z]}   // servis bebas dari mana saja di belakang garis, di sisi yang benar
+      if(p.lari||p.luar)this.langkahLuar(p,dt);else{p.x=clamp(p.x+p.vx*dt,-4.65,4.65);p.z=g*clamp((p.z+p.vz*dt)*g,.65,9.6)}if(jalan&&this.geser){if(this.tos)p.vx=p.vz=0;p.x=this.sx*clamp(p.x*this.sx,.25,4.5);p.z=g*clamp(p.z*g,BOX+.15,9.4);p.start=[p.x,p.z]}   // servis bebas dari mana saja di belakang garis, di sisi yang benar
       if(this.phase!=='rally'){p.swing=p.tr=null;if(this.phase!=='serve')p.ch=null;continue}
       const d=Math.hypot(b.x-p.x,b.z-p.z);
       if(p.human){
@@ -1178,7 +1289,7 @@ class Game{
           const d2=Math.hypot(b.x+b.vx*.02-p.x-p.vx*.02,b.z+b.vz*.02-p.z-p.vz*.02);
           const pl=p.plan,wn=this.winOf(p),dekat=pl&&w.e!==null&&Math.abs(w.e)<wn;   // lepas pas: tunggu sekejap sampai titik enak. Lepas lebih awal: langsung kena begitu bola terjangkau
           if(p.fly||dekat?pl.t<=0:d<p.R*.92||d2>d||w.t>.34){
-            const e=w.e??w.t-(w.l||0)-IDEAL,pas=Math.abs(e)<wn,kp=!!pinned(p,b,this.n),so=pl&&!pas?this.stance(p,pl.bx,pl.z,pl.y,w.type):this.stance(p,b.x,b.z,b.y,w.type),pf=pas&&so.ok&&!kp;
+            const e=w.e??w.t-(w.l||0)-IDEAL,pas=Math.abs(e)<wn,kp=!!pinned(p,b,this.n),so=p.lari?{e:0,ok:true,why:''}:pl&&!pas?this.stance(p,pl.bx,pl.z,pl.y,w.type):this.stance(p,b.x,b.z,b.y,w.type),pf=pas&&so.ok&&!kp;
             const lt=pas?0:.07+Math.max(0,Math.abs(e)-wn)*(1.7-.8*this.ez),lp=so.ok||kp?0:.16+so.e*(1.15-.4*this.ez),q=pf?1:clamp(1-lt-lp,.3,.93);   // timing dan posisi sama-sama dihitung
             this.terr=e/wn;this.pos=kp?'':so.why;
             this.timing=kp?'Cornered!':pf?'Perfect!':lp>lt?so.why:q>.72?'Good':e>0?'Early':'Late';
@@ -1196,7 +1307,7 @@ class Game{
     }
   }
 }
-if(typeof module!=='undefined')module.exports={CHARS,RACKETS,Game,LEVELS,predict};
+if(typeof module!=='undefined')module.exports={CHARS,RACKETS,Game,LEVELS,predict,LATIH};
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -1326,7 +1437,7 @@ let penS=null;const penonton=(k,v=1,henti)=>{if(!ac||muted)return;const D=dataSu
   if(penS){penS.g.gain.setTargetAtTime(0,t,.12);penS.s.stop(t+.7)}s.buffer=D.b;s.playbackRate.value=.95+Math.random()*.1;g.gain.setValueAtTime(v,t);s.connect(g).connect(out);s.start(t,m[0],m[1]);const x=penS={s,g};s.onended=()=>{if(penS===x)penS=null}};
 const penDiam=(d=.15)=>{if(penS){penS.g.gain.setTargetAtTime(0,ac.currentTime,d);penS.s.stop(ac.currentTime+d*5);penS=null}};
 // emote: 1 bagus, 2 maaf, 3 semangat, 4 ejek
-let emoT=0;const emote=n=>{const k=['bagus','maaf','tos','ejek'][n],now=performance.now();if(mode!=='play'||now<emoT||game.P[0].fly)return;emoT=now+1500;emo[0]={k,t:1.5};if(game.kirim)kirim({k:'emo',n});tone(620,930,.12,.09,'triangle');
+let emoT=0;const emote=n=>{const k=['bagus','maaf','tos','ejek'][n],now=performance.now();if(mode!=='play'||now<emoT||game.P[0].fly)return;emoT=now+1500;emo[0]={k,t:1.5};if(game.kirim)kirimMain({k:'emo',n,i:game.kursi});tone(620,930,.12,.09,'triangle');
   const g=game;omong(0,k,3,{ikon:IKON[k],usai:()=>{if(g!==game||mode!=='play'||Math.random()>.6)return;const i=k==='ejek'?acak1(2,3):1;if(g.P[i].human)return;const j=k==='ejek'?acak1('ejek','kalah'):k==='maaf'?'tos':k==='bagus'?acak1('tos','bagus'):'tos';if(omong(i,j,2,k==='maaf'?{n:SEMANGAT[CHARS.indexOf(g.P[1].c)]}:{}))emo[i]={k:j,t:1.4}}})};
 // kemenangan: kamera ke depan, tim berpose, baru papan hasil
 let VP=null;
@@ -1338,10 +1449,61 @@ const pose=(g,judul,f)=>{VP={t:0,f,p:[acak1(0,1),acak1(0,1)]};game.b.y=-9;for(co
   VP.h=setTimeout(()=>VP&&VP.f===f&&usaiPose(),7200)};
 
 
+/* ---------- latihan ---------- */
+const PUKUL={voli:['Volley','Tap or hold J while the ball is in the air'],lob:['Lob','Hold K, release when the rings meet'],slice:['Slice','Stay back and hold L'],bandeja:['Bandeja','High lob coming: get under it and hold K'],contra:['Contra','Let it pass you, then hold any shot and hit it off your own glass'],loncat:['Jump smash','Run into the ring, press Space, then any shot'],trik:['Trick shot','The ball is far away: press Shift at the last moment'],luar:['Outside save','The ball flies over the fence. You run out the door by yourself: Shift to sprint, then hold a shot']};
+let latP=1,latRekor={};try{latRekor=JSON.parse(localStorage.padelLatih||'{}')||{}}catch(e){}
+const latihUI=()=>{$('latihs').innerHTML=Object.keys(PUKUL).map((k,i)=>`<label><input type="radio" name="lth" id="lth${i}" value="${i}"${i===latihUI.p?' checked':''}><span>${PUKUL[k][0]}${latRekor[k]?`<small>Best ${latRekor[k]}</small>`:''}</span></label>`).join('')};latihUI.p=1;
+const latihEv=d=>{const g=game,l=g.lat,k=g.latih,p0=latP;
+  latP=clamp(latP+(d.ok?d.perfect||k==='loncat'||k==='trik'||k==='contra'?-.1:-.04:.16),0,1);board();
+  if(l.best>(latRekor[k]||0)){latRekor[k]=l.best;try{localStorage.padelLatih=JSON.stringify(latRekor)}catch(e){}}
+  if(d.ok){tone(660,990,.16,.18,'triangle');if(latP<.12&&p0>=.12){say('No rings now','You hit it by feel. Miss a few and they come back',2200);cheer=2;penonton('poin',.6)}else if(l.seri%5===0){say(l.seri+' in a row!','',900);cheer=1;clap(.1)}}
+  else{tone(300,200,.14,.25,'triangle');tag(d.masuk?'That was a '+(d.nama||'different shot').toLowerCase()+', try the '+PUKUL[k][0].toLowerCase():d.nama?d.why:'Missed it',false);tagT=1.1}};
+
+/* ---------- tantangan harian dan hadiah ---------- */
+const BAJU=[['Original'],['Ocean','#1d7fe0','#0c2f6b'],['Lime','#b9e02a','#22452a'],['Coral','#ff6f61','#ffffff'],['Midnight','#2b2350','#ffd23f'],['Mint','#5fe0b7','#1c5a50'],['Berry','#c2286f','#3a1030'],['Snow','#ffffff','#5ccbff'],['Gold','#ffc928','#7a1f1f']],
+  CAT=[['Original'],['Neon green','#7dff5a','#123d1a'],['Hot pink','#ff4fa0','#4a0f30'],['Ice blue','#a9ecff','#12507a'],['Carbon','#2a2d38','#ff5a3c'],['Tangerine','#ff9a2e','#5a2300'],['Lavender','#b99aff','#33206b'],['Pearl','#fff7ea','#c08a3a'],['Solid gold','#ffd23f','#7a4d00']];
+let harian={n:0,hari:-1,bj:0,ct:0};try{const v=JSON.parse(localStorage.padelHarian||'null');if(v)harian={n:v.n|0,hari:v.hari??-1,bj:v.bj|0,ct:v.ct|0}}catch(e){}
+const TANTANG=[
+  ['Win a match without a smash',(s,g)=>!g.winner&&!s.smash],['Hit 15 perfect shots in one match',s=>s.perfect>=15],['Win with 3 errors or fewer',(s,g)=>!g.winner&&s.err<=3],
+  ['Win a match with 3 trick shots',(s,g)=>!g.winner&&s.trik>=3],['Win without losing a game',(s,g)=>!g.winner&&!g.games[1]],['Play a rally of 20 shots',s=>s.longest>=20],
+  ['Hit 3 jump smashes in one match',s=>s.jump>=3],['Win a match with 6 lobs',(s,g)=>!g.winner&&s.lob>=6],['Hit 8 winners in one match',s=>s.win>=8]];
+const hariIni=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+// hadiah bergantian: baju, warna raket, baju, ...
+const hadiah=n=>n>=(BAJU.length-1)*2?null:n%2?['c',(n>>1)+1]:['b',(n>>1)+1],namaHadiah=h=>h?h[0]==='b'?BAJU[h[1]][0]+' outfit':CAT[h[1]][0]+' racket':'';
+const punya=(j,i)=>i===0||Array.from({length:harian.n},(_,k)=>hadiah(k)).some(h=>h&&h[0]===j&&h[1]===i);
+const simpanHari=()=>{try{localStorage.padelHarian=JSON.stringify(harian)}catch(e){}};
+const hariUI=()=>{const t=TANTANG[hariIni()%TANTANG.length],ok=harian.hari===hariIni(),h=hadiah(harian.n);$('hari').classList.toggle('ok',ok);$('hari').innerHTML=`<b>${ok?'Daily challenge done':'Daily challenge'}</b><span>${ok?'Come back tomorrow for a new one.':t[0]+(h?`. Reward: ${namaHadiah(h)}`:'.')}</span>`};
+const cekHari=g=>{const d=hariIni();if(g.latih||g.demo||harian.hari===d||!TANTANG[d%TANTANG.length][1](g.stats,g))return'';const h=hadiah(harian.n);harian.hari=d;harian.n++;if(h)harian[h[0]==='b'?'bj':'ct']=h[1];simpanHari();gayaUI();hariUI();nanti(1200,()=>bunyi('hadiah'));return`<p class="hdone"><b>Daily challenge done!</b> ${h?'You got the '+namaHadiah(h)+'. It is on now; change it under Choose players.':'You already have every reward.'}</p>`};
+const gayaUI=()=>{$('gaya').hidden=!harian.n;$('gbj').innerHTML=BAJU.map((b,i)=>punya('b',i)?`<option value="${i}"${i===harian.bj?' selected':''}>${b[0]}</option>`:'').join('');$('gct').innerHTML=CAT.map((b,i)=>punya('c',i)?`<option value="${i}"${i===harian.ct?' selected':''}>${b[0]}</option>`:'').join('')};
+$('gbj').onchange=$('gct').onchange=()=>{harian.bj=+$('gbj').value;harian.ct=+$('gct').value;simpanHari()};
+const dandan=(c,k,bj,ct)=>[bj&&BAJU[bj]?{...c,look:{...c.look,c1:BAJU[bj][1],c2:BAJU[bj][2]}}:c,ct&&CAT[ct]?{...k,c:CAT[ct][1],d:CAT[ct][2]}:k];
+
+/* ---------- replay ----------
+   Beberapa detik terakhir direkam 30 kali per detik, lalu diputar ulang dari kamera dekat. Tidak ada di online, supaya semua komputer tetap sejalan. */
+const RK={f:[],t:0,l:0,hit:-9,siapa:0,kt:0,ks:0,klip:null,emas:false,tunda:0};let RP=null;
+const rekam=dt=>{const g=game;RK.t+=dt;if(RK.g!==g){Object.assign(RK,{g,f:[],l:0,hit:-9,kt:0,klip:null,emas:false,tunda:0})}if(g.phase==='serve'){RK.kt=0;RK.klip=null}if(g.phase!=='dead')RK.emas=g.pts[0]===3&&g.pts[1]===3;
+  if(RK.t-RK.l<1/31||g.phase==='serve'&&!g.tos)return;RK.l=RK.t;const s=o=>o?{...o}:o;
+  RK.f.push({t:RK.t,b:{...g.b},last:g.last,lastP:g.lastP,ph:g.phase,P:g.P.map(p=>({x:p.x,z:p.z,vx:p.vx,vz:p.vz,jt:p.jt,jd:p.jd,jh:p.jh,dash:p.dash,run:p.run,stun:p.stun,rh:p.rh,patah:p.patah,st:p.st,fly:p.fly,tr:s(p.tr),anim:s(p.anim),swing:s(p.swing),ch:s(p.ch),plan:p.i?s(p.plan):null,sky:null}))});while(RK.f.length>150)RK.f.shift();if(RK.kt&&!RK.klip&&RK.t>RK.kt+1)RK.klip=RK.f.filter(q=>q.t>=RK.kt-1.05)};
+const mulaiUlang=()=>{if(!RK.emas){RK.hit=RK.kt;RK.siapa=RK.ks}const f=!RK.emas&&RK.klip||RK.f.filter(q=>q.t>=Math.max(RK.hit-1.05,RK.point-3.4)&&q.t<=RK.point+.4);RK.tunda=0;if(mode!=='play'||f.length<20||game.phase!=='dead')return;
+  const p=RK.siapa,q=f.reduce((a,b)=>Math.abs(b.t-RK.hit)<Math.abs(a.t-RK.hit)?b:a).P[p.i],s=side(p.team),luar=Math.abs(q.x)>5;
+  RP={f,t:f[0].t,i:0,p:p.i,bunyi:false,eye:luar?[Math.sign(q.x)*3.6,1.5,q.z-s*2.6]:[clamp(q.x+(q.x>0?-1:1)*3.1,-4.5,4.5),1.35,s*clamp(q.z*s-1.7,1,8.6)],look:[q.x,1.2,q.z]};RP.naik=[RP.eye[0]*.7,3.7,s*Math.min(9.5,Math.abs(RP.eye[2])+2.6)];
+  mode='ulang';for(const k in keys)keys[k]=0;drop();game.P[0].ch=null;$('msg').classList.remove('on');tagT=0;document.body.classList.add('ulang');$('ulang').hidden=false;hiss(900,.7,.3,.35,.05,4200);R3.bersih()};
+const usaiUlang=()=>{if(!RP)return;RP=null;mode='play';document.body.classList.remove('ulang');$('ulang').hidden=true;R3.free(null);R3.bersih();acc=0};
+const putarUlang=dt=>{const R=RP,f=R.f,v=Math.abs(R.t-RK.hit)<.42?.3:.8;R.t+=dt*v;while(R.i<f.length-2&&f[R.i+1].t<=R.t)R.i++;if(R.t>=f[f.length-1].t)return usaiUlang();
+  if(!R.bunyi&&R.t>=RK.hit){R.bunyi=true;tone(170,52,.5,.3);hiss(1800,1.2,.45,.2,.004,500)}
+  const a=f[R.i],b=f[R.i+1],k=clamp((R.t-a.t)/(b.t-a.t||1),0,1),m=(x,y)=>x+(y-x)*k,g=game,G=Object.create(g);
+  Object.defineProperties(G,{phase:{value:'rally'},last:{value:a.last},lastP:{value:a.lastP},off:{value:[0,0,0],writable:true},b:{value:{...a.b,x:m(a.b.x,b.b.x),y:m(a.b.y,b.b.y),z:m(a.b.z,b.b.z)}},
+    P:{value:g.P.map((p,i)=>{const x=a.P[i],y=b.P[i],o=Object.create(p);for(const n in x)Object.defineProperty(o,n,{value:x[n],writable:true});o.x=m(x.x,y.x);o.z=m(x.z,y.z);if(y.jt>=x.jt)o.jt=m(x.jt,y.jt);if(o.anim&&y.anim&&y.anim.t>=o.anim.t)o.anim.t=m(o.anim.t,y.anim.t);if(i===0)o.fly=0;return o})}});
+  const B=G.b,h=G.P[R.p],T=R.t<RK.hit?[h.x*.75+B.x*.25,1.25,h.z*.75+B.z*.25]:[B.x*.8,clamp(B.y,.6,2.3),B.z],e=1-Math.exp(-dt*(R.t<RK.hit?9:5));for(let i=0;i<3;i++)R.look[i]+=(T[i]-R.look[i])*e;
+  if(R.t>RK.hit+.04)for(let i=0;i<3;i++)R.eye[i]+=(R.naik[i]-R.eye[i])*(1-Math.exp(-dt*3.4));
+  R3.free([R.eye,R.look,R.fov=(R.fov||50)+((R.t<RK.hit?50:64)-(R.fov||50))*(1-Math.exp(-dt*3))]);game=G;try{R3.draw(dt*v)}finally{game=g}};
+$('ulang').onclick=()=>usaiUlang();
+
 /* ---------- papan skor ---------- */
 const aku=p=>p.human&&p===game.P[0];   // pemain di komputer ini, bukan teman online
 const board=()=>{
-  const g=game,N=['0','15','30','40'],s=g.server.team;
+  const g=game,N=['0','15','30','40'],s=g.server.team;$('score').classList.toggle('lat',!!g.latih);
+  if(g.latih){const l=g.lat;$('score').innerHTML=`<div><span>${PUKUL[g.latih][0]}</span><b>${l.ok}/${l.n}</b></div><div><span>In a row</span><b>${l.seri}</b></div>`;return}
   $('score').innerHTML=['You','Rivals'].map((n,t)=>`<div class="${s===t?'on':''}"><i${s===t&&!g.faults?' class="s2"':''}></i><span>${n}</span><b>${g.games[t]}</b><em>${N[g.pts[t]]}</em></div>`).join('');
 };
 
@@ -1394,6 +1556,10 @@ const fx1=(e,d)=>{
   if(e==='mesh'){hiss(3000,2,.35,.12);tone(170,90,.25,.1);for(let i=0;i<7;i++)nanti(i*22+Math.random()*30,()=>{const f=2300+Math.random()*3200;tone(f,f*.985,.06/(1+i*.25),.13,'square')})}
   if(e==='net'){hiss(420,1.3,.55,.17);tone(150,78,.3,.12);if(main&&!d.out)sorak(300,230,.07,.6,1)}
   if(mode!=='play'){if(e==='over')demo();return}
+  if(e==='latih')return latihEv(d);
+  if(e==='kejar'){const p=d.p;hiss(700,.8,.4,.4,.03,2600);if(!game.latih){komen('reli',.6);cheer=1.2}if(aku(p))say('Chase it!',touch?'Out the door. Dash to sprint, then hold a shot':'Out the door. Shift to sprint, then hold a shot',1900);else if(!p.team)tag(p.c.name+' runs outside!',true);else tag('They are chasing it outside!',false)}
+  if(e==='hit'){RK.hit=RK.t;RK.siapa=d.p;if(!d.p.team&&(d.trik||d.luar)){RK.kt=RK.t;RK.ks=d.p;RK.klip=null}if(d.luar){penonton('poin',.7);cheer=1.4;if(!d.p.team&&!aku(d.p))tag('What a save!',true)}}
+  if(e==='point'){RK.point=RK.t;if(!game.kirim&&!calm&&!RP&&RK.siapa&&(RK.emas||RK.kt&&!d.team))RK.tunda=.95}
   if(e==='fault'){const s=game.server;say(d.let?'Let':'Fault!',d.let?d.why:d.why+'. Second serve coming',1200);if(d.let||Math.random()<.6||s.team)komen(d.let?'let':'fault',.8);if(!d.let){board();if(!s.team){tone(300,170,.2,.3,'triangle');sorak(290,220,.09,.6,1);const G=game;if(aku(s)?Math.random()<.65:Math.random()<.5)setTimeout(()=>game===G&&omong(1,aku(s)?'tos':'maaf',2,aku(s)?{n:SEMANGAT[CHARS.indexOf(G.P[1].c)]}:{}),350)}}return}
   if(e==='point'){
     R3&&R3.point(d.team);board();cheer=1.4;const besar=d.game||game.stats.rally>=12||game.jenis==='udara';if(d.team===0){penonton('poin',besar?1:.72);clap(.12);lagu(d.game?[523,659,784,1047]:[659,988],.2,.3,95)}else{penonton('ooh',.8);if(game.stats.rally>=10)clap(.14);tone(330,196,.16,.4,'triangle')}
@@ -1404,7 +1570,9 @@ const fx1=(e,d)=>{
   if(e==='over'){
     const g=game,s=g.stats;mode='over';hud(false);$('msg').classList.remove('on');
     $('otitle').textContent=g.winner?`Lost ${g.games[0]}-${g.games[1]}`:`Won ${g.games[0]}-${g.games[1]}`;
-    $('ostats').innerHTML=[['Your points',s.points[0]],['Their points',s.points[1]],['Longest rally',s.longest+' shots'],['Your winners',s.win],['Your errors',s.err],['Perfect shots',s.perfect],['Smash',s.smash],['Jump smash',s.jump||0]].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
+    $('ostats').innerHTML=[['Points',`${s.points[0]} to ${s.points[1]}`],['Longest rally',s.longest+' shots'],['Perfect shots',`${s.perfect} of ${Math.max(s.n,s.perfect)}`],['Winners',s.win],['Errors',s.err],['Smashes',s.smash],['Trick shots',s.trik]].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
+    {const a=Object.entries(s.jenis).filter(q=>q[0]!=='Pop-up'&&!/erv/.test(q[0])).sort((p,q)=>q[1][1]-p[1][1]||q[1][0]-p[1][0])[0];$('osig').hidden=!a;if(a){$('osig').style.setProperty('--w',WARNA[a[0]]||'#ffd23f');$('osig').innerHTML=`<span>Signature shot</span><strong>${a[0]}</strong><em>${a[1][1]?a[1][1]+(a[1][1]>1?' winners':' winner'):a[1][0]+(a[1][0]>1?' times':' time')}</em>`}}
+    $('ohari').innerHTML=cekHari(g);
     $('again').textContent=g.duo?'Back to room':'Play again';$('tomenu').textContent=g.duo?'Leave room':'Back to menu';
     if(g.cup){const b=BABAK[cup.r];if(g.winner){$('otitle').textContent=`Lost the ${b.toLowerCase()} ${g.games[0]}-${g.games[1]}`;$('again').textContent='Retry this round'}
       else{cupWin(g);$('otitle').textContent=cup.done?'Tournament champions!':`Won the ${b.toLowerCase()}`;$('again').textContent='View bracket';if(cup.done){cheer=8;R3&&R3.pesta()}}}
@@ -1424,6 +1592,8 @@ let touch=matchMedia('(pointer:coarse)').matches;
 const MAP={KeyA:'l',KeyD:'r',KeyW:'u',KeyS:'d',ArrowLeft:'al',ArrowRight:'ar',ArrowUp:'au',ArrowDown:'ad'},SHOT={KeyJ:'drive',KeyK:'lob',KeyL:'drop'};
 addEventListener('keydown',e=>{
   if(e.target.id==='dkodein')return;
+  if(mode==='ulang'){if(['Space','Enter','Escape','KeyJ','KeyK','KeyL','KeyP'].includes(e.code)){e.preventDefault();if(!e.repeat)usaiUlang()}return}
+  if(e.code==='KeyN'&&mode==='play'&&game.latih){if(!e.repeat){latP=1;say('Rings are back','',900)}return}
   if(e.code==='KeyN'&&!e.repeat&&mode==='play'){setBantu((bantu+1)%3);say('Indicator '+['full','fading','off'][bantu],'',1000)}
   if(e.code==='KeyM'&&!e.repeat&&!e.metaKey&&!e.ctrlKey){$('music').click();return}
   if(e.code==='KeyV'&&!e.repeat&&!e.metaKey&&!e.ctrlKey){$('vox').click();return}
@@ -1495,7 +1665,7 @@ const gaya=(k,e,wn,over,now,kaca,gl)=>{
 // Indikator adalah alat belajar. Memudar: makin sering perfect makin samar, gagal membuatnya jelas lagi.
 let bantu=0,pudar=1;try{const v=JSON.parse(localStorage.padelBantu||'null');if(v)[bantu,pudar]=v}catch(e){}
 const simpanBantu=()=>{try{localStorage.padelBantu=JSON.stringify([bantu,pudar])}catch(e){}},setBantu=i=>{if(i===1&&bantu!==1)pudar=1;bantu=i;$('bantu'+i).checked=true;simpanBantu()},
-  jelas=()=>bantu===2?0:bantu===1?(pudar<.12?0:pudar):1,belajar=ok=>{if(bantu!==1)return;pudar=clamp(pudar+(ok?-.1:.14),0,1);simpanBantu()};
+  jelas=()=>game&&game.latih&&mode!=='menu'?(latP<.12?0:latP):bantu===2?0:bantu===1?(pudar<.12?0:pudar):1,belajar=ok=>{if(bantu!==1||game&&game.latih)return;pudar=clamp(pudar+(ok?-.1:.14),0,1);simpanBantu()};
 const SINAR=[0,[[0,0],[.5,0],[.64,.35],[.72,1],[.79,1],[.87,.35],[1,0]],[[0,.55],[.5,.42],[.8,.2],[1,0]]];
 $('inds').innerHTML=IND.map((v,i)=>`<label><input type="radio" name="indi" id="indi${i}" value="${i}"><canvas width="300" height="240" id="ic${i}" aria-hidden="true"></canvas><strong>${i+1}. ${v[0]}</strong><span>${v[1]}</span></label>`).join('');
 const setInd=i=>{indi=i;$('indi'+i).checked=true;try{localStorage.padelInd4=i}catch(e){}};setInd(indi);
@@ -1690,17 +1860,17 @@ const skillUI=()=>{const p=game.P[0],e=$('skill'),on=p.arm||p.turbo>0||game.slow
 
 /* ---------- alur ---------- */
 const hud=on=>{for(const i of ['score','pause','skill','dash','stam','rak'])$(i).hidden=!on;$('tools').hidden=false;$('jump').hidden=!on||!touch;$('touch').hidden=!on||!touch;$('keys').hidden=!on||touch;document.body.classList.toggle('hp',touch);if(!on)$('serve').hidden=true};
-const close=()=>{diam();antre=null;penDiam();if(VP){clearTimeout(VP.h);VP=null;R3.free(null);$('juara').hidden=true}balon.forEach(b=>b.t=0);for(const i of ['menu','load','cup','ind','paused','over','story','nara','komik','daring'])$(i).hidden=true};
+const close=()=>{usaiUlang();diam();antre=null;penDiam();if(VP){clearTimeout(VP.h);VP=null;R3.free(null);$('juara').hidden=true}balon.forEach(b=>b.t=0);for(const i of ['menu','load','cup','ind','paused','over','story','nara','komik','daring'])$(i).hidden=true};
 const pick=n=>+document.querySelector(`[name=${n}]:checked`).value;
 const demo=()=>{game=new Game({lvl:1,demo:true,fx,team:draft(rand(6)|0,rand(5)|0)});R3&&R3.cast(game)};
 const save=()=>{const o={lvl:pick('lvl'),assist:$('assist').checked,me:pick('me'),mate:+$('mate').value,rk:pick('rk'),map:pick('map'),mode:pick('mode')};try{localStorage.padel=JSON.stringify(o)}catch(e){}return o};
 const begin=(o,team,sub)=>{
   audio();close();mode='play';streak=0;mix();R3.map(o.map);
-  game=new Game({lvl:o.lvl,assist:o.assist,cup:!!o.cup,map:o.map,to:o.to,cerita:o.cerita,duo:o.duo,tamu:o.tamu,lag:o.lag,kirim:o.kirim,fx,team});R3.cast(game);skillUI();board();hud(true);document.activeElement?.blur();
-  say(o.cup?BABAK[cup.r]:o.cerita>=0?'Chapter '+(o.cerita+1):['Your serve','Partner\'s serve','Their serve'][Math.min(2,game.server.i)],sub||'Press left or right to aim',2200);
-  for(const k in emo)delete emo[k];const G=game;Promise.all([...game.P.map(p=>CHARS.indexOf(p.c)),12,13].map(muatSuara)).then(()=>setTimeout(()=>{const ok=()=>game===G&&mode==='play'&&G.phase==='serve',sapa=()=>ok()&&omong(1,'mulai',2,{usai:()=>setTimeout(()=>ok()&&omong(2+(Math.random()*2|0),'mulai',2),250)});if(!ok())return;penonton('poin',.6);if(!komen(o.cup&&cup.r===2||o.cerita===7?'final':'buka',.6,()=>setTimeout(sapa,200)))sapa()},500));
+  game=new Game({lvl:o.lvl,assist:o.assist,cup:!!o.cup,map:o.map,to:o.to,cerita:o.cerita,duo:o.duo,tamu:o.tamu,lag:o.lag,kirim:o.kirim,manusia:o.manusia,kursi:o.kursi,latih:o.latih,fx,team});latP=1;if(o.latih)game.wait=2;R3.cast(game);skillUI();board();hud(true);document.activeElement?.blur();
+  say(o.latih?PUKUL[o.latih][0]:o.cup?BABAK[cup.r]:o.cerita>=0?'Chapter '+(o.cerita+1):['Your serve','Partner\'s serve','Their serve'][Math.min(2,game.server.i)],sub||'Press left or right to aim',2200);
+  for(const k in emo)delete emo[k];const G=game;Promise.all([...game.P.map(p=>CHARS.indexOf(p.c)),12,13].map(muatSuara)).then(()=>setTimeout(()=>{if(G.latih)return;const ok=()=>game===G&&mode==='play'&&G.phase==='serve',sapa=()=>ok()&&omong(1,'mulai',2,{usai:()=>setTimeout(()=>ok()&&omong(2+(Math.random()*2|0),'mulai',2),250)});if(!ok())return;penonton('poin',.6);if(!komen(o.cup&&cup.r===2||o.cerita===7?'final':'buka',.6,()=>setTimeout(sapa,200)))sapa()},500));
 };
-const start=()=>{const o=save();begin(o,draft(o.me,o.rk,o.mate))};
+const start=()=>{const o=save();if(o.mode===4){const k=Object.keys(PUKUL)[pick('lth')];return begin({...o,latih:k},draft(o.me,o.rk,o.mate),PUKUL[k][1])}begin(o,draft(o.me,o.rk,o.mate))};
 
 /* ---------- turnamen ---------- */
 // Gugur 8 tim. Tim 0 selalu kamu. res[babak] = daftar {w: tim pemenang, s: skor menurut urutan bagan}.
@@ -1734,113 +1904,147 @@ const cupView=()=>{
   $('cgo').textContent=cup.done?'New tournament':'Play the '+BABAK[cup.r].toLowerCase();$('cnew').hidden=cup.done;
   $('cup').hidden=false;$('cup').scrollTop=0;if(cup.r&&innerWidth<=720)document.querySelector(cup.done?'#bracket section:last-child .tm':'.tm.now').scrollIntoView({block:'center'});$('cgo').focus({preventScroll:true});
 };
-const cupPlay=()=>begin({...cup.o,lvl:cupLvl(),map:cup.maps[cup.r],cup:1},[...cup.t[0].p,...foe().p],`Against ${foe().n} di ${MAPS[cup.maps[cup.r]].n}`);
+const cupPlay=()=>begin({...cup.o,lvl:cupLvl(),map:cup.maps[cup.r],cup:1},[...cup.t[0].p,...foe().p],`Against ${foe().n} at ${MAPS[cup.maps[cup.r]].n}`);
 const cupAgain=()=>{cup=null;try{localStorage.removeItem('padelCup')}catch(e){}close();$('load').hidden=false;$('tools').hidden=true;$('load').scrollTop=0;$('go').textContent='View bracket'};
 const modeUI=()=>{
-  const md=pick('mode'),t=md===1,ks=md===2,on=cup&&!cup.done;const dr=md===3;$('fmap').hidden=t||ks||dr;$('flvl').hidden=ks||dr;$('cupinfo').hidden=!t&&!ks&&!dr;
+  const md=pick('mode'),t=md===1,ks=md===2,on=cup&&!cup.done;const dr=md===3,lt=md===4;$('fmap').hidden=t||ks||dr||lt;$('flvl').hidden=ks||dr||lt;$('flatih').hidden=!lt;latihUI.p=+(document.querySelector('[name=lth]:checked')||{value:1}).value;latihUI();hariUI();gayaUI();document.querySelector('.mate').hidden=$('indm').hidden=lt;$('cupinfo').hidden=!t&&!ks&&!dr;
   let n=0;try{n=+localStorage.padelPiala||0}catch(e){}
   $('cupinfo').textContent='Knockout with 8 teams: quarterfinal, semifinal, final. The map and rivals change every round, and it keeps getting harder. '+(on?`You are in the ${BABAK[cup.r].toLowerCase()}.`:'')+(n?` Your trophies: ${n}.`:'');
   if(ks)$('cupinfo').textContent=kisah.d>7?'The sunset is back. You can replay every chapter.':'Baron Gloom stole the Sunset Racket, and the sunset went with it. Travel to 8 places as Nara, turn rivals into friends, and unlock new characters and rackets.'+(kisah.d?` You are on chapter ${kisah.d+1}.`:'');
-  if(dr)$('cupinfo').textContent='Play with a friend on another device. One of you makes a room, the other joins with its code. Be partners against bots, or face each other.';
-  $('play').textContent=dr?'Play online':ks?kisah.d?'Continue story':'Start story':t&&on?'Continue tournament':'Choose players';$('go').textContent=t?'View bracket':'Start match';
+  if(dr)$('cupinfo').textContent='Play with up to 3 friends, each on their own device. One of you makes a room, the others join with its code. Pick your teams and fill empty seats with bots.';
+  $('play').textContent=dr?'Play online':ks?kisah.d?'Continue story':'Start story':t&&on?'Continue tournament':'Choose players';$('go').textContent=t?'View bracket':lt?'Start practice':'Start match';
 };
-/* ---------- online: room berdua ----------
-   Sambungan langsung antar browser (WebRTC lewat PeerJS). Server PeerJS cuma mempertemukan dua kode, permainannya tidak lewat sana. */
+/* ---------- online: room sampai 4 orang ----------
+   Sambungan langsung antar browser (WebRTC lewat PeerJS). Server PeerJS cuma mempertemukan kode, permainannya tidak lewat sana.
+   Bentuknya bintang: tiap tamu tersambung ke tuan rumah, tuan rumah meneruskan pesan ke tamu lain. Kursi 0-1 = tim 1, 2-3 = tim 2, tuan rumah selalu kursi 0. */
 let N=null;
-const VERSI=1,HURUF='ABCDEFGHJKMNPQRSTUVWXYZ23456789',PJS=['https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js','sha512-iFU+yF1keEaLDC9HEwPfLMSRaS0unBHE14GEgx6pQKJXjp5v0tvX8xpfp2lgJ62XEjbYp/M5C3CAmej/PWXMyA=='];
+const VERSI=2,HURUF='ABCDEFGHJKMNPQRSTUVWXYZ23456789',PJS=['https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js','sha512-iFU+yF1keEaLDC9HEwPfLMSRaS0unBHE14GEgx6pQKJXjp5v0tvX8xpfp2lgJ62XEjbYp/M5C3CAmej/PWXMyA=='];
 const muatPeer=()=>window.Peer?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=PJS[0];s.integrity=PJS[1];s.crossOrigin='anonymous';s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)});
 const dstat=(t,j)=>{$('dstat').textContent=t;$('dstat').classList.toggle('salah',!!j)};
-const kirim=m=>{const c=N&&N.conn;if(c&&c.open)try{c.send(m)}catch(e){}};
+const kirimKe=(l,m)=>{if(l&&l.c.open)try{l.c.send(m)}catch(e){}};
+const kirim=(m,kecuali)=>{if(N)for(const l of N.L)if(l!==kecuali&&(!N.host||l.kursi))kirimKe(l,m)};                    // semua yang ada di room
+const kirimMain=(m,kecuali)=>{if(N)for(const l of N.L)if(l!==kecuali&&(!N.host||l.main===N.sesi))kirimKe(l,m)};        // hanya yang ikut match ini
 const batas=(v,n,d)=>Number.isInteger(v)&&v>=0&&v<n?v:d;
-const pilihanku=()=>({me:+$('dme').value,rk:+$('drk').value});
-const tinggal=()=>{const n=N;N=null;if(!n)return;clearInterval(n.jam);clearTimeout(n.lama);try{n.conn&&n.conn.open&&n.conn.send({k:'keluar'})}catch(e){}setTimeout(()=>{try{n.peer&&n.peer.destroy()}catch(e){}},150)};
+const pilihanku=()=>({me:+$('dme').value,rk:+$('drk').value,bj:harian.bj,ct:harian.ct});
+const bersihPilih=m=>({me:batas(m.me,CHARS.length,0),rk:batas(m.rk,RACKETS.length,0),bj:batas(m.bj,BAJU.length,0),ct:batas(m.ct,CAT.length,0)});
+const tinggal=()=>{const n=N;N=null;if(!n)return;for(const l of n.L){clearInterval(l.jam);clearTimeout(l.lama);try{l.c.open&&l.c.send({k:'keluar'})}catch(e){}}clearTimeout(n.lama);setTimeout(()=>{try{n.peer&&n.peer.destroy()}catch(e){}},150)};
 const gagalN=t=>{tinggal();if(mode==='menu'){daringView();dstat(t,true)}};
-const JARING="Couldn't connect to your friend. Some networks block direct connections: try a different Wi-Fi or a phone hotspot.";
+const JARING="Couldn't connect to your friend. Some networks block direct connections: try a different Wi-Fi or a phone hotspot.",BEDA='Your friend has a different version of the game. Everyone should reload the page.';
+const aturan=o=>({map:batas(o&&o.map,MAPS.length,0),lvl:batas(o&&o.lvl,3,0)});
 const buatKamar=async()=>{
-  tinggal();const n=N={host:true,o:{map:batas(pick('map'),MAPS.length,0),lvl:pick('lvl'),duo:'tim'}};dstat('Opening a room...');dkunci(true);
+  tinggal();const n=N={host:true,o:aturan({map:pick('map'),lvl:pick('lvl')}),L:[],s:[null,null,null,null],kursi:0};dstat('Opening a room...');dkunci(true);
   try{await muatPeer()}catch(e){return N===n&&gagalN("Couldn't load the online service. Check your internet connection and try again.")}
   const coba=()=>{if(N!==n)return;const r=crypto.getRandomValues(new Uint8Array(5)),kode=[...r].map(v=>HURUF[v%HURUF.length]).join(''),P=n.peer=new Peer('sunset-padel-'+kode);
     P.on('open',()=>{if(N!==n||n.kode)return;n.kode=kode;kamarView()});
-    P.on('connection',c=>{if(N!==n)return c.close();if(n.conn){c.on('open',()=>{c.send({k:'penuh'});setTimeout(()=>c.close(),400)});return}pasang(n,c)});
+    P.on('connection',c=>{if(N!==n||n.L.length>7)return c.close();pasang(n,c)});
     P.on('disconnected',()=>{if(N===n&&!P.destroyed)setTimeout(()=>{if(N===n&&!P.destroyed&&P.disconnected)P.reconnect()},1500)});
     P.on('error',e=>{if(N!==n)return;if(e.type==='unavailable-id'&&!n.kode){P.destroy();coba()}else if(!n.kode)gagalN("Couldn't open a room. Check your internet connection and try again.")})};
   coba();
 };
 const gabung=async()=>{
   const kode=$('dkodein').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(kode.length!==5)return dstat('A room code has 5 letters or numbers.',true);
-  tinggal();const n=N={host:false,kode,o:null};dstat('Joining room '+kode+'...');dkunci(true);
+  tinggal();const n=N={host:false,kode,o:null,L:[],kursi:0,v:null};dstat('Joining room '+kode+'...');dkunci(true);
   try{await muatPeer()}catch(e){return N===n&&gagalN("Couldn't load the online service. Check your internet connection and try again.")}
   if(N!==n)return;const P=n.peer=new Peer();
-  P.on('open',()=>{if(N===n&&!n.conn)pasang(n,P.connect('sunset-padel-'+kode,{reliable:true,serialization:'json'}))});
-  P.on('error',e=>{if(N!==n||n.teman)return;gagalN(e.type==='peer-unavailable'?'No room with the code '+kode+'. Check the code, or ask your friend to make a new room.':e.type==='network'||e.type==='server-error'?"Couldn't reach the online service. Check your internet connection and try again.":JARING)});
-  n.lama=setTimeout(()=>N===n&&!n.teman&&gagalN(JARING),20000);
+  P.on('open',()=>{if(N===n&&!n.L.length)pasang(n,P.connect('sunset-padel-'+kode,{reliable:true,serialization:'json'}))});
+  P.on('error',e=>{if(N!==n||n.v)return;gagalN(e.type==='peer-unavailable'?'No room with the code '+kode+'. Check the code, or ask your friend to make a new room.':e.type==='network'||e.type==='server-error'?"Couldn't reach the online service. Check your internet connection and try again.":JARING)});
+  n.lama=setTimeout(()=>N===n&&!n.v&&gagalN(JARING),20000);
 };
-// sepi: hitungan detak tanpa kabar (20 = sekitar 10 detik). Dihitung per detak, jadi tab yang sempat dibekukan browser tidak langsung dianggap putus.
+// l = satu sambungan. sepi: hitungan detak tanpa kabar (20 = sekitar 10 detik). Dihitung per detak, jadi tab yang sempat dibekukan browser tidak langsung dianggap putus.
 const pasang=(n,c)=>{
-  n.conn=c;n.sepi=0;n.rtt=[];
-  const lama=setTimeout(()=>{if(n.conn===c&&!n.teman&&n.host){n.conn=null;c.close();if(N===n)kamarView("A friend tried to join, but the connection didn't go through. Try a different Wi-Fi or a phone hotspot.")}},20000);
-  c.on('open',()=>{if(n.conn!==c)return;n.sepi=0;c.send({k:'halo',v:VERSI,...pilihanku(),o:n.o});clearInterval(n.jam);
-    n.jam=setInterval(()=>{if(n.conn!==c)return clearInterval(n.jam);if(++n.sepi>20)return pergi(n,c);if(c.open)c.send({k:'ping',t:performance.now()})},500)});
-  c.on('data',m=>{if(N!==n||n.conn!==c||!m||typeof m!=='object')return;n.sepi=0;if(m.k==='halo')clearTimeout(lama);try{dataN(n,c,m)}catch(e){console.error(e)}});
-  c.on('close',()=>pergi(n,c));c.on('error',()=>{});
+  const l={c,sepi:0,rtt:[],kursi:0,main:0};n.L.push(l);
+  if(n.host)l.lama=setTimeout(()=>{if(!l.kursi&&n.L.includes(l)){lepasL(n,l);if(N===n&&!$('daring').hidden)kamarView("A friend tried to join, but the connection didn't go through. Try a different Wi-Fi or a phone hotspot.")}},20000);
+  c.on('open',()=>{if(!n.L.includes(l))return;l.sepi=0;if(!n.host)c.send({k:'halo',v:VERSI,...pilihanku()});clearInterval(l.jam);
+    l.jam=setInterval(()=>{if(!n.L.includes(l))return clearInterval(l.jam);if(++l.sepi>20)return pergi(n,l);if(c.open)c.send({k:'ping',t:performance.now()})},500)});
+  c.on('data',m=>{if(N!==n||!n.L.includes(l)||!m||typeof m!=='object')return;l.sepi=0;try{dataN(n,l,m)}catch(e){console.error(e)}});
+  c.on('close',()=>pergi(n,l));c.on('error',()=>{});
 };
-const pergi=(n,c)=>{
-  if(N!==n||n.conn!==c)return;const ada=n.teman;clearInterval(n.jam);n.conn=n.teman=null;n.siap=0;try{c.close()}catch(e){}
-  const main=game.kirim&&(mode==='play'||mode==='pause');
-  if(!n.host)tinggal();
-  if(main){const nm=game.P[game.j].c.name;game.putus();if(mode==='pause')resume();say('Your friend left','A bot takes over as '+nm,2600);board()}
-  else if(mode==='over'&&game.kirim)game.kirim=null;
-  else if(!$('daring').hidden){if(n.host)kamarView(ada?'Your friend left. The room is still open.':'');else{daringView();dstat(ada?'Your friend closed the room.':JARING,true)}}
+const lepasL=(n,l)=>{clearInterval(l.jam);clearTimeout(l.lama);n.L=n.L.filter(q=>q!==l);if(n.host&&l.kursi&&n.s[l.kursi]===l)n.s[l.kursi]=null;setTimeout(()=>{try{l.c.close()}catch(e){}},400)};
+const sedangMain=()=>!!game.kirim&&(mode==='play'||mode==='pause');
+const pergi=(n,l)=>{
+  if(N!==n||!n.L.includes(l))return;const ada=n.host?l.kursi:n.v,ikut=game.kirim&&(!n.host||l.main===n.sesi);lepasL(n,l);
+  if(!n.host){
+    tinggal();
+    if(sedangMain()){game.putus();if(mode==='pause')resume();say('The host left','Bots take over the empty seats',2600);board()}
+    else if(mode==='over'&&game.kirim)game.kirim=null;
+    else if(!$('daring').hidden){daringView();dstat(ada?'The host closed the room.':JARING,true)}
+    return}
+  if(ikut&&ada&&sedangMain()){
+    const i=game.inv[ada],nm=game.P[i].c.name;kirimMain({k:'bot',i:ada});if(n.L.some(q=>q.main===n.sesi))game.jadiBot(i);else game.putus();
+    if(n.jeda===l){n.jeda=null;kirimMain({k:'lanjut'});if(mode==='pause')resume(1)}say('Your friend left','A bot takes over as '+nm,2600);board()}
+  siarKamar();if(!$('daring').hidden)kamarView(ada?'A friend left. The room is still open.':'');
 };
-const dataN=(n,c,m)=>{
-  if(m.k==='ping')return c.send({k:'pong',t:m.t});
-  if(m.k==='pong'){const r=performance.now()-m.t;if(r>=0&&r<9000){n.rtt.push(r);if(n.rtt.length>9)n.rtt.shift();const s=[...n.rtt].sort((a,b)=>a-b);n.lag=s[s.length>>1]/2000;if(game.kirim)game.lag=n.lag}return}
+// ringkasan kursi untuk layar room: [jenis, karakter, raket, baju, cat]. 0 kosong, 1 bot, 2 orang
+const isiKursi=n=>{const a=pilihanku();return n.s.map((s,i)=>!i?[2,a.me,a.rk,a.bj,a.ct]:!s?[0,0,0,0,0]:s.bot?[1,s.me,s.rk,0,0]:[2,s.me,s.rk,s.bj,s.ct])};
+const siarKamar=()=>{const n=N;if(!n||!n.host)return;n.v=isiKursi(n);for(const l of n.L)if(l.kursi)kirimKe(l,{k:'kamar',o:n.o,v:n.v,kursi:l.kursi,main:sedangMain()&&l.main!==n.sesi?1:0})};
+const botBaru=n=>{const pk=isiKursi(n).filter(v=>v[0]).map(v=>v[1]),a=acak(CHARS.map((_,i)=>i).filter(i=>!pk.includes(i)&&i!==NARA&&cBuka(i)))[0]??0;return{bot:1,me:a,rk:CHARS[a].fav}};
+const dataN=(n,l,m)=>{
+  if(m.k==='ping')return kirimKe(l,{k:'pong',t:m.t});
+  if(m.k==='pong'){const r=performance.now()-m.t;if(r>=0&&r<9000){l.rtt.push(r);if(l.rtt.length>9)l.rtt.shift();const s=[...l.rtt].sort((a,b)=>a-b);l.lag=s[s.length>>1]/2000;n.lag=Math.max(...n.L.map(q=>q.lag||0));if(game.kirim)game.lag=n.lag}return}
   if(m.k==='penuh')return gagalN('That room is already full.');
-  if(m.k==='keluar')return pergi(n,c);
-  if(m.k==='halo'||m.k==='pilih'){
-    if(m.k==='halo'&&m.v!==VERSI)return n.host?(c.send({k:'versi'}),setTimeout(()=>pergi(n,c),400)):gagalN('Your friend has a different version of the game. Both of you should reload the page.');
-    const baru=!n.teman;n.teman={me:batas(m.me,CHARS.length,0),rk:batas(m.rk,RACKETS.length,0)};clearTimeout(n.lama);
-    if(!n.host&&m.o)n.o=aturan(m.o);if(baru){tone(520,1040,.2,.25);if(mode==='play'&&!game.kirim)say('A friend joined your room','Finish or quit this match to play together',2600)}
-    if(mode==='menu')kamarView();return}
-  if(m.k==='versi')return gagalN('Your friend has a different version of the game. Both of you should reload the page.');
-  if(m.k==='kamar'&&!n.host){n.o=aturan(m.o);if(!$('daring').hidden)kamarView();return}
-  if(m.k==='mulai'&&!n.host){n.o=aturan(m.o);if(!Array.isArray(m.team)||m.team.length!==4)return;n.sesi=m.g;
-    const t=m.team.map(a=>[batas(a&&a[0],CHARS.length,0),batas(a&&a[1],RACKETS.length,0)]);return mainDaring(n,t)}
+  if(m.k==='versi')return gagalN(BEDA);
+  if(m.k==='keluar')return pergi(n,l);
+  if(n.host){
+    if(m.k==='halo'){
+      if(m.v!==VERSI){kirimKe(l,{k:'versi'});return lepasL(n,l)}if(l.kursi)return;
+      const i=[1,2,3].find(i=>!n.s[i])??[1,2,3].find(i=>n.s[i].bot);if(!i){kirimKe(l,{k:'penuh'});return lepasL(n,l)}
+      clearTimeout(l.lama);Object.assign(l,bersihPilih(m),{kursi:i});n.s[i]=l;tone(520,1040,.2,.25);if(mode==='play'&&!game.kirim)say('A friend joined your room','Finish or quit this match to play together',2600);
+      siarKamar();if(mode==='menu')kamarView();return}
+    if(!l.kursi)return;
+    if(m.k==='pilih'){Object.assign(l,bersihPilih(m));siarKamar();if(!$('daring').hidden)kamarView();return}
+    if(m.k==='duduk'){const i=m.i;if(![1,2,3].includes(i)||n.s[i]&&!n.s[i].bot||sedangMain()&&l.main===n.sesi)return;n.s[l.kursi]=n.s[i];n.s[i]=l;l.kursi=i;siarKamar();if(!$('daring').hidden)kamarView();return}
+    if(l.main!==n.sesi)return;
+    if(m.k==='jeda'){if(mode==='play'&&game.kirim){n.jeda=l;kirimMain(m,l);pause(1)}return}
+    if(m.k==='lanjut'){if(mode==='pause'&&game.kirim){n.jeda=null;kirimMain(m,l);resume(1)}return}
+    if(m.k==='emo'){m={k:'emo',n:m.n,i:l.kursi};kirimMain(m,l);return emoJauh(m)}
+    if(game.kirim&&m.g===n.sesi&&game.sahkan(m,l.kursi)){if(game.teruskan(m))kirimMain({...m,r:1},l);game.terima(m)}
+    return}
+  if(m.k==='kamar'){
+    if(!Array.isArray(m.v)||m.v.length!==4)return;const baru=!n.v;clearTimeout(n.lama);n.o=aturan(m.o);n.kursi=batas(m.kursi,4,1);n.main=!!m.main;
+    n.v=m.v.map(a=>[batas(a&&a[0],3,0),batas(a&&a[1],CHARS.length,0),batas(a&&a[2],RACKETS.length,0),batas(a&&a[3],BAJU.length,0),batas(a&&a[4],CAT.length,0)]);
+    if(baru)tone(520,1040,.2,.25);if(baru&&mode==='menu'||!$('daring').hidden)kamarView();return}
+  if(m.k==='mulai'){
+    if(!Array.isArray(m.team)||m.team.length!==4||!Array.isArray(m.manusia))return;const k=batas(m.kursi,4,0),mn=m.manusia.filter(i=>batas(i,4,-1)>=0);if(!k||!mn.includes(k))return;
+    n.o=aturan(m.o);n.sesi=m.g;n.kursi=k;l.main=m.g;return mainDaring(n,m.team.map(a=>{const q=bersihPilih({me:a&&a[0],rk:a&&a[1],bj:a&&a[2],ct:a&&a[3]});return[q.me,q.rk,q.bj,q.ct]}),mn)}
   if(m.k==='jeda'){if(mode==='play'&&game.kirim)pause(1);return}
   if(m.k==='lanjut'){if(mode==='pause'&&game.kirim)resume(1);return}
-  if(m.k==='emo'){const k=['bagus','maaf','tos','ejek'][m.n],i=game.j;if(k&&mode==='play'&&game.kirim){emo[i]={k,t:1.5};omong(i,k,3,{ikon:IKON[k]})}return}
+  if(m.k==='emo')return emoJauh(m);
+  if(m.k==='bot'){if(game.kirim&&[1,2,3].includes(m.i)){const i=game.inv[m.i],nm=game.P[i].c.name;game.jadiBot(i);if(mode==='play'){say('A friend left','A bot takes over as '+nm,2600);board()}}return}
   if(game.kirim&&m.g===n.sesi)game.terima(m);
 };
-const aturan=o=>({map:batas(o&&o.map,MAPS.length,0),lvl:batas(o&&o.lvl,3,0),duo:o&&o.duo==='lawan'?'lawan':'tim'});
-// tim disusun menurut nomor tuan rumah; tamu memutarnya supaya dirinya jadi nomor 0
+const emoJauh=m=>{const k=['bagus','maaf','tos','ejek'][m.n];if(!k||mode!=='play'||!game.kirim||batas(m.i,4,-1)<0)return;const i=game.inv[m.i];if(!i)return;emo[i]={k,t:1.5};omong(i,k,3,{ikon:IKON[k]})};
+// tim disusun menurut kursi; tiap komputer memutarnya supaya dirinya jadi pemain nomor 0
 const mulaiDaring=()=>{
-  const n=N;if(!n||!n.host||!n.teman)return;const a=pilihanku(),b=n.teman,x=[a.me,b.me],s=acak(CHARS.map((_,i)=>i).filter(i=>!x.includes(i)&&i!==NARA&&cBuka(i))).map(i=>[i,CHARS[i].fav]),A=[a.me,a.rk],B=[b.me,b.rk];
-  const team=n.o.duo==='lawan'?[A,s[0],B,s[1]]:[A,B,s[0],s[1]];n.sesi=(n.sesi||0)+1+(Math.random()*1e6|0);kirim({k:'mulai',o:n.o,team,g:n.sesi});mainDaring(n,team);
+  const n=N;if(!n||!n.host||!n.s.some(s=>s&&s.c))return;const kosong=[1,2,3].filter(i=>!n.s[i]);for(const i of kosong)n.s[i]=botBaru(n);
+  const team=isiKursi(n).map(v=>v.slice(1)),manusia=[0,1,2,3].filter(i=>!i||n.s[i].c);for(const i of kosong)n.s[i]=null;         // kursi kosong diisi bot untuk match ini saja
+  n.sesi=(n.sesi||0)+1+(Math.random()*1e6|0);n.jeda=null;for(const l of n.L)if(l.kursi){l.main=n.sesi;kirimKe(l,{k:'mulai',o:n.o,team,manusia,kursi:l.kursi,g:n.sesi})}mainDaring(n,team,manusia);
 };
-const mainDaring=(n,t)=>{
-  const g=n.sesi,vs=n.o.duo==='lawan',T=n.host?t:vs?[t[2],t[3],t[0],t[1]]:[t[1],t[0],t[2],t[3]],nm=i=>CHARS[T[i][0]].name;
-  begin({...n.o,assist:$('assist').checked,tamu:!n.host,lag:n.lag||.05,kirim:m=>{if(N===n){m.g=g;kirim(m)}}},T,vs?`You and ${nm(1)} against ${nm(2)} and ${nm(3)}`:`With ${nm(1)} against ${nm(2)} and ${nm(3)}`);
+const mainDaring=(n,t,manusia)=>{
+  const g=n.sesi,s=n.kursi,T=[s,s^1,s>1?0:2,s>1?1:3].map(k=>t[k]),nm=i=>CHARS[T[i][0]].name;
+  begin({...n.o,assist:$('assist').checked,duo:1,manusia,kursi:s,tamu:!n.host,lag:n.lag||.05,kirim:m=>{if(N===n){m.g=g;kirimMain(m)}}},T,`With ${nm(1)} against ${nm(2)} and ${nm(3)}`);
 };
 /* layar room */
 const dkunci=on=>{for(const i of['dbuat','dgabung','dkodein'])$(i).disabled=on};
 const isiPilihan=()=>{const a=+($('dme').value||pick('me')),b=+($('drk').value||pick('rk'));$('dme').innerHTML=CHARS.map((c,i)=>cBuka(i)?`<option value="${i}"${i===a?' selected':''}>${c.name} (${c.kind})</option>`:'').join('');$('drk').innerHTML=RACKETS.map((c,i)=>rBuka(i)?`<option value="${i}"${i===b?' selected':''}>${c.name}: ${c.skill}</option>`:'').join('')};
 const daringView=()=>{close();mode='menu';mix();hud(false);$('tools').hidden=true;$('msg').classList.remove('on');demo();isiPilihan();dkunci(false);dstat('');$('dawal').hidden=false;$('dkamar').hidden=$('dgo').hidden=true;$('daring').classList.remove('buka');$('dback').textContent='Back to menu';$('daring').hidden=false;$('dkodein').value?$('dgabung').focus():$('dbuat').focus()};
 const kamarView=t=>{
-  const n=N;if(!n)return daringView();if($('daring').hidden){daringView()}
+  const n=N;if(!n)return daringView();if($('daring').hidden)daringView();if(n.host)siarKamar();if(!n.v)return;
   $('dawal').hidden=true;$('dkamar').hidden=false;$('daring').classList.add('buka');$('dgo').hidden=false;$('dback').textContent='Leave room';$('dkode').textContent=n.kode;
-  const a=pilihanku(),b=n.teman,o=n.o||aturan();$('dimg0').src=$('ci'+a.me).src;$('dimg1').hidden=!b;if(b)$('dimg1').src=$('ci'+b.me).src;$('dteman').innerHTML=b?`<strong>${CHARS[b.me].name}</strong><span>${RACKETS[b.rk].name}: ${RACKETS[b.rk].skill}</span>`:'<strong>Waiting...</strong><span>Send the code or the link to your friend</span>';
-  $('d'+o.duo).checked=true;$('dmap').value=o.map;$('dlvl').value=o.lvl;for(const i of['dtim','dlawan','dmap','dlvl'])$(i).disabled=!n.host;$('dlvll').textContent=o.duo==='lawan'?'Bots':'Opponents';
-  $('dmode').textContent=o.duo==='lawan'?'You face each other. Each of you gets a bot partner.':'You two are partners against two bots.';
-  $('dgo').disabled=!n.host||!b;$('dgo').textContent=n.host?'Start match':'Waiting for the host';
-  dstat(t||(b?n.host?'Your friend is here. Ready when you are.':'You are in. Your friend starts the match.':'The room is open.'));R3.map(o.map);
+  const o=n.o||aturan(),v=n.v,teman=v.some((a,i)=>a[0]===2&&i!==n.kursi),kosong=v.some(a=>!a[0]);
+  v.forEach((a,i)=>{const me=i===n.kursi,b=a[0]===2?'':n.host?a[0]?`<button type="button" class="alt" data-buka="${i}">Remove bot</button>`:`<button type="button" class="alt" data-bot="${i}">Add bot</button>`:`<button type="button" class="alt" data-duduk="${i}">Sit here</button>`;
+    $('ks'+i).className='ks'+(me?' aku':'')+(a[0]?'':' kosong');$('ks'+i).innerHTML=(a[0]?`<img alt="" src="${$('ci'+a[1]).src}">`:'<i></i>')+`<div><strong>${a[0]?CHARS[a[1]].name:'Open seat'}</strong><span>${me?'You':a[0]===2?i?'Friend':'Host':a[0]?'Bot':'Send the code to a friend'}</span></div>${b}`});
+  $('dmap').value=o.map;$('dlvl').value=o.lvl;for(const i of['dmap','dlvl'])$(i).disabled=!n.host;
+  $('dgo').disabled=!n.host||!teman;$('dgo').textContent=!n.host?'Waiting for the host':teman&&kosong?'Fill with bots and start':'Start match';
+  dstat(t||(n.host?teman?'Friends can pick their own seat, on your team or against you.':'The room is open. Up to 3 friends can join.':n.main?'A match is running. You join the next one.':'You are in. The host starts the match.'));R3.map(o.map);
 };
 $('dmap').innerHTML=MAPS.map((m,i)=>`<option value="${i}">${m.n}</option>`).join('');$('dlvl').innerHTML=['Casual','Club','Pro'].map((m,i)=>`<option value="${i}">${m}</option>`).join('');
 $('dbuat').onclick=()=>{audio();buatKamar()};$('dgabung').onclick=()=>{audio();gabung()};$('dkodein').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('dgabung').click()}};
 $('dback').onclick=()=>{if(N){tinggal();daringView()}else toMenu()};$('dgo').onclick=()=>{audio();mulaiDaring()};
-$('dme').onchange=$('drk').onchange=()=>{kirim({k:'pilih',...pilihanku()});N&&N.kode&&kamarView()};
-$('dkamar').addEventListener('change',e=>{if(!N||!N.host||!e.target.matches('#dtim,#dlawan,#dmap,#dlvl'))return;N.o=aturan({map:+$('dmap').value,lvl:+$('dlvl').value,duo:$('dlawan').checked?'lawan':'tim'});kirim({k:'kamar',o:N.o});kamarView()});
+$('dme').onchange=$('drk').onchange=()=>{if(!N||!N.v)return;if(N.host){siarKamar();kamarView()}else kirim({k:'pilih',...pilihanku()})};
+$('dtims').onclick=e=>{const b=e.target.closest('button'),n=N;if(!b||!n)return;const d=b.dataset;if(d.duduk)return kirim({k:'duduk',i:+d.duduk});if(!n.host)return;if(d.bot&&!n.s[d.bot])n.s[d.bot]=botBaru(n);if(d.buka&&n.s[d.buka]&&n.s[d.buka].bot)n.s[d.buka]=null;siarKamar();kamarView();const f=$('ks'+(d.bot||d.buka)).querySelector('button');f&&f.focus({preventScroll:true})};
+$('dkamar').addEventListener('change',e=>{if(!N||!N.host||!e.target.matches('#dmap,#dlvl'))return;N.o=aturan({map:+$('dmap').value,lvl:+$('dlvl').value});siarKamar();kamarView()});
 $('dsalin').onclick=async()=>{const u=location.href.split('#')[0]+'#room='+N.kode;try{await navigator.clipboard.writeText(u);$('dsalin').textContent='Link copied'}catch(e){dstat(u)}setTimeout(()=>$('dsalin').textContent='Copy invite link',1800)};
-addEventListener('pagehide',()=>{try{N&&N.conn&&N.conn.send({k:'keluar'})}catch(e){}});
+addEventListener('pagehide',()=>{if(N)for(const l of N.L)try{l.c.send({k:'keluar'})}catch(e){}});
 const undangan=()=>{const m=/^#room=([A-Za-z0-9]{5})$/.exec(location.hash);if(!m||N||mode!=='menu')return;history.replaceState(null,'',location.href.split('#')[0]);$('dkodein').value=m[1].toUpperCase();daringView();dstat('Your friend invited you. Press Join.')};
 addEventListener('hashchange',undangan);
 
@@ -1848,8 +2052,8 @@ $('menu').addEventListener('change',modeUI);
 $('cup').addEventListener('submit',e=>{e.preventDefault();cup.done?cupAgain():cupPlay()});
 $('cback').onclick=()=>toMenu();$('cnew').onclick=cupAgain;
 const toMenu=()=>{close();mode='menu';mix();hud(false);$('msg').classList.remove('on');demo();R3.map(pick('map'));modeUI();$('menu').hidden=false};
-const pause=d=>{const dr=d===1;if(game.kirim&&!dr)kirim({k:'jeda'});$('pjd').textContent=dr?'Your friend paused':'Pause';$('resume').hidden=dr;$('quit').textContent=game.duo?'Leave room':'Back to menu';diam();antre=null;penDiam();mode='pause';mix();game.P[0].ch=null;for(const k in keys)keys[k]=0;drop();hud(false);$('score').hidden=false;$('paused').hidden=false;$(dr?'quit':'resume').focus()};
-const resume=d=>{if(game.kirim&&d!==1)kirim({k:'lanjut'});audio();close();mode='play';mix();hud(true);board();document.activeElement?.blur()};
+const pause=d=>{const dr=d===1;if(game.kirim&&!dr)kirimMain({k:'jeda'});$('pjd').textContent=dr?'A friend paused':'Pause';$('resume').hidden=dr;$('quit').textContent=game.duo?'Leave room':'Back to menu';diam();antre=null;penDiam();mode='pause';mix();game.P[0].ch=null;for(const k in keys)keys[k]=0;drop();hud(false);$('score').hidden=false;$('paused').hidden=false;$(dr?'quit':'resume').focus()};
+const resume=d=>{if(game.kirim&&d!==1)kirimMain({k:'lanjut'});audio();close();mode='play';mix();hud(true);board();document.activeElement?.blur()};
 $('menu').addEventListener('submit',e=>{e.preventDefault();audio();mix();if(pick('mode')===3){save();return daringView()}if(pick('mode')===2){save();return kisahView()}if(pick('mode')===1&&cup&&!cup.done)return cupView();close();$('load').hidden=false;$('tools').hidden=true;$('load').scrollTop=0});
 $('load').addEventListener('submit',e=>{e.preventDefault();if(pick('mode')===1){audio();newCup(save());cupView()}else start()});
 $('back').onclick=()=>{close();modeUI();$('tools').hidden=false;$('menu').hidden=false};
@@ -1907,9 +2111,9 @@ const stage=()=>{
     if(!near){add(box(10.1,.07,.07),steel,0,4,s*10);add(box(10.1,.05,.05),steel,0,3,s*10)}
     for(const x of[-5,5]){
       pane(1.96,3,x,1.5,s*9,Math.PI/2,1,.6);pane(1.96,2,x,1,s*7,Math.PI/2,1,.6);
-      pane(2,1,x,3.5,s*9,Math.PI/2,0,.5);pane(2,1,x,2.5,s*7,Math.PI/2,0,.5);pane(5,3,x,1.5,s*3.5,Math.PI/2,0,.42);
-      for(const[z,h]of[[8,4],[6,3],[4,3],[2,3],[1,3]])post(x*1.008,s*z,h);
-      add(box(.06,.06,2),steel,x,4,s*9);add(box(.06,.06,7),steel,x,3,s*4.5);
+      pane(2,1,x,3.5,s*9,Math.PI/2,0,.5);pane(2,1,x,2.5,s*7,Math.PI/2,0,.5);pane(4.15,3,x,1.5,s*3.93,Math.PI/2,0,.42);pane(1.65,.7,x,2.65,s*1.02,Math.PI/2,0,.42);add(box(.07,.07,1.7),steel,x,2.3,s*1.02);
+      for(const[z,h]of[[8,4],[6,3],[4,3],[1.86,3],[.18,3]])post(x*1.008,s*z,h);
+      add(box(.06,.06,2),steel,x,4,s*9);add(box(.06,.06,7.85),steel,x,3,s*4.08);
     }
   }
   // net
@@ -2122,7 +2326,7 @@ const stage=()=>{
     return{g,b,up,hip,hd,legs,L,Le,A,Ae,eb,en,rk,rp,eyes,wag,glow,mulut,buka,alis,rv:[0,0],look:c.look,ph:rand(6),yaw:0,sq:0,sv:0,air:0,last:0,tp:9,blink:rand(3),rot:[.3,.5,.2,1,0,0],lr:[.9,-.4,-.25,.9]};
   };
   let men=[],won=-1,free=null;
-  const cast=g=>{men.forEach(m=>S.remove(m.g));men=g.P.map(p=>person(p.c,p.r,p.team===1));won=-1;vmFor=null};
+  const cast=g=>{men.forEach(m=>S.remove(m.g));men=g.P.map((p,i)=>{const t=g.team&&g.team[i]||[],me=i===0&&!g.demo,q=dandan(p.c,p.r,me?harian.bj:t[2],me?harian.ct:t[3]);return person(q[0],q[1],p.team===1)});won=-1;vmFor=null};
   // potret kartu dirender dari model yang sama
   const portraits=()=>{
     const Q=new T.Scene(),c=new T.PerspectiveCamera(26,1.3,.1,20);Q.background=new T.Color('#f6b48f');
@@ -2179,7 +2383,7 @@ const stage=()=>{
     const f=side(p.team),v=Math.hypot(p.vx,p.vz),b=g.b,tr=tired(p),L=m.look,ju=p.jd?clamp(p.jt/p.jd,0,1):0,air=ju>0&&ju<1&&p.jt<p.jd;let jy=4*ju*(1-ju)*p.jh;
     const dk=p.dash>0||(p.run>0&&m.dk==='sprint')?m.dk:null,dead=g.phase==='dead'&&mode!=='menu',jr=VP&&p.i<2?GAYAJ[CHARS.indexOf(p.c)]:null,aksi=jr&&VP.t>1.15+p.i*.35?jr:null,joy=!!jr||dead&&won===p.team,sad=dead&&won===1-p.team;m.dt+=dt;
     const E=q=>1-Math.exp(-dt*q),to=(o,k,w,q)=>{o[k]+=(w-o[k])*E(q)};
-    m.eb.visible=mode!=='menu'&&!VP;m.en.scale.x=Math.max(.02,p.st);m.en.position.x=(1-p.st)*-.26*f;m.rk.visible=!p.patah;m.rk.rt.forEach((o,i)=>o.visible=p.rh<p.rhm-i);m.rp.forEach((o,i)=>o.visible=!p.human&&p.rh<p.rhm&&i<p.rh);m.en.material.color.set(p.st<.5?'#ff6a4a':'#5fe0a0');
+    m.eb.visible=mode!=='menu'&&!VP&&!RP;m.en.scale.x=Math.max(.02,p.st);m.en.position.x=(1-p.st)*-.26*f;m.rk.visible=!p.patah;m.rk.rt.forEach((o,i)=>o.visible=p.rh<p.rhm-i);m.rp.forEach((o,i)=>o.visible=!p.human&&p.rh<p.rhm&&i<p.rh);m.en.material.color.set(p.st<.5?'#ff6a4a':'#5fe0a0');
     // gerak kaki mengikuti arah lari
     const fv=-p.vz*f,lv=p.vx*f,a=Math.min(1,v/3.6),fast=Math.min(1.35,v/5.5),back=fv<-.4&&Math.abs(fv)>Math.abs(lv)*.8,want=v<.5?0:clamp(-Math.atan2(lv,Math.max(.01,Math.abs(fv)))*(back?-1:1),-1.15,1.15);
     to(m,'yaw',dk?0:want,12);const cs=p.ch||p.swing,ct=p.human&&cs&&p.plan&&p.plan.t<.3&&niat(p)==='contra'&&Math.abs(p.plan.bx)<4||p.anim&&p.anim.ct&&p.anim.t<.3;to(m.b.rotation,'y',hadap!==null?-hadap*f*1.35:dk&&dk!=='gasing'&&v>1?Math.atan2(-lv,fv):ct?2.5:aksi&&aksi.putar&&!calm?m.b.rotation.y+.5*aksi.putar*dt*14/7:0,dk?26:14);m.ph+=(back?-1:1)*v*dt*2.5*L.jln.f*(dk==='sprint'?.85:1);
@@ -2330,10 +2534,10 @@ const stage=()=>{
     clock+=dt;const g=game,b=g.b,asp=w/h,tall=asp<.9,menu=mode==='menu';
     if(VP){VP.t+=dt;const q=VP.t,c=calm?0:Math.sin(q*.5)*.9,z=Math.max(0,1-q/.9);const tg=Math.max(men[0].look.h,men[1].look.h);free=[[c,1.4+z*.8,.12-(tg-1)*2-z*.3],[0,.62+tg*.55,4.2],50+z*14];}
     if(tosA){const s0=tosA.s;tosA.s+=dt;if(s0<.58&&tosA.s>=.58){const a=men[tosA.t*2].g.position,b=men[tosA.t*2+1].g.position;panN=clamp(a.x/7,-.6,.6);tepuk(tosA.t);panN=0;puff((a.x+b.x)/2,1.75,(a.z+b.z)/2,'#ffd23f',12,2.4,.13,0,.6,0)}if(tosA.s>1.4||g.phase!=='dead'||mode==='menu')tosA=null}
-    if(g.phase!=='dead')won=-1;men.forEach((m,i)=>animate(m,g.P[i],g,dt));stepFx(dt);angin(dt);if(pestaT>0&&(pestaT-=dt,Math.random()<dt*14))puff(rand(-4,4),rand(3,5),rand(-3,6),['#ffd23f','#ff5fa8','#4cc6ff','#7dffb8'][rand(4)|0],10,2.4,.13,0,1.4,0);
+    if(g.phase!=='dead')won=-1;men.forEach((m,i)=>{animate(m,g.P[i],g,dt);m.g.visible=!(g.latih&&i%2)});stepFx(dt);angin(dt);if(pestaT>0&&(pestaT-=dt,Math.random()<dt*14))puff(rand(-4,4),rand(3,5),rand(-3,6),['#ffd23f','#ff5fa8','#4cc6ff','#7dffb8'][rand(4)|0],10,2.4,.13,0,1.4,0);
     const F=g.off||[0,0,0],kf=Math.exp(-dt*13);for(let i=0;i<3;i++)F[i]*=kf;const bx=b.x+F[0],by=Math.max(RB,b.y+F[1]),bz=b.z+F[2];   // koreksi bola online disebar halus
     ball.position.set(bx,by,bz);ball.visible=!b.out||b.y>.1;if(dt>0)pos.unshift([bx,by,bz,clock]);while(pos.length>71||pos.length>1&&clock-pos[pos.length-1][3]>TL0)pos.pop();
-    const live=g.phase==='rally'&&Math.hypot(b.vx,b.vy,b.vz)>3,tc=lin(WARNA[b.kind]||'#ffffff'),ts=(TEBAL[b.kind]||1)*(b.hot===2?1.5:b.hot?1.2:1);if(b.kind!==kind0||g.lastP!==last0){kind0=b.kind;last0=g.lastP;pos.length=1}trail.forEach((t,i)=>{const a=pos[i],q=pos[i+1],ln=q?Math.hypot(a[0]-q[0],a[1]-q[1],a[2]-q[2]):0;t.visible=live&&ln>.004;if(!t.visible)return;const f=1-(clock-q[3])/TL0,w=.115*ts*(.2+.8*f);t.material.color.copy(tc);t.material.opacity=Math.min(1,f*1.7);t.position.set((a[0]+q[0])/2,(a[1]+q[1])/2,(a[2]+q[2])/2);t.lookAt(q[0],q[1],q[2]);t.scale.set(w,w,ln)});
+    const live=g.phase==='rally'&&Math.hypot(b.vx,b.vy,b.vz)>3,tc=lin(WARNA[b.kind]||'#ffffff'),ts=(TEBAL[b.kind]||1)*(b.hot===2?1.5:b.hot?1.2:1);if(b.kind!==kind0||g.lastP!==last0){kind0=b.kind;last0=g.lastP;pos.length=1}trail.forEach((t,i)=>{const a=pos[i],q=pos[i+1],ln=q?Math.hypot(a[0]-q[0],a[1]-q[1],a[2]-q[2]):0;t.visible=live&&ln>.004;if(!t.visible)return;const f=1-(clock-q[3])/TL0,w=.115*ts*(.2+.8*f)*(RP?.4:1);t.material.color.copy(tc);t.material.opacity=Math.min(1,f*1.7);t.position.set((a[0]+q[0])/2,(a[1]+q[1])/2,(a[2]+q[2])/2);t.lookAt(q[0],q[1],q[2]);t.scale.set(w,w,ln)});
     blob.position.set(bx,.012,bz);blob.visible=!b.out;blob.scale.setScalar(1+b.y*.18);
     const u=g.P[0],pl=mode!=='menu'&&g.phase==='rally'&&g.last===1&&u.plan,bad=pl&&g.pred.bad&&g.assist;
     mk.visible=mk2.visible=!!pl;if(pl){mk.position.set(pl.x,.016,pl.z);mk2.position.copy(mk.position);mk2.scale.setScalar(.62);const c=bad?'#ff6a4a':Math.abs(pl.t-IDEAL)<g.winOf(u)?'#ffffff':b.pop?'#ffd166':b.glassed?GL:'#dcf23a';mk.material.color.set(c);mk2.material.color.set(c)}
@@ -2345,7 +2549,7 @@ const stage=()=>{
       const vis=jelas(),tampil=o=>vis>0&&(!tunggu(o)||kacaOn!==null);
       [disc,disc2].forEach((m,i)=>{const o=os[i]&&tampil(os[i])?os[i]:null,el=els[i],s=o&&g.stance(u,o.bx,o.z,o.y,ty),dua=os.filter(tampil).length>1;m.visible=!!o&&!s.ok;const lab=o&&mode==='play'&&(!s.ok||dua);el.style.opacity=lab?(o===pl?1:.75)*vis:0;if(!o)return;
         const c=s.ok?'#00d848':tunggu(o)?'#35d6ff':'#ffd21a';m.geometry=tunggu(o)?kotak:bulat;m.position.set(s.sx,.014,s.sz);m.material.color.set(c);m.material.opacity=(o===pl?.95:.6)*vis;m.scale.setScalar(o===pl?1:.75);
-        if(lab){const t=g.n===0&&tunggu(o)&&b.from==='lob'?'Let it bounce':o.k===2?'Glass':os.length>1||o.k===0?'Cut':'Bounce';if(el.textContent!==t)el.textContent=t;V.set(o.bx,o.y-.62,o.z).project(cam);el.style.transform=`translate(${(V.x+1)/2*w}px,${(1-V.y)/2*h}px) translate(-50%,0)`}});
+        if(lab){const t=g.n===0&&tunggu(o)&&b.from==='lob'?'Let it bounce':u.lari||u.luar?'Hit here':o.k===2?'Glass':os.length>1||o.k===0?'Cut':'Bounce';if(el.textContent!==t)el.textContent=t;V.set(o.bx,o.y-.62,o.z).project(cam);el.style.transform=`translate(${(V.x+1)/2*w}px,${(1-V.y)/2*h}px) translate(-50%,0)`}});
       // muncul sejak lawan memukul. Mendekati waktu pukul, ukurannya persis mengikuti jendela perfect; sebelumnya mengecil pelan.
       for(const m of kolam.values())m.visible=false;
       // muncul sejak lawan memukul; mendekati waktu pukul, ukurannya persis mengikuti jendela perfect
@@ -2377,7 +2581,7 @@ const stage=()=>{
     const lv=Math.min(charge(u.ch||(u.swing&&{t:u.swing.c*FULL})),u.ch?capOf(u):1);
     if(mine){const s=aimSpot();const ak=1-Math.exp(-dt*18);aim.position.x+=(s[0]-aim.position.x)*ak;aim.position.z+=(s[1]-aim.position.z)*ak;aim.position.y=.03;if(u.fly){spot.position.x=aim.position.x;spot.position.z=aim.position.z;spot.material.color.set('#fff36b');spot.material.opacity=pulse}const on=u.ch||u.swing||g.phase==='serve';am.opacity=on?1:.6;am.color.set(on&&lv>=1?'#dcf23a':'#ffffff');aim.scale.setScalar(on?1.25-.35*lv:1)}
     if(bad&&tagT<=0&&g.n===0)tag('Leave it, going out',false);
-    you.visible=!menu&&fp<.5&&!VP;you.position.set(u.x,2.5+men[0].g.position.y+(calm?0:Math.sin(clock*4)*.05),u.z);
+    you.visible=!menu&&fp<.5&&!VP&&!RP;you.position.set(u.x,2.5+men[0].g.position.y+(calm?0:Math.sin(clock*4)*.05),u.z);
     for(const o of rings)if(o.visible){o.l-=dt;o.scale.setScalar(1+(.4-o.l)*6);o.material.opacity=Math.max(0,o.l*2);if(o.l<=0)o.visible=false}
     if(cheer>0){cheer-=dt;if(!calm){crowd(clock);bod.instanceMatrix.needsUpdate=hed.instanceMatrix.needsUpdate=true}}
     // kamera
@@ -2386,7 +2590,7 @@ const stage=()=>{
       const a=(calm?0:Math.sin(clock*.09)*.16)+.42;eye.set(Math.sin(a)*21,6.4,Math.cos(a)*21);look.set(0,1.2,0);cam.fov=tall?62:42;
       if(tall)cam.setViewOffset(w,h,0,h*.27,w,h);else cam.setViewOffset(w,h,-Math.min(210,w*.17),0,w,h);
     }else{
-      cam.clearViewOffset();cx+=(u.x*.3+b.x*.1-cx)*(1-Math.exp(-dt*3));
+      cam.clearViewOffset();cx+=(u.x*(u.lari||u.luar?(tall?1.05:.8):.3)+b.x*.1-cx)*(1-Math.exp(-dt*3));
       eye.set(cx,tall?11:7,tall?21:17.6);look.set(cx*.75,tall?-1.6:.1,tall?1.5:.6);
       cam.fov=clamp(2*Math.atan((tall?.44:.68)/asp)*57.3,40,80);
       firstPerson(dt,u,g,tall);
@@ -2408,7 +2612,7 @@ const stage=()=>{
     r.render(S,cam);
   };
   portraits();
-  return{figur,draw,ring,cast,map,tos:t=>{const[a,b]=[game.P[t*2],game.P[t*2+1]];if(Math.hypot(a.x-b.x,a.z-b.z)>7||a.jt<a.jd||b.jt<b.jd)return false;tosA={t,s:0};return true},dorong:p=>{const s=p.team?1:-1;for(let i=0;i<3;i++)puff(p.x+(i-1)*.25,.08,p.z+s*.3,'#ffffff',4,1.1,.13,0,.7,s*1.2);ring(p.x,.03,p.z,0)},pesta:()=>{pestaT=6},dashFx,patah:p=>{const c=p.r;puff(p.x,1.1,p.z,c.c,14,2.6,.12,0,2.4,0);puff(p.x,1.1,p.z,c.d,10,2,.09,0,3,0);ring(p.x,.03,p.z,0)},point:t=>{won=t},free:v=>{free=v},stats:()=>r.info};
+  return{figur,draw,ring,cast,map,tos:t=>{const[a,b]=[game.P[t*2],game.P[t*2+1]];if(Math.hypot(a.x-b.x,a.z-b.z)>7||a.jt<a.jd||b.jt<b.jd)return false;tosA={t,s:0};return true},dorong:p=>{const s=p.team?1:-1;for(let i=0;i<3;i++)puff(p.x+(i-1)*.25,.08,p.z+s*.3,'#ffffff',4,1.1,.13,0,.7,s*1.2);ring(p.x,.03,p.z,0)},pesta:()=>{pestaT=6},dashFx,patah:p=>{const c=p.r;puff(p.x,1.1,p.z,c.c,14,2.6,.12,0,2.4,0);puff(p.x,1.1,p.z,c.d,10,2,.09,0,3,0);ring(p.x,.03,p.z,0)},point:t=>{won=t},free:v=>{free=v},bersih:()=>{pos.length=0},stats:()=>r.info};
 };
 
 /* ---------- putaran utama ---------- */
@@ -2419,11 +2623,13 @@ const jaga=ms=>{if(uji==='tetap'||ms>200||mode!=='play')return;lama+=(ms-lama)*.
   if(lama>21&&mutu<3){uji=lama;mutu++;sabar=0}};
 
 const tick=dt=>{
+  if(mode==='ulang'){putarUlang(dt);if(mode==='ulang')return}
   if(mode==='play'||mode==='menu'){
     if(mode==='play')readInput(dt);
     const on=mode==='play'&&!!game.kirim,dt0=dt;slow-=dt;henti-=dt;if(henti>0&&mode==='play'&&!on)dt=1e-4;acc+=dt*game.skala*(on?game.laju:game.terbang||slow<=0?1:.25);   // online: tanpa jeda efek, supaya dua komputer tetap sejalan
     let ph=game.phase,sv=game.server;
     const fl=game.P[0].fly;while(acc>DT){acc-=DT;game.step(DT);if(fl&&!game.P[0].fly){acc=0;break}}
+    if(mode==='play'&&!on&&!calm&&!game.latih){rekam(dt0);if(RK.tunda>0&&(RK.tunda-=dt0)<=0)mulaiUlang()}
     if(on&&(potretT+=dt0)>=.033){potretT=0;game.kirim&&game.kirim(game.potret())}
     if(mode==='play'){
       skillUI();
@@ -2431,21 +2637,21 @@ const tick=dt=>{
       const my=game.phase==='serve'&&game.server.i===0&&game.wait<=0;$('serve').hidden=!my;if(my){const t=game.tos?'Hit at the top of the bounce!':touch?'Tap a shot to bounce the ball':'Press J, L, or K to bounce the ball';$('bar').style.visibility=jelas()>0?'visible':'hidden';$('pin').style.opacity=game.tos?1:0;if($('svt').textContent!==t)$('svt').textContent=t;const n=game.faults?'Second serve':'First serve';if($('svn').textContent!==n){$('svn').textContent=n;$('serve').classList.toggle('dua',!!game.faults)}$('bar').style.setProperty('--k',game.lebarServis);$('bar').style.setProperty('--p',1+.35*game.ez)}if(my)$('pin').style.left=50+game.meter*48+'%';
     }
   }
-  R3.draw(mode==='pause'?0:dt);
+  if(mode!=='ulang')R3.draw(mode==='pause'?0:dt);
 };
 const loop=t=>{requestAnimationFrame(loop);jaga(t-prev);const dt=Math.min(.1,(t-prev)/1000);prev=t;tick(dt)};
 const boot=d=>{
   demo();
   try{R3=stage();R3.map(pick('map'));R3.cast(game)}catch(e){console.error(e);$('menu').innerHTML='<h2>Couldn\'t load 3D</h2><p>This game needs WebGL and an internet connection. Try reloading, or open it in another browser.</p>';return}
   if(d&&d.g){
-    prefs(d.g);modeUI();R3.map(d.g.map||0);game=new Game({lvl:d.g.lvl,assist:d.g.assist,cup:!!d.g.cup&&!!cup,map:d.g.map||0,team:d.g.team,fx});R3.cast(game);Object.assign(game,{pts:d.g.pts,games:d.g.games,srv:d.g.srv,stats:d.g.stats});skillUI();game.setup(true);
+    prefs(d.g);modeUI();R3.map(d.g.map||0);game=new Game({lvl:d.g.lvl,assist:d.g.assist,cup:!!d.g.cup&&!!cup,map:d.g.map||0,team:d.g.team,fx});R3.cast(game);Object.assign(game,{pts:d.g.pts,games:d.g.games,srv:d.g.srv,stats:{...game.stats,...d.g.stats}});skillUI();game.setup(true);
     $('menu').hidden=true;board();pause();
   }
   undangan();requestAnimationFrame(loop);
 };
 window.PADEL={get R3(){return R3},playStep,S16,get ac(){return ac},get bus(){return bus},get game(){return game},get mode(){return mode},tick};
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>{const g=game;return(mode==='play'||mode==='pause')&&!g.over?{g:{lvl:g.lvl,assist:g.assist,cup:g.cup,map:g.map,mode:g.cup?1:0,team:g.team,me:g.team[0][0],rk:g.team[0][1],mate:g.team[1][0],pts:g.pts,games:g.games,srv:g.srv,stats:g.stats}}:{}});
+hot?.snapshot?.(()=>{const g=game;return(mode==='play'||mode==='pause')&&!g.over&&!g.latih&&!g.duo?{g:{lvl:g.lvl,assist:g.assist,cup:g.cup,map:g.map,mode:g.cup?1:0,team:g.team,me:g.team[0][0],rk:g.team[0][1],mate:g.team[1][0],pts:g.pts,games:g.games,srv:g.srv,stats:g.stats}}:{}});
 if(hot?.ready)hot.ready(boot);else boot(hot?.data??{});
 }
 </script>

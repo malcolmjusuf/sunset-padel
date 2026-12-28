@@ -1,12 +1,16 @@
 # Sunset Padel
 
-A cartoon 3D padel game that runs in the browser. Made for PC with a keyboard.
+A cartoon 3D padel game that runs in the browser. Made for PC with a keyboard, and it also has touch controls.
 
 **Play:** https://malcolmjusuf.github.io/sunset-padel/
 
 - Story mode with 8 chapters, tournament mode, and quick matches
 - 11 characters and 10 rackets, each with its own stats and skill
 - Hold and release to charge a shot, jump smash in first person, trick shots, first and second serve
+- Online rooms for up to 4 players: pick a team, fill empty seats with bots
+- Practice mode for 8 shots, with timing rings that fade as you improve
+- Chase smashes that bounce out over the fence, through the door
+- Daily challenges with outfit and racket color rewards, replays, and match stats
 - Voiced characters, a commentator, and a live crowd
 
 ## Controls
