@@ -28,3 +28,7 @@ Serve the folder, for example `python3 -m http.server`, then open the address it
 ## Credits
 
 3D by [Three.js](https://threejs.org) (MIT). Voices generated with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0).
+
+## Play with a friend
+
+Choose Online, create a room, and send the code or the invite link. Be partners against bots, or face each other. The two browsers connect directly (WebRTC through PeerJS), so there is no game server. Some networks block direct connections; a different Wi-Fi or a phone hotspot usually helps.
