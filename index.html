@@ -288,6 +288,17 @@ kbd{font:400 15px/1 "Lilita One",sans-serif;border:2px solid var(--ink);border-b
 .ulang #score,.ulang .pill,.ulang #tools,.ulang #keys,.ulang #tag,.ulang #sd,.ulang #touch,.ulang #pause,.ulang #msg,.ulang #jump,.ulang .omong{visibility:hidden}
 #dtims{display:grid;grid-template-columns:1fr 1fr;gap:16px}#daring #dtims section{gap:10px;padding:14px 16px}.ks{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;min-height:70px}.ks img,.ks i{width:64px;height:64px;box-sizing:border-box;object-fit:cover;border:3px solid var(--ink);border-radius:12px}.ks i{border-style:dashed;opacity:.5}.ks strong{display:block;font:400 22px/1.1 "Lilita One",sans-serif}.ks span{font-size:14px;font-weight:700}.ks.aku img{background:var(--gold);box-shadow:0 0 0 3px var(--gold)}.ks .alt{height:44px;padding:0 14px;font-size:15px}
 @media(max-width:720px){#dtims{grid-template-columns:1fr}}
+#putar{display:none}
+@media (pointer:coarse) and (orientation:portrait){#putar{position:fixed;inset:0;z-index:50;display:grid;align-content:center;justify-items:center;gap:14px;padding:32px;text-align:center;background:var(--paper);color:var(--ink)}#putar strong{font:400 34px/1.05 "Lilita One",sans-serif}#putar span{font-weight:700;font-size:16px;line-height:1.4;max-width:300px}#putar svg{fill:var(--gold);stroke:var(--ink);stroke-width:6;stroke-linecap:round;animation:putar 2.4s ease-in-out infinite;transform-origin:50% 50%}}
+@keyframes putar{0%,25%{transform:none}60%,100%{transform:rotate(-90deg)}}@media(prefers-reduced-motion:reduce){#putar svg{animation:none!important;transform:rotate(-90deg)}}
+@media (max-height:480px) and (orientation:landscape){
+#menu{width:calc(100vw - 110px - env(safe-area-inset-left) - env(safe-area-inset-right));max-width:820px;padding:14px 20px 0;gap:10px}#menu h1{font-size:34px;padding:0 0 2px 2px;-webkit-text-stroke-width:7px}#menu h1+p{display:none}
+#menu .seg.dua:not(#latihs){grid-template-columns:repeat(5,1fr)}#menu .seg.dua .lebar{grid-column:auto}#menu #latihs{grid-template-columns:repeat(4,1fr)}#menu .seg span{height:42px;font-size:14px;text-align:center}
+#menu #maps{grid-template-columns:repeat(8,minmax(0,1fr))}#play{position:sticky;bottom:12px;z-index:2;height:50px;flex:none;box-shadow:0 5px 0 var(--ink),0 3px 0 11px var(--paper)}#hari{padding:7px 12px}#menu details{padding-bottom:14px}
+body:has(#menu:not([hidden])) #tools{flex-direction:column;display:flex}body:has(#menu:not([hidden])) #tools button{width:44px;height:44px;padding:0;justify-content:center;display:flex;align-items:center}body:has(#menu:not([hidden])) #tools button:not(#pause) span{display:none}
+#load .cards,#load .cards.rk{grid-template-columns:repeat(4,minmax(0,1fr))}#load .cards{gap:10px}#load .cards img,#load .rk img{height:84px}#load .foot .go,#load .foot .alt{height:46px;font-size:20px}#load .foot{padding:8px 0 12px}
+#dawal,#dtims{grid-template-columns:1fr 1fr}#dawal section{padding:12px 14px}.ks{grid-template-columns:48px 1fr auto;min-height:52px}.ks img,.ks i{width:48px;height:48px}.dgab .go{padding:0 14px}.dat{grid-template-columns:1fr 1fr}}
+.hp #serve:not([hidden])~#jump{visibility:hidden}
 </style>
 </head>
 <body>
@@ -299,6 +310,7 @@ kbd{font:400 15px/1 "Lilita One",sans-serif;border:2px solid var(--ink);border-b
 <div id="tag"></div>
 <div class="omong"></div><div class="omong"></div>
 <div id="juara" hidden><strong></strong><span></span><p>Space to continue</p></div>
+<div id="putar" role="alert"><svg viewBox="0 0 120 120" width="132" height="132" aria-hidden="true"><rect x="38" y="16" width="44" height="80" rx="9"/><path d="M54 86h12"/></svg><strong>Turn your phone sideways</strong><span>Sunset Padel plays in landscape. If it doesn't turn, switch off rotation lock.</span></div>
 <div id="ulang" hidden><strong>Replay</strong><span>Tap or press Space to skip</span></div>
 <div id="fpv"><p></p></div>
 <div class="op"></div><div class="op"></div>
@@ -2054,7 +2066,10 @@ $('cback').onclick=()=>toMenu();$('cnew').onclick=cupAgain;
 const toMenu=()=>{close();mode='menu';mix();hud(false);$('msg').classList.remove('on');demo();R3.map(pick('map'));modeUI();$('menu').hidden=false};
 const pause=d=>{const dr=d===1;if(game.kirim&&!dr)kirimMain({k:'jeda'});$('pjd').textContent=dr?'A friend paused':'Pause';$('resume').hidden=dr;$('quit').textContent=game.duo?'Leave room':'Back to menu';diam();antre=null;penDiam();mode='pause';mix();game.P[0].ch=null;for(const k in keys)keys[k]=0;drop();hud(false);$('score').hidden=false;$('paused').hidden=false;$(dr?'quit':'resume').focus()};
 const resume=d=>{if(game.kirim&&d!==1)kirimMain({k:'lanjut'});audio();close();mode='play';mix();hud(true);board();document.activeElement?.blur()};
-$('menu').addEventListener('submit',e=>{e.preventDefault();audio();mix();if(pick('mode')===3){save();return daringView()}if(pick('mode')===2){save();return kisahView()}if(pick('mode')===1&&cup&&!cup.done)return cupView();close();$('load').hidden=false;$('tools').hidden=true;$('load').scrollTop=0});
+const tegak=matchMedia('(pointer:coarse) and (orientation:portrait)');
+const mendatar=async()=>{if(!matchMedia('(pointer:coarse)').matches)return;try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen({navigationUI:'hide'})}catch(e){}try{await screen.orientation.lock('landscape')}catch(e){}};
+tegak.addEventListener('change',()=>{if(tegak.matches&&mode==='play'&&!game.kirim)pause()});$('putar').onclick=mendatar;
+$('menu').addEventListener('submit',e=>{e.preventDefault();mendatar();audio();mix();if(pick('mode')===3){save();return daringView()}if(pick('mode')===2){save();return kisahView()}if(pick('mode')===1&&cup&&!cup.done)return cupView();close();$('load').hidden=false;$('tools').hidden=true;$('load').scrollTop=0});
 $('load').addEventListener('submit',e=>{e.preventDefault();if(pick('mode')===1){audio();newCup(save());cupView()}else start()});
 $('back').onclick=()=>{close();modeUI();$('tools').hidden=false;$('menu').hidden=false};
 $('jump').addEventListener('pointerdown',e=>{e.preventDefault();if(mode==='play')game.jump()});
