@@ -722,6 +722,7 @@ class Game{
     }
     return null;
   }
+  lariKaca(p){return p.human&&!!p.ch&&this.phase==='rally'&&!p.fly&&!p.lari&&!p.luar&&p===this.taker&&!!this.b.glassed&&this.last!==p.team}
   // Dari depan net, bola enak yang diarahkan jauh ke samping: mantul di lantai lalu keluar lewat pagar samping.
   bisaTap(p,y=this.b.y,z=this.b.z,c=charge(p.ch)){const b=this.b;return Math.abs(z)<DEPAN&&(p.fly?!!b.pop&&(b.jel??.5)>=TAP:c>.5&&y>1.8)}
   slam(p){if(!p.go){p.go=1;this.airK=Math.max(this.airK,p.plan.t/.07);if(this.kirim)this.kirim({k:'e',e:'slam',gt:this.gt,d:{p:this.peta[p.i],v:this.airK}})}}
@@ -871,7 +872,7 @@ class Game{
     else if(k==='lob'){this.form[t]='net';this.form[1-t]='back'}
     else if(k==='smash'){this.form[t]='net';this.form[1-t]='back'}
     else if(far&&this.form[1-t]==='back'&&q>.5)this.form[t]='net';
-    else if(k==='drop')this.form[1-t]='net';
+    else if(k==='drop'){if(high0){this.form[t]='net';this.form[1-t]='back'}else this.form[1-t]='net'}   // bandeja menahan lawan di belakang, drop menariknya ke depan
     b.from=pop||type==='lob'?'lob':type;b.kind=pop?'Pop-up':kind;lajuKaca(b,perfect);
     if(b.pop)this.tg[t]++;this.last=t;this.lastP=p;this.n=0;this.serving=false;this.netHit=false;this.stats.rally++;
     p.fly=0;p.sky=null;p.swing=p.ch=null;p.cool=.3;p.plan=null;
@@ -1324,8 +1325,7 @@ class Game{
         else spd*=.8;
         if(p.react>0){hx=p.x;hz=p.z}
       }
-      if(p.human&&p.ch&&this.phase==='rally'&&!p.fly&&!p.lari&&!p.luar&&p===this.taker&&p.plan&&p.plan.k===2&&b.glassed){
-        const s=this.stance(p,p.plan.bx,p.plan.z,p.plan.y,p.ch.type),ux=s.sx-p.x,uz=s.sz-p.z,u=Math.hypot(ux,uz),v=s.ok&&u<.3?0:Math.min(p.spd*.85,u*9),k=1-Math.exp(-dt*12);p.vx+=((u?ux/u*v:0)-p.vx)*k;p.vz+=((u?uz/u*v:0)-p.vz)*k}      // bola habis kaca: badan ikut maju bersama bola, arah tetap untuk membidik
+      if(this.lariKaca(p)&&(I.x||I.z)){const m=Math.max(1,Math.hypot(I.x,I.z)),k=1-Math.exp(-dt*12),v=p.spd*.9;p.vx+=(I.x/m*v-p.vx)*k;p.vz+=(I.z/m*v-p.vz)*k}      // bola habis kaca: tetap bisa lari sendiri selama charge
       else if(p.human&&p.ch&&this.phase==='rally'&&!p.fly&&!p.lari&&!p.luar){const k=Math.hypot(p.vx,p.vz)<.25?0:Math.exp(-dt*4.6);p.vx*=k;p.vz*=k}      // charge: melambat sampai berhenti, arah hanya untuk membidik
       else if(p.human&&!lock&&(I.x||I.z)){
         const m=Math.max(1,Math.hypot(I.x,I.z)),k=1-Math.exp(-dt*12);
@@ -1342,7 +1342,7 @@ class Game{
         else{p.vx=p.dx*p.c.d.v;p.vz=p.dz*p.c.d.v}
       }
       if(p.swing&&this.canHit(p)){            // langkah kecil ke arah bola saat mengayun
-        if(p.human){if(p.plan&&!p.fly){const s=this.stance(p,p.plan.bx,p.plan.z,p.plan.y,p.swing.type),ux=s.sx-p.x,uz=s.sz-p.z,u=Math.hypot(ux,uz);const gk=p.plan.k===2&&b.glassed;if(!s.ok&&u<(gk?2.2:1.6)){const v=gk?3.6:1.2;p.x+=ux/u*dt*v;p.z+=uz/u*dt*v}}}
+        if(p.human){if(p.plan&&!p.fly){const s=this.stance(p,p.plan.bx,p.plan.z,p.plan.y,p.swing.type),ux=s.sx-p.x,uz=s.sz-p.z,u=Math.hypot(ux,uz);if(!s.ok&&u<1.6){p.x+=ux/u*dt*1.2;p.z+=uz/u*dt*1.2}}}
         else{const d=Math.hypot(b.x-p.x,b.z-p.z);if(d>.7&&d<p.R+.5){p.x+=(b.x-p.x)/d*dt*2;p.z+=(b.z-p.z)/d*dt*2}}
       }
       if(p.kb>0){p.kb-=dt;if(!p.fly){p.vx*=.8;p.vz=g*3.2}}
@@ -1710,7 +1710,7 @@ const aimSpot=()=>{const g=game,p=g.P[0],A=g.aim;
   if(g.phase==='serve'){const k=Math.max(0,-A.z/.75);return[-g.sx*(2.5-k*.5)+A.x*(1.7-k*.7),-(5+(A.z>0?1.2:2.4)*A.z)]}
   const ty=niat(p),[c,r]=zone(ty,isHigh(p,ty,p.plan?p.plan.y:0));return[A.x*AIMX,-(c+A.z*r)]};
 const readInput=dt=>{
-  const g=game,I=g.input,p=g.P[0],hold=p.fly||p.ch&&g.phase==='rally';   // sambil menahan, arah cuma untuk membidik
+  const g=game,I=g.input,p=g.P[0],hold=p.fly||p.ch&&g.phase==='rally'&&!g.lariKaca(p);   // sambil menahan, arah cuma untuk membidik
   if(p.fly&&mode==='play'){                       // first person: bidikan digeser halus selama arah ditahan
     const x=clamp(K('r')+K('ar')-K('l')-K('al')+stick.x,-1,1),z=clamp(K('u')+K('au')-K('d')-K('ad')-stick.z,-1,1);
     g.aim.x=clamp(g.aim.x+x*dt*1.9,-.95,.95);g.aim.z=clamp(g.aim.z+z*dt*1.9,-.75,.75);
@@ -2160,7 +2160,7 @@ const nm=(...a)=>d=>a.includes(d.name),TUTOR=[
     {t:'Slice',s:'Stand at the back and use {L}. The ball curves and stays low.',l:'slice',ok:nm('Slice','Víbora'),salah:'Stay at the back and use {L}'},
     {t:'Drop',s:'Stand near the net and use {L}. The ball lands short and dies.',l:'drop',ok:nm('Drop'),salah:'Stay near the net and use {L}'}]],
   ['The glass','Off the wall, contra, and balls to leave',[
-    {t:'Off the glass',s:'Some balls come off the glass slow, some fast. Hold any shot and you keep running with the ball, then let go on the rings.',l:'kaca',ok:(d,a)=>a.gl,salah:'Wait until it comes off the glass'},
+    {t:'Off the glass',s:'Some balls come off the glass slow, some fast. Hold any shot and keep running with {WASD} to stay beside the ball, then let go on the rings.',l:'kaca',ok:(d,a)=>a.gl,salah:'Wait until it comes off the glass'},
     {t:'Contra',s:'The ball is already past you. Hold any shot and hit it into your own glass so it flies back over the net.',l:'contra',ok:nm('Contra'),salah:'Let it pass you first, then hit'},
     {t:'Leave it',s:'This ball flies straight into the glass without a bounce, so it is out. Don\'t touch it.',l:'biar',biar:1,salah:'Hands off: let that one go out'}]],
   ['Power and color','Full charge, color matchups, skill',[
